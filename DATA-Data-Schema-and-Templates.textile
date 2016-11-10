@@ -32,7 +32,7 @@ The Pegasus schema differs from Avro in the following ways:
 (Note the Avro code generator requires all referenced named schemas to be in the same source file. The schema resolver of the Pegasus code generator is unrelated to the schema resolution feature of Avro.)
 * Pegasus ignores the aliases (but allows them in the schema definition). Future versions of Pegasus may remove aliases.
 * Pegasus schema resolution and compatibility rules are different.
-* Pegasus named schema provides option to override language binding namespace for generated data model from the schema. *Note that this binding namespace override will not change how 
+* Pegasus named schema provides option to override language binding namespace for generated data model from the schema. *Note that this binding namespace override will not change how data is transported over the wire.*
 
 h2. Creating a Schema
 
