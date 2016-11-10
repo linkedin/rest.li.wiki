@@ -224,6 +224,7 @@ Typerefs use the type name "typeref" and support the following attributes:
 
 * @name@ a JSON string providing the name of the typeref (required).
 * @namespace@ a JSON string that qualifies the name;
+* @package@ a JSON string that qualifies the language binding namespace for this typeref (optional). If this is not specified, language binding class for the typeref will use @namespace@ as its default namespace.
 * @doc@ a JSON string providing documentation to the user of this schema (optional).
 * @ref@ the schema that the typeref refers to.
 
@@ -495,7 +496,7 @@ The following table summarizes the JSON encoding.
 | map <br /> | object <br /> | { "a" : 95, "b" : 90, "c" : 85 } <br /> |
 | record (error) <br /> | object (each field is encoded using a name/value pair in the object) <br /> | { "intField" : 1, "stringField" : "abc", "fruitsField" : "APPLE" } |
 | union <br /> | null if value is null. <br />
-object if value is not null, only one name/value pair in the object, with the name being the value type's name (NOTE that this is the fully qualified type name using schema namespace not schema package) and value is the JSON encoded value. <br /> | null <br />
+object if value is not null, only one name/value pair in the object, with the name being the value type's name (*NOTE that this is type name fully qualified with schema @namespace@ not schema @package@*) and value is the JSON encoded value. <br /> | null <br />
 { "int" : 1 } <br />
 { "float" : 3.5 } <br />
 { "string" : "abc" } <br />
