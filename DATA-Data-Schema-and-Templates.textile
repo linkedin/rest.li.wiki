@@ -32,6 +32,7 @@ The Pegasus schema differs from Avro in the following ways:
 (Note the Avro code generator requires all referenced named schemas to be in the same source file. The schema resolver of the Pegasus code generator is unrelated to the schema resolution feature of Avro.)
 * Pegasus ignores the aliases (but allows them in the schema definition). Future versions of Pegasus may remove aliases.
 * Pegasus schema resolution and compatibility rules are different.
+* Pegasus named schema provides namespace override option for generated language binding for the schema.
 
 h2. Creating a Schema
 
@@ -42,6 +43,7 @@ The named schema declarations support the following attributes:
 * @type@ a JSON string providing the type of the named schema (required).
 * @name@ a JSON string providing the name of the named schema (required).
 * @namespace@ a JSON string that qualifies the namespace for the named schema.
+* @package@ a JSON string that qualifies the language binding namespace for the named schema (optional). If this is not specified, language binding class for the named schema will use @namespace@ as its default namespace.
 * @doc@ a JSON string providing documentation to the user of this named schema (optional). 
 
 The named schemas with type "enum" also supports a @symbolDocs@ attribute to provide documentation for each enum symbol. 
