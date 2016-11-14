@@ -915,7 +915,7 @@ package x.y.z.test;
 public enum class Bar ...
 </code></pre>|
 | maps and arrays of enum, fixed, record <br />
-(maps and arrays of named schema types) <br /> | Package name is the package name of the named schema type as derived above for named schema. <br />
+(maps and arrays of named schema types) <br /> | Package name is the package name of the named schema type, which follows the rule documented in this table for named schema. <br />
 Class name is computed by appending "Map" or "Array" to name of generated class for the named schema type. <br />
 For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each dimension starting with the inner most dimension first. <br />
 <br />
@@ -940,7 +940,7 @@ public class BarMapArray extends DirectArrayTemplate<Bar> ...</code></pre> |
 <br />
 *1. Union without typeref* <br />
 If there is no typeref for the union, the code generator makes up the class name from the name of the closest enclosing field that declared the union type. <br />
-Package name is the namespace of the closest outer record type. <br />
+Package name is the package name of the closest outer record type, which follows the rule documented in this table for that closest outer record type. <br />
 The generated union class will be declared in the generated class of the closest outer record type. <br />
 Class name will be name of the field in the closest outer record that declared the union with the first character capitalized. <br />
 <br />
@@ -958,8 +958,10 @@ public class Foo extends RecordTemplate {
 }
 </code></pre>*2. Union with typeref* <br />
 If there is a typeref for the union, the code generator will use the name of typeref for the generated union class. <br />
-Package name is the namespace of the typeref. <br />
-Class name is the name of the typeref.*Example Schema* <br />  <pre><code>
+Package name is the package of the typeref if it is specified, otherwise package name is the namespace of the typeref by default. <br />
+Class name is the name of the typeref.
+<br />
+*Example Schema* <pre><code>
 {
   "type" : "typeref",
   "name" : "a.b.c.d.Bar",
