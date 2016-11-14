@@ -496,7 +496,7 @@ The following table summarizes the JSON encoding.
 | map <br /> | object <br /> | { "a" : 95, "b" : 90, "c" : 85 } <br /> |
 | record (error) <br /> | object (each field is encoded using a name/value pair in the object) <br /> | { "intField" : 1, "stringField" : "abc", "fruitsField" : "APPLE" } |
 | union <br /> | null if value is null. <br />
-object if value is not null, only one name/value pair in the object, with the name being the value type's name (*NOTE that this is type name fully qualified with schema @namespace@ not schema @package@*) and value is the JSON encoded value. <br /> | null <br />
+object if value is not null, only one name/value pair in the object, with the name being the value type's name (*NOTE that this is type name fully qualified with schema @namespace@ not schema @package@, and thus package override in PDSC will not change over-the-wire protocol.*) and value is the JSON encoded value. <br /> | null <br />
 { "int" : 1 } <br />
 { "float" : 3.5 } <br />
 { "string" : "abc" } <br />
