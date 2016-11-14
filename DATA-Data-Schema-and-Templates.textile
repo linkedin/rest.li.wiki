@@ -981,8 +981,8 @@ public class Bar extends UnionTemplate implements HasTyperefInfo {
 When the typeref provides the name of the generated union class.   The generated class will also implement the @HasTyperefInfo@ interface.  This interface declares the @typerefInfo()@ method that will be implemented by the generated class.
  
 To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.<br /> |
-| maps and arrays of unions <br /> | Package name is the namespace of the union. <br />
-The generated class will be declared in the same outer class (for unions without typeref) or same package (form unions with typeref) as the generated class for the union. <br />
+| maps and arrays of unions <br /> | Package name is the package name of the union, which follows the rule documented in this table for unions.  <br />
+The generated class will be declared in the same outer class (for unions without typeref) or same package (for unions with typeref) as the generated class for the union. <br />
 Class name is computed by appending "Map" or "Array" to the name of the generated class for the union. <br />
 For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each dimension starting the inner most dimension first. <br />
 <br />
@@ -1014,12 +1014,14 @@ public class Foo extends RecordTemplate {
 {
   "type" : "typeref",
   "name" : "a.b.c.d.Bar",
+  "package": "a.b.c.d.test",
   "ref"  : [ "int", "string" ] 
 }
  
 {
   "type" : "record",
   "name" : "a.b.c.d.Foo",
+  "package" : "a.b.c.d.test",
   "fields" : [
     { "name" : "members", "type" : { "type" : "array", "items" : "Bar" } }
     { "name" : "locations", "type" : { "type" : "map", "values" : "Bar" } }
@@ -1027,7 +1029,7 @@ public class Foo extends RecordTemplate {
 }
 </code></pre>*Java package and class* <br />
 <br />  <pre><code>
-package a.b.c.d;
+package a.b.c.d.test;
  
 public class Bar extends UnionTemplate ...
 public class BarArray extends WrappingArrayTemplate<Bar> ...
