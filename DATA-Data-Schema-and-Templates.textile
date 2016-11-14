@@ -900,22 +900,22 @@ package com.linkedin.data.templates;
 public class BooleanMap extends DirectArrayTemplate<Boolean> ...
 public class StringMapArray extends DirectArrayTemplate<StringMap> ...
 </code></pre><br /> |
-| enum, fixed, record types <br /> (named schema types) | Package name is the namespace of the named schema type. <br />
+| enum, fixed, record types <br /> (named schema types) | Package name is the package of the named schema type if it is specified, otherwise package name will use the namespace of the named schema type by default. <br />
 Class name is the name of the named schema type. <br />
 <br />
 *Example Schema* <pre><code>
 { "type" : "record", "name" : "a.b.c.d.Foo", "fields" : ... }
-{ "type" : "enum", "name" : "Bar", "namespace" : "x.y.z", "symbols" : ... }
+{ "type" : "enum", "name" : "Bar", "namespace" : "x.y.z", "package": "x.y.z.test", symbols" : ... }
 </code></pre> 
 *Java package and class*<pre><code>
 package a.b.c.d;
 public class Foo extends RecordTemplate ...
  
-package x.y.z;
+package x.y.z.test;
 public enum class Bar ...
 </code></pre>|
 | maps and arrays of enum, fixed, record <br />
-(maps and arrays of named schema types) <br /> | Package name is the namespace of the named schema type. <br />
+(maps and arrays of named schema types) <br /> | Package name is the package name of the named schema type as derived above for named schema. <br />
 Class name is computed by appending "Map" or "Array" to name of generated class for the named schema type. <br />
 For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each dimension starting with the inner most dimension first. <br />
 <br />
@@ -933,7 +933,7 @@ package a.b.c.d;
 public class FooMap extends WrappingMapTemplate<Foo> ...
 public class FooArrayMap extends WrappingMapTemplate<Foo> ...
  
-package x.y.z;
+package x.y.z.test;
 public class BarArray extends DirectArrayTemplate<Bar> ...
 public class BarMapArray extends DirectArrayTemplate<Bar> ...</code></pre> |
 | unions <br /> | The name of the union class is determined in two ways. <br />
