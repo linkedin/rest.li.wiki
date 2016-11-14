@@ -965,11 +965,12 @@ Class name is the name of the typeref.
 {
   "type" : "typeref",
   "name" : "a.b.c.d.Bar",
+  "package" : "a.b.c.d.test",
   "ref"  : [ "int", "string" ] 
 }
 </code></pre>*Java package and class* <br />
 <br />  <pre><code>
-package a.b.c.d;
+package a.b.c.d.test;
 public class Bar extends UnionTemplate implements HasTyperefInfo {
   ...
   public TyperefInfo typerefInfo() 
