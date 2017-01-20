@@ -320,11 +320,12 @@ The REST Request Handler interface looks like:
 
 ### Filter Chains
 The filter chain provides a mechanism for doing special processing for each request and response in the system. For example, logging, statistics collections, etc., are appropriate for this layer.
-The following diagrams shows where filter chains fit in the R2 layering:
 
 The FilterChain provides methods for adding new filters and for processing requests, responses, and errors.
 Requests pass through the filter chain starting from the beginning and move towards the end. Responses and errors start from the end of the filter chain and move towards the beginning.
+
 If an error occurs while a request moves through the filter chain (either due to a thrown Exception or due to an onError(...) call), then the error is first sent to the filter that raised the error and then it moves back towards the beginning of the filter chain. Any filters that show up after the filter that threw the exception will not get a chance to process the request.
+
 ### Filters
 R2 provides a set of interfaces that can be implemented to intercept different types of messages. They are:
 
