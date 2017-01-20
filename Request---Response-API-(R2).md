@@ -338,7 +338,7 @@ R2 provides a set of interfaces that can be implemented to intercept different t
  - RestRequestFilter
  - RestResponseFilter
 
-Messages filters can be used to handle both REST and RPC messages in an abstract way (as Requests and Responses). RPC filters and REST filters can be used to handle messages of the specific type (RPC or REST). RPC and REST filters can be implemented by a single class. However, RPC and REST filters will override the hooks provided by Message filters, so they should not be used together.
+Messages filters can be used to handle messages in an abstract way (as Requests and Responses). REST filters can be used to handle messages of the specific type (REST or possibly another type, like STREAM). Different types of filters should not be used together, as they override the hooks provided by the Message filters. 
 
 ###Wire Attributes
 Wire attributes provide a mechanism to send "side-band" data to a remote endpoint along with a request or response. They are exposed at the filter chain layer and can be queried or modified by filters. They are not made available at the request / response layer because the entity (and headers, for REST) should supply all of the data necessary to process a request or response.
