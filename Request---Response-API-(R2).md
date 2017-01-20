@@ -26,7 +26,7 @@ Messages have a few properties that are worth describing here:
 ### Messages
 "RestMessage" is the root of the message hierarchy. All messages in R2 contain an "entity" (which may be empty), and corresponds to the request or response data. For REST, the R2 entity is equivalent to a REST entity. For Streaming, because of the nature of streaming, the R2 entity is replaced by an EntityStream. R2 Streaming will be discussed more fully in a separate doc.
  
-RestMessage has the following interface:
+RestMessage has the following interface (Note: all code snippets have been simplified here for documentation purposes, and may not reflect the full complexity of the class hierarchy):
 <pre><code>public interface RestMessage
 {
   /**
@@ -44,5 +44,38 @@ RestMessage has the following interface:
    * @return a builder for this message
    */
   RestMessageBuilder<? extends RestMessageBuilder<?>> builder();
+}
+</code></pre>
+
+In addition to an entity, all messages provide a builder that can be used to copy the message and modify its copy. In the case of the Message above, the builder is a RestMessageBuilder.
+RestMessages are subdivided into RestRequests and RestResponses. The interfaces for these are described below.
+
+### RestRequest
+A request has a URI. This provides information to the client about how to direct the request - for example, which protocol to use, which server to connect to, what service to invoke, etc. R2 can be used with D2 (Dynamic Discovery), so in those cases URNs will be used for the URI. These URNs will be resolved internally by the Dynamic Discovery system.
+<pre><code>public interface RestRequest extends MessageHeaders
+{
+  /**
+   * Returns the URI for this request.
+   *
+   * @return the URI for this request
+   */
+  URI getURI();
+
+  /**
+   * Returns the REST method for this request.
+   *
+   * @return the REST method for this request
+   * @see com.linkedin.r2.message.rest.RestMethod
+   */
+  String getMethod();
+ 
+  /**
+   * Returns a {@link RestRequestBuilder}, which provides a means of constructing a new request using
+   * this request as a starting point. Changes made with the builder are not reflected by this
+   * request instance.
+   *
+   * @return a builder for this request
+   */
+  RestRequestBuilder builder();
 }
 </code></pre>
