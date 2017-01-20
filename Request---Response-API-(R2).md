@@ -327,14 +327,15 @@ Requests pass through the filter chain starting from the beginning and move towa
 If an error occurs while a request moves through the filter chain (either due to a thrown Exception or due to an onError(...) call), then the error is first sent to the filter that raised the error and then it moves back towards the beginning of the filter chain. Any filters that show up after the filter that threw the exception will not get a chance to process the request.
 ### Filters
 R2 provides a set of interfaces that can be implemented to intercept different types of messages. They are:
-Message filters
-MessageFilter - intercepts both requests and responses
-RequestFilter
-ResponseFilter
-REST filters
-RestFilter - intercepts both REST requests and REST responses
-RestRequestFilter
-RestResponseFilter
+
+- Message filters
+ - MessageFilter - intercepts both requests and responses
+ - RequestFilter
+ - ResponseFilter
+- REST filters
+ - RestFilter - intercepts both REST requests and REST responses
+ - RestRequestFilter
+ - RestResponseFilter
 
 Messages filters can be used to handle both REST and RPC messages in an abstract way (as Requests and Responses). RPC filters and REST filters can be used to handle messages of the specific type (RPC or REST). RPC and REST filters can be implemented by a single class. However, RPC and REST filters will override the hooks provided by Message filters, so they should not be used together.
 
