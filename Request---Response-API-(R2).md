@@ -53,7 +53,7 @@ RestMessages are subdivided into RestRequests and RestResponses. The interfaces 
 ### RestRequest
 A request has a URI. This provides information to the client about how to direct the request - for example, which protocol to use, which server to connect to, what service to invoke, etc. R2 can be used with D2 (Dynamic Discovery), so in those cases URNs will be used for the URI. These URNs will be resolved internally by the Dynamic Discovery system.
 RestRequests add a method property, which matches the semantics for a REST message (i.e. the method is one of GET, PUT, POST, DELETE):
-<pre><code>public interface RestRequest extends MessageHeaders
+<pre><code>public interface RestRequest extends RestMessage, Request
 {
   /**
    * Returns the URI for this request.
