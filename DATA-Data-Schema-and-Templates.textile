@@ -439,6 +439,58 @@ The value of the "include" attribute should be a list of records or typerefs of 
 }
 </code></pre>
 
+h2. Deprecation
+
+Named schema, record field, and enum symbol can be deprecated using @deprecated@ property or @deprecatedSymbols@ property in enum declaration. The property value can be a string describing why the schema element is deprecated or an alternative, or simply boolean @true@. However, the latter use is discouraged and may be removed in the future. The Java binding generated for these elements will be marked as deprecated.
+
+h3. Named Schema
+
+To deprecate a named schema, add @deprecated@ property to its declaration.
+<pre><code>
+{
+  "type" : "record",
+  "name" : "Deprecated",
+  "namespace" : "com.linkedin.pegasus.generator.test",
+  "deprecated": "Use Foo instead.",
+  "fields" : [
+    ...
+  ]
+}
+</code></pre>
+
+h3. Record Field
+
+To deprecate a record field, add @deprecated@ property to its declaration.
+<pre><code>
+{
+  "type" : "record",
+  "name" : "Foo",
+  "namespace" : "com.linkedin.pegasus.generator.test",
+  "fields" : [
+    {
+      "name" : "deprecatedInt",
+      "type" : "int",
+      "deprecated": "Reason for int deprecation."
+    }
+  ]
+}
+</code></pre>
+
+h3. Enum Symbol
+
+To deprecate an enum symbol, add @deprecatedSymbols@ property to the enum declaration. The value of the property is a map from the symbol name to a string description.
+<pre><code>
+{
+  "name" : "Planet",
+  "namespace" : "com.linkedin.pegasus.generator.test",
+  "type" : "enum",
+  "symbols" : [ "MERCURY", "VENUS", "EARTH", "MARS", "JUPITER", "SATURN", "URANUS", "NEPTUNE", "PLUTO" ],
+  "deprecatedSymbols": {
+    "PLUTO": "Reclassified as dwarf planet."
+  }
+}
+</code></pre>
+
 <a name="HowDataisSerializedforTransport"></a>
 
 h1. How Data is Serialized for Transport
