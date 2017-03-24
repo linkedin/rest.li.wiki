@@ -123,16 +123,25 @@ h2. Using the Rest.li Data Validator For Servers
 
 The Rest.li data validator can be called directly or indirectly using the validation filters. When the resource calls it directly, it gets specific error messages about where and why the validation failed, and can decide how to handle the error. When a filter is used instead, the resource does not get to examine why validation failed. Instead, the client gets an error response with a message describing why the validation failed. The validation filters are convenient if you want to simply discard invalid requests or responses. On the other hand, if you need to log the error or fail requests for only certain types of errors, you need to call the validator directly.
 
-h3. Request validation with the input validation filter
+h3. Request validation before resource handling
 
-The "RestLiInputValidationFilter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/validation/RestLiInputValidationFilter.java rejects all invalid requests automatically. It sends a 422 (Unprocessable Entity) error response back to the client if the data is invalid. A sample error message is:
+The "RestLiValidationFilter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/validation/RestLiValidationFilter.java rejects all invalid requests automatically. It sends a 422 (Unprocessable Entity) error response back to the client if the data is invalid. A sample error message is:
 ```
 ERROR :: /stringA :: ReadOnly field present in a create request
 ERROR :: /stringB :: field is required but not found and has no default value
 ```
+
+h3. Response validation after resource handling
+
+The RestLiValidationFilter also discards all invalid responses. The filter sends a 500 error response back to the client if the response is invalid. A sample error message is:
+```
+ERROR :: /stringA :: length of "Lorem ipsum dolor sit amet" is out of range 1...10
+ERROR :: /stringB :: field is required but not found and has no default value
+```
+
 "Rest.li Filters - Configuration":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters#configuring-filters explains how to install the filter.
 
-h3. Request validation in the resource
+h3. Request validation during resource handling
 
 To use the Rest.li data validator explicitly, it needs to be declared as a method parameter using the %<code>@ValidatorParam</code>% annotation.
 For example, to validate the input of a create request,
@@ -172,15 +181,7 @@ public BatchUpdateResult<Integer, Fortune> batchUpdate(BatchPatchRequest<Integer
 
 The "ValidationDemoResource":https://github.com/linkedin/rest.li/blob/master/restli-int-test-server/src/main/java/com/linkedin/restli/examples/greetings/server/ValidationDemoResource.java class shows how to use the validator for each resource method type.
 
-h3. Response validation with the output validation filter
-
-The "RestLiOutputValidationFilter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/validation/RestLiOutputValidationFilter.java discards all invalid responses. The filter sends a 500 error response back to the client if the response is invalid. A sample error message is:
-```
-ERROR :: /stringA :: length of "Lorem ipsum dolor sit amet" is out of range 1...10
-ERROR :: /stringB :: field is required but not found and has no default value
-```
-
-h3. Response validation in the resource
+h3. Response validation during resource handling
 
 Similar to request validation, the Rest.li data validator needs to be declared as a method parameter.
 For example:
