@@ -55,6 +55,7 @@ Consider the following functions:
 @encoded@ and @reducedEncoded@ will be used in the sections below.
 
 h3. JSON Serialization of Data Schema
+
 Rest.li objects defined using Pegasus Data Schema (PDSC) is serialized as JSON representation for transportation over the wire. For detailed transport serialization, please see "How Data is Serialized for Transport":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates#how-data-is-serialized-for-transport.
 
 h3. Rest.li Protocol 2.0 Object Representation
