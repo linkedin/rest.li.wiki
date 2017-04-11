@@ -358,4 +358,4 @@ In the HTTP transport there is a standard transformation of our REST messages to
 Wire attributes are transported as headers, using the attribute name.
 
 ### Transport Protocol
-Under the hood, request will be encoded based on [Rest.li protocol]<https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol>, and sent over the wire to the server.
+Under the hood, request will be encoded based on [Rest.li protocol](https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol), and sent over the wire to the server.
