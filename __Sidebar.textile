@@ -3,6 +3,7 @@
 ** "List of D2 configuration properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties
 * "Request Response API":https://github.com/linkedin/rest.li/wiki/Request---Response-API-(R2)
 * "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
+* "Rest.li Protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol
 * "Rest.li":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
 ** "Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-2-restli-server
 *** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
