@@ -305,7 +305,7 @@ The main interface in this layer is the Client interface, shown here:
 Requests are made asynchronously using either Futures or Callbacks (see Callback section for details).
 
 ### Request Protocol
-Under the hood, request will be encoded based on "Rest.li protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol", and sent over the wire to the server.
+Under the hood, request will be encoded based on "Rest.li protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol, and sent over the wire to the server. please see "How Data is Serialized for Transport":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates#how-data-is-serialized-for-transport.
 
 ### Request Handler API
 The Request Handler API is the server-side counterpart to the client, as shown in this diagram:
