@@ -304,9 +304,6 @@ The main interface in this layer is the Client interface, shown here:
 </code></pre>
 Requests are made asynchronously using either Futures or Callbacks (see Callback section for details).
 
-### Request Protocol
-Under the hood, request will be encoded based on "Rest.li protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol, and sent over the wire to the server.
-
 ### Request Handler API
 The Request Handler API is the server-side counterpart to the client, as shown in this diagram:
 
@@ -359,3 +356,6 @@ The transport bridges convert our abstract requests, response, and wire attribut
 HTTP Transport
 In the HTTP transport there is a standard transformation of our REST messages to equivalent HTTP messages.
 Wire attributes are transported as headers, using the attribute name.
+
+### Transport Protocol
+Under the hood, request will be encoded based on "Rest.li protocol"<https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol>, and sent over the wire to the server.
