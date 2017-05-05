@@ -21,6 +21,7 @@ Rest.li has provided "ClientQueryTunnelFilter":https://github.com/linkedin/rest.
 <pre><code>
    requestContext.putLocalAttr(R2Constants.FORCE_QUERY_TUNNEL, true);
 </code></pre>
+
 * On receiving a rest request at server, ServerQueryTunnelFilter will invoke QueryTunnelUtil.decode to convert request back to its original form based on a special header set by ClientQueryTunnelFilter, that is, @X-HTTP-Method-Override@.
  
 h2. Request Without Body
