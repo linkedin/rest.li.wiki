@@ -1,9 +1,9 @@
 h2. Contents
 
 * "Introduction":#Introduction
-* "ClientQueryTunnelFilter and ServerQueryTunnelFilter"#query-tunnel-filter
-* "Request Without Body"#request-without-body
-* "Request With Body"#request-with-body
+* "ClientQueryTunnelFilter and ServerQueryTunnelFilter":#query-tunnel-filter
+* "Request Without Body":#request-without-body
+* "Request With Body":#request-with-body
 
 h2. Introduction
 
