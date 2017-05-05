@@ -14,8 +14,10 @@ h2. ClientQueryTunnelFilter and ServerQueryTunnelFilter
 Rest.li has provided ClientQueryTunnelFilter (R2 client filter) and ServerQueryTunnelFilter (R2 server filter) to support such HTTP method customization. These two filters behaves as follows:
 
 * On sending a rest request from client, ClientQueryTunnelFilter will invoke QueryTunnelUtil.encode to encode a standard non-POST rest.li request by moving the query param line into the body, and reformulating the request as a POST. The original method is specified by the @X-HTTP-Method-Override@ header. This header is important to indicate that on the server side we can should proper decoding to get back original request. User can indicate whether they want to perform such encoding in two ways:
-1.Either by specifying a queryPostThreshold in initializing ClientQueryTunnelFilter. That means if the rest request raw query length is greater than this specified queryPostTreshold, ClientQueryTunnelFilter will automatically convert this request to POST.
-2.Or by forcing request conversion to specify in request context
+
+Ei# ther by specifying a queryPostThreshold in initializing ClientQueryTunnelFilter. That means if the rest request raw query length is greater than this specified queryPostTreshold, ClientQueryTunnelFilter will automatically convert this request to POST.
+
+# Or by forcing request conversion to specify in request context
 <pre><code>
    requestContext.putLocalAttr(R2Constants.FORCE_QUERY_TUNNEL, true);
 </code></pre>
