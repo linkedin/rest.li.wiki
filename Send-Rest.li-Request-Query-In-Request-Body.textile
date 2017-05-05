@@ -6,9 +6,11 @@ h2. Contents
 * "Request With Body"#request-with-body
 
 h2. Introduction
+
 "Rest.li protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol specifies what HTTP method will be used for each type of Rest.li request. However, sometimes due to security constraint (i.e. not wanting to send some sensitive information in URI) or jetty buffer limitation (i.e. there may pose a threshold on the longest query that can go through), we may want to customize the HTTP method used to send a particular Rest.li request to a Rest.li server.
 
 h2. ClientQueryTunnelFilter and ServerQueryTunnelFilter
+
 Rest.li has provided ClientQueryTunnelFilter (R2 client filter) and ServerQueryTunnelFilter (R2 server filter) to support such HTTP method customization. These two filters behaves as follows:
 
 * On sending a rest request from client, ClientQueryTunnelFilter will invoke QueryTunnelUtil.encode to encode a standard non-POST rest.li request by moving the query param line into the body, and reformulating the request as a POST. The original method is specified by the @X-HTTP-Method-Override@ header. This header is important to indicate that on the server side we can should proper decoding to get back original request. User can indicate whether they want to perform such encoding in two ways:
