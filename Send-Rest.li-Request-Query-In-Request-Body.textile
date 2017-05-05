@@ -47,6 +47,7 @@ h2. Request With Body
 For a rest.li request with body, for example, a BATCH_UPDATE request like this @http://localhost?ids=List(1,2,3)@, the transformed POST request will be of Content-Type of multipart/mixed with 2 sections: 
 # The first section should be of type x-www-form-urlencoded and contain the query params 
 # The second should contain what would have been the original body, along with it's associated content-type. 
+
 It will look as follows:
 <pre><code>
     curl -X POST -H "X-HTTP-Method-Override: GET" -H "Content-Type: multipart/mixed, boundary=xyz" 
@@ -55,6 +56,7 @@ It will look as follows:
               http://localhost 
 </code></pre>  
 Here,   
+
 * change GET to POST (@-X POST@)
 * add X-HTTP-Method-Override header for original HTTP method (@-H "X-HTTP-Method-Override: GET"@) 
 * add Content-Type header (@-H "Content-Type: multipart/mixed, boundary=xyz"@). Note that here we need to specify a boundary delimiter (here we use @xyz@ for illustration) for multipart body, this delimiter needs to be unique and not appearing in your request content body or url.
