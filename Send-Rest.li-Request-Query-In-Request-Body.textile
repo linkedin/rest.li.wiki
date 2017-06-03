@@ -50,7 +50,7 @@ For a rest.li request with body, for example, a BATCH_UPDATE request like this @
 
 It will look as follows:
 <pre><code>
-    curl -X POST -H "X-HTTP-Method-Override: PUT" -H "Content-Type: multipart/mixed, boundary=xyz" 
+    curl -X POST -H "X-HTTP-Method-Override: PUT" -H "Content-Type: multipart/mixed; boundary=xyz" 
        --data $'--xyz\r\nContent-Type: application/x-www-form-urlencoded\r\n\r\nids=List(1,2,3)\r\n--xyz\r\n 
               Content-Type: application/json\r\n\r\n{"foo":"bar"}\r\n--xyz--' 
               http://localhost 
