@@ -1554,7 +1554,7 @@ The Rest.li server framework also includes support for returning CollectionMetad
 
 FINDER methods that can provide the @total@ number of matching results should do so by returning an appropriate @CollectionResult@ or @BasicCollectionResult@ object.
 
-The Rest.li server framework will automatically construct @Link@ objects to the previous page (if start > 0) and the next page (if the response includes count results).
+@total@ value must be set in your resources in order for Rest.li framework to automatically construct @Link@ objects to the previous page (if start > 0) and the next page (if the response includes count results).
 
 Example request illustrating use of start & count pagination parameters, and resulting links in CollectionMetadata:
 <pre><code>
