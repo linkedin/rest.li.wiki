@@ -26,7 +26,8 @@ The Pegasus schema definition language is inspired by the "Avro 1.4.1 specificat
 
 The Pegasus schema differs from Avro in the following ways:
 * Pegasus uses "optional" to indicate that a field in a record is optional. Union with null should not be used to indicate an optional field. Future versions of Pegasus may remove the null type from the schema definition language.
-* Pegasus default values for union types must include the member type discriminator. Avro default values for union types do not include the member type discriminator. The type of the Avro union default value is always the 1st member type of the union.
+* Pegasus unions can have more than one member of the same type. This is supported by specifying an alias for each member which is unique within that union.
+* Pegasus default values for union types must include the member discriminator. Avro default values for union types do not include the member discriminator. The type of the Avro union default value is always the 1st member type of the union.
 * Pegasus implements a mechanism for including all the fields from another record into the current record.
 * Pegasus schema files have file names that ends with @.pdsc@ instead of @.avsc@.
 * The Pegasus code generator also implements resolvers similar to Java class loaders that allow each named schema to be specified in a different source file.
@@ -88,7 +89,7 @@ com/linkedin/pegasus/generator/examples/Foo.pdsc
 com/linkedin/pegasus/generator/examples/FooWithNamespaceOverride.pdsc (please see Java Binding section to see how this "package" affects generated java class.)
 <pre><code>{
   "type" : "record",
-  "name" : "Foo",
+  "name" : "FooWithNamespaceOverride",
   "namespace" : "com.linkedin.pegasus.generator.examples",
   "package" : "com.linkedin.pegasus.generator.examples.record",
   "doc" : "A foo record",
@@ -336,6 +337,76 @@ optional field absent
 
 Note Avro uses the union approach because Avro serialization is optimized to not include a field identifier in the serialized data.
 
+h2. Union
+
+Union is a powerful way to model polymorphic data in Pegasus. If a field inside a record can take different values at different times, it is best modeled as an Union with those value types as its members. Here is an example union definition with @string@ and @array@ as its members.
+
+<pre><code>
+{
+  "type" : "record",
+  "name" : "RecordWithUnion",
+  "namespace" : "com.linkedin.pegasus.examples",
+  "fields" :
+  [
+    {
+      "name" : "result",
+      "type" : [
+        "string",
+        {
+          "type" : "array",
+          "items" : "Result"
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+
+h3. Union With Members Of The Same Type
+
+In addition to the unions with disparate member types, Pegasus unions can have more than one member of the same type inside a single union definition. Such unions must specify an unique alias for each member in the union definition. When an alias is specified, it acts as the member's discriminator unlike the member type name on the standard unions defined above.
+
+In the example below, the union definition has a @string@ and two @array@ members with unique aliases for each of them.
+
+<pre><code>
+{
+  "type" : "record",
+  "name" : "RecordWithAliasedUnion",
+  "namespace" : "com.linkedin.pegasus.examples",
+  "fields" :
+  [
+    {
+      "name" : "result",
+      "type" : [
+        {
+          "type" : "string",
+          "alias" : "message"
+        },
+        {
+          "type": {
+            "type" : "array",
+            "items" : "Result"
+          },
+          "alias" : "successResults"
+        },
+        {
+          "type": {
+            "type" : "array",
+            "items" : "Result"
+          },
+          "alias" : "failureResults"
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+
+There are few constraints that must be taken in consideration while specifying aliases for union members,
+# Aliases must be unique for each member in an union definition.
+# Aliases must be specified for either all or none of the members in an union definition.
+# Aliases cannot be specified for @null@ member types which means there can only be one null member inside an union definition.
+
 h2. Default Values
 
 A field may be declared to have a default value. The default value will be validated against the schema type of the field. For example, if the type is record and it has non-optional fields, then the default value must include the non-optional fields in the default value.
@@ -370,7 +441,7 @@ See "GetMode":#GetMode for more detailed information on how the code generated d
 
 h3. Default Values for Union Types
 
-An Avro default value for an union type does not include the member type discriminator and the type of the default value must be the first member type in the list of member types.
+An Avro default value for an union type does not include the member discriminator and the type of the default value must be the first member type in the list of member types.
 
 <pre><code>
 {
@@ -386,7 +457,7 @@ An Avro default value for an union type does not include the member type discrim
 }
 </code></pre>
 
-A Pegasus default value for an union type must include the member types discriminator. This allows the same typeref'ed union to have default values of different member types.
+A Pegasus default value for an union type must include the member discriminator. This allows the same typeref'ed union to have default values of different member types.
 
 <pre><code>
 {
@@ -396,14 +467,32 @@ A Pegasus default value for an union type must include the member types discrimi
     {
       "name"     : "foo",
       "type"     : [ "int", "string" ]
-      },
       "default"  : { "int" : 42 }
     }
   ]
 }
 </code></pre>
 
-Note the Avro syntax optimizes the most common union with null pattern that is used to represent optional fields to be less verbose. However, Pegasus has  explicit support for optional fields and discourages the use of union  with null. This significantly reduces the syntactical sugar benefit of the Avro optimization.
+For unions with aliased members, the specified alias is used as member discriminator instead of the type name.
+
+<pre><code>
+{
+  ...
+  "fields" :
+  [
+    {
+      "name"     : "foo",
+      "type"     : [
+        { "type" : "int", "alias" : "count" },
+        { "type" : "string", "alias" : "message" }
+      ],
+      "default"  : { "count" : 42 }
+    }
+  ]
+}
+</code></pre>
+
+Note the Avro syntax optimizes the most common union with null pattern that is used to represent optional fields to be less verbose. However, Pegasus has explicit support for optional fields and discourages the use of union  with null. This significantly reduces the syntactical sugar benefit of the Avro optimization.
 
 If an union type may be translated to Avro, all default values provided for the union type must be of the first member type in the list of member types. This restriction is because Avro requires default values of an union type to be of the first member type of the union.
 
