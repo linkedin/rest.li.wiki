@@ -604,7 +604,7 @@ The following table summarizes the JSON encoding.
 | map <br /> | object <br /> | { "a" : 95, "b" : 90, "c" : 85 } <br /> |
 | record (error) <br /> | object (each field is encoded using a name/value pair in the object) <br /> | { "intField" : 1, "stringField" : "abc", "fruitsField" : "APPLE" } |
 | union <br /> | null if value is null. <br />
-object if value is not null, only one name/value pair in the object, with the name being the value type's name (*NOTE that this is type name fully qualified with schema @namespace@ not schema @package@, and thus package override in PDSC will not change over-the-wire protocol.*) and value is the JSON encoded value. <br /> | null <br />
+object if member value is not null with only one name/value pair in the object. The name will be the member discriminator (*NOTE Member discriminator will be the member's alias if one is specified, else it is the member's fully qualified type name.*) and value is the JSON encoded value. <br /> | null <br />
 { "int" : 1 } <br />
 { "float" : 3.5 } <br />
 { "string" : "abc" } <br />
@@ -612,8 +612,7 @@ object if value is not null, only one name/value pair in the object, with the na
 { "map" : { "key1" : 10, "key2" : 20, "key3" : 30 } } <br />
 { "com.linkedin.generator.examples.Fruits" : "APPLE" } |
 
-
-NOTE: If you have a typeref in a union schema, then the key for that member is the ref type. E.g. for union
+If an union schema has a typeref member, then the key for that member is the dereferenced type. E.g. for union
 <pre><code>{
   "name" : "unionField",
   "type" : [
@@ -630,6 +629,21 @@ the JSON encoding for the typeref member should look like
 NOT
 
 <code>{ "a.b.c.d.Foo" : "Wrong key" }</code>
+
+Similarly, for a union with aliased members the key for the members will be its corresponding alias. For example,
+
+<pre><code>{
+  "name" : "unionField",
+  "type" : [
+    { "type" : "int", "alias" : "count" },
+    { "type" : { "type" : "typeref", "name" : "a.b.c.d.Foo", "ref"  : "string" }, "alias" : "foo" }
+  ]
+}
+</code></pre>
+
+the JSON encoding for the typeref member should look like 
+
+<code>{ "foo" : "Correct key" }</code>
 
 h4. How to serialize data to JSON
 
@@ -785,7 +799,7 @@ Their common base class for Data Schema classes is @com.linkedin.data.schema.Dat
 | @boolean isPrimitive()@ <br /> | Whether the schema type is a primitive schema type. <br /> |
 | @boolean isComplex()@ <br /> | Whether the schema type is a complex schema type, i.e. not primitive type. <br /> |
 | @Map<String,Object> getProperties()@ <br /> | Return the properties of the schema. These properties are the keys and values from the JSON fields in complex schema definitions that are not processed and interpreted by the schema parser. For primitive types, this method always return an immutable empty map. <br /> |
-| @String getUnionMemberKey()@ <br /> | If this type is used a member of a union, this the key that identifies/selects this type within the union. This value of this key is as defined by the Avro 1.4.1 specification for JSON serialization. <br /> |
+| @String getUnionMemberKey()@ <br /> | If this type is used as a member of an union without an alias, this will be the key that uniquely identifies/selects this type within the union. This value of this key is as defined by the Avro 1.4.1 specification for JSON serialization. <br /> |
 | @String toString()@ <br /> | A more human consumable formatting of the schema in JSON encoding. Space will added between fields, items, names, values, ... etc. <br /> |
 | @Type getDereferencedType@ <br /> | If the type is a typeref, it will follow the typeref reference chain and return the type referenced at the end of the typeref chain. <br /> |
 | @DataSchema getDereferencedSchema@ <br /> | If the type is a typeref, it will follow the typeref reference chain and return the DataSchema referenced at the end of the typeref chain. <br /> |
@@ -811,10 +825,10 @@ The following table shows the mapping of schema types to Data Schema classes.
 @int index(String fieldName)@ <br />
 @boolean contains(String fieldName)@ <br />
 @Field getField(String fieldName)@ <br /> |
-| union <br /> | @UnionDataSchema@ <br /> | @List<DataSchema> getTypes()@ <br />
-@int index(String type)@ <br />
-@boolean contains(String type)@ <br />
-@DataSchema getType(String type)@ <br /> |
+| union <br /> | @UnionDataSchema@ <br /> | @List<Member> getMembers()@ <br />
+@boolean contains(String memberKey)@ <br />
+@DataSchema getTypeByMemberKey(String memberKey)@ <br />
+@boolean areMembersAliased()@ <br /> |
 | null <br /> | @NullDataSchema@ <br /> | |
 
 h2. Data to Schema Validation
@@ -1442,13 +1456,15 @@ If the schema cannot be determined, then throw @TemplateOutputCastException@. Th
 | @Object data()@ <br /> | Base class | Returns @Data.NULL@ if the union has a null value, else return the underlying @DataMap@ fronted by the instance. <br /> |
 | @String toString()@ <br /> | Base class | Equivalent to @data().toString()@. <br /> |
 
-The code generator generates the following methods in the generated class for each member type of the union. In the following table, _MemberName_ is the name derived from the (non-fully qualified) name of the member type with the first character capitalized.
+The code generator generates the following methods in the generated class for each member type of the union. In the following table, _MemberKey_ is either the member's alias (if specified) or the member's non-fully qualified type name with the first character capitalized.
 
 |_. Method |_. Description <br /> |
-| boolean is<em>MemberName</em>() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
-| _T_ get<em>MemberName</em>() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName_. @T@ is Java type of the value. If the current value is not of this type, then throw @TemplateOutputCastException@. <br /> |
-| _void_ set<em>MemberName</em>(<em>T</em> value) <br /> | Sets the specified value into the union. <br /> |
+| @U createWithMemberKey(T value)@ <br /> | Create a union instance with the specified value for the member identified by _MemberKey_. <br /> |
+| @boolean isMemberKey()@ <br /> | Returns whether the value of the union is of the member identified by the _MemberKey_. <br /> |
+| @T getMemberKey()@ <br /> | Returns the value of the union if it is for the member identified by _MemberKey_. @T@ is the Java type of the value and if the current value is not of this type, then throw @TemplateOutputCastException@. <br /> |
+| @void setMemberKey(T value)@ <br /> | Sets the specified value into the union. <br /> |
 
+Here is an example generated class for a union who's members are not aliased.
 
 <pre><code>
 package com.linkedin.pegasus.examples;
@@ -1491,6 +1507,47 @@ public class Foo extends RecordTemplate
         public boolean isMap() ...
         public LongMap getMap() ...
         public void setMap(LongMap value) ...
+    }
+
+    public static class Fields extends PathSpec
+    {
+        ...
+        public Foo.Fields Foo() { ... }
+    }
+}
+</code></pre>
+
+For a union who's members are aliased, the generated methods will use the alias instead of the member's type name like illustrated below.
+
+<pre><code>
+package com.linkedin.pegasus.examples;
+
+...
+public class Foo extends RecordTemplate
+{
+    ...
+    public final static class UnionField extends UnionTemplate
+    {
+        public UnionField() ...
+        public UnionField(Object data) ...
+
+        // int with alias ({ "type" : "int", "alias" : "count" })
+        public UnionField createWithCount(Integer value) ...
+        public boolean isCount() ...
+        public Integer getCount() ...
+        public void setCount(Integer value) ...
+
+        // string with alias ({ "type" : "string", "alias" : "message" })
+        public UnionField createWithMessage(String value) ...
+        public boolean isMessage() ...
+        public String getMessage() ...
+        public void setMessage(String value) ...
+
+        // another string with alias ({ "type" : "string", "alias" : "greeting" })
+        public UnionField createWithGreeting(String value) ...
+        public boolean isGreeting() ...
+        public String getGreeting() ...
+        public void setGreeting(String value) ...
     }
 
     public static class Fields extends PathSpec
