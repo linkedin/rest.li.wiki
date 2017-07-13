@@ -339,7 +339,7 @@ Note Avro uses the union approach because Avro serialization is optimized to not
 
 h2. Union
 
-Union is a powerful way to model polymorphic data in Pegasus. If a field inside a record can take different values at different times, it is best modeled as an Union with those value types as its members. Here is an example union definition with @string@ and @array@ as its members.
+Union is a powerful way to model data can be of a different type at different scenarios. Record fields that have this behavior can be defined as a Union type with the expected value types as its members. Here is an example union definition with @string@ and @array@ as its members.
 
 <pre><code>
 {
@@ -364,7 +364,7 @@ Union is a powerful way to model polymorphic data in Pegasus. If a field inside 
 
 h3. Union With Members Of The Same Type
 
-In addition to the unions with disparate member types, Pegasus unions can have more than one member of the same type inside a single union definition. Such unions must specify an unique alias for each member in the union definition. When an alias is specified, it acts as the member's discriminator unlike the member type name on the standard unions defined above.
+In addition to the unions with disparate member types, Pegasus unions can have more than one member of the same type inside a single union definition. For example, an union can have any number of same primitive types, arrays of any type, maps of any value type, typerefs dereferencing to any type and other standard named types. Such unions must specify an unique alias for each member in the union definition. When an alias is specified, it acts as the member's discriminator unlike the member type name on the standard unions defined above.
 
 In the example below, the union definition has a @string@ and two @array@ members with unique aliases for each of them.
 
