@@ -339,7 +339,7 @@ Note Avro uses the union approach because Avro serialization is optimized to not
 
 h2. Union
 
-Union is a powerful way to model data can be of a different type at different scenarios. Record fields that have this behavior can be defined as a Union type with the expected value types as its members. Here is an example union definition with @string@ and @array@ as its members.
+Union is a powerful way to model data that can be of different types at different scenarios. Record fields that have this behavior can be defined as a Union type with the expected value types as its members. Here is an example  of a record field defined an a union with @string@ and @array@ as its members.
 
 <pre><code>
 {
@@ -364,7 +364,15 @@ Union is a powerful way to model data can be of a different type at different sc
 
 h3. Union With Members Of The Same Type
 
-In addition to the unions with disparate member types, Pegasus unions can have more than one member of the same type inside a single union definition. For example, an union can have any number of same primitive types, arrays of any type, maps of any value type, typerefs dereferencing to any type and other standard named types. Such unions must specify an unique alias for each member in the union definition. When an alias is specified, it acts as the member's discriminator unlike the member type name on the standard unions defined above.
+In addition to the unions with disparate member types, Pegasus unions can have more than one member of the same type inside a single union definition. For example a union can have multiple members that are of,
+
+* same primitive type
+* same named complex type
+* array of same or different item types
+* map of same or different value types
+* typeref dereferenced to same type.
+
+Such unions **must** specify an unique alias for each member in the union definition. When an alias is specified, it acts as the member's discriminator unlike the member type name on the standard unions "defined above":#union.
 
 In the example below, the union definition has a @string@ and two @array@ members with unique aliases for each of them.
 
@@ -403,9 +411,9 @@ In the example below, the union definition has a @string@ and two @array@ member
 </code></pre>
 
 There are few constraints that must be taken in consideration while specifying aliases for union members,
-# Aliases must be unique for each member in an union definition.
-# Aliases must be specified for either all or none of the members in an union definition.
-# Aliases cannot be specified for @null@ member types which means there can only be one null member inside an union definition.
+# Aliases must be unique for each member in a union definition.
+# Aliases must be specified for either all or none of the members in a union definition.
+# Aliases cannot be specified for @null@ member types which means there can only be one null member inside a union definition.
 
 h2. Default Values
 
@@ -441,7 +449,7 @@ See "GetMode":#GetMode for more detailed information on how the code generated d
 
 h3. Default Values for Union Types
 
-An Avro default value for an union type does not include the member discriminator and the type of the default value must be the first member type in the list of member types.
+An Avro default value for a union type does not include the member discriminator and the type of the default value must be the first member type in the list of member types.
 
 <pre><code>
 {
@@ -457,7 +465,7 @@ An Avro default value for an union type does not include the member discriminato
 }
 </code></pre>
 
-A Pegasus default value for an union type must include the member discriminator. This allows the same typeref'ed union to have default values of different member types.
+A Pegasus default value for a union type must include the member discriminator. This allows the same typeref'ed union to have default values of different member types.
 
 <pre><code>
 {
@@ -494,7 +502,7 @@ For unions with aliased members, the specified alias is used as member discrimin
 
 Note the Avro syntax optimizes the most common union with null pattern that is used to represent optional fields to be less verbose. However, Pegasus has explicit support for optional fields and discourages the use of union  with null. This significantly reduces the syntactical sugar benefit of the Avro optimization.
 
-If an union type may be translated to Avro, all default values provided for the union type must be of the first member type in the list of member types. This restriction is because Avro requires default values of an union type to be of the first member type of the union.
+If a union type may be translated to Avro, all default values provided for the union type must be of the first member type in the list of member types. This restriction is because Avro requires default values of a union type to be of the first member type of the union.
 
 h2. Including Fields from Another Record
 
@@ -612,7 +620,7 @@ object if member value is not null with only one name/value pair in the object. 
 { "map" : { "key1" : 10, "key2" : 20, "key3" : 30 } } <br />
 { "com.linkedin.generator.examples.Fruits" : "APPLE" } |
 
-If an union schema has a typeref member, then the key for that member is the dereferenced type. E.g. for union
+If a union schema has a typeref member, then the key for that member is the dereferenced type. E.g. for union
 <pre><code>{
   "name" : "unionField",
   "type" : [
@@ -799,7 +807,7 @@ Their common base class for Data Schema classes is @com.linkedin.data.schema.Dat
 | @boolean isPrimitive()@ <br /> | Whether the schema type is a primitive schema type. <br /> |
 | @boolean isComplex()@ <br /> | Whether the schema type is a complex schema type, i.e. not primitive type. <br /> |
 | @Map<String,Object> getProperties()@ <br /> | Return the properties of the schema. These properties are the keys and values from the JSON fields in complex schema definitions that are not processed and interpreted by the schema parser. For primitive types, this method always return an immutable empty map. <br /> |
-| @String getUnionMemberKey()@ <br /> | If this type is used as a member of an union without an alias, this will be the key that uniquely identifies/selects this type within the union. This value of this key is as defined by the Avro 1.4.1 specification for JSON serialization. <br /> |
+| @String getUnionMemberKey()@ <br /> | If this type is used as a member of a union without an alias, this will be the key that uniquely identifies/selects this type within the union. This value of this key is as defined by the Avro 1.4.1 specification for JSON serialization. <br /> |
 | @String toString()@ <br /> | A more human consumable formatting of the schema in JSON encoding. Space will added between fields, items, names, values, ... etc. <br /> |
 | @Type getDereferencedType@ <br /> | If the type is a typeref, it will follow the typeref reference chain and return the type referenced at the end of the typeref chain. <br /> |
 | @DataSchema getDereferencedSchema@ <br /> | If the type is a typeref, it will follow the typeref reference chain and return the DataSchema referenced at the end of the typeref chain. <br /> |
