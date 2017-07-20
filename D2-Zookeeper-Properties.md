@@ -425,14 +425,6 @@ Note that each degrader is used to represent a server among many servers in a cl
 </tr>
 <tr>
     <td>
-        <p>degrader.logEnabled</p>
-    </td>
-    <td>
-        <p>Whether or not logging is enabled in degrader</p>
-    </td>
-</tr>
-<tr>
-    <td>
         <p>degrader.latencyToUse</p>
     </td>
     <td>
