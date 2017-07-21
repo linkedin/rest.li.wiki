@@ -53,17 +53,21 @@ A @@ReadOnly@ field cannot be set or changed by the client, ex. server-generated
 
 As a best practice, Rest.li validation annotation should not conflict with schema validation rules and custom validation rules specified in the schema. For example, @@ReadOnly@ should only be used to enforce that an optional field is not present. It should not be specified for a required field, making missing required field value valid.
 
-The "Rest.li data validator":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/java/com/linkedin/restli/common/validation/RestLiDataValidator.java will enforce the following rules for fields in request data:
+The "Rest.li data validator":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/java/com/linkedin/restli/common/validation/RestLiDataValidator.java will enforce the following rules for fields in request data based on the annotation:
 
-|_. |_. Create |_. Partial Update |_. Update |
-| <code>@ReadOnly</code> | Must not be present (See notes below) | Must not be present | Must not be present |
-| <code>@CreateOnly</code> | N/A | Must not be present | Must not be present |
+|_. |_. Create |_. Partial Update |
+| <code>@ReadOnly</code> | Must not be present (See notes below) | Must not be present |
+| <code>@CreateOnly</code> | N/A | Must not be present |
 
 Batch create, batch update, and batch partial update are treated the same as create, update, and partial update respectively. Note that validation is not turned on by default, and servers have to manually call the validator or use the validation filter.
 
 h3. Notes on @ReadOnly Validation Rules for Create Request
 
 If @@ReadOnly@ is specified to a field that is required in schema, the field is treated as optional and the validation rule enforces that the field is not present in the Create request data. While tolerated in the current implementation, such use doesn't follow best practice and may cause error in the future. 
+
+h3. Validation for Update Requests
+
+@@ReadOnly@ and @@CreateOnly@ does not affect input data validation for Rest.li update requests. This is because update is a PUT method and should contain the whole entity, unlike partial update where non-modified fields can be omitted. In the update request, the @@ReadOnly@ or @@CreateOnly@ field is expected to have the same value as the original entity (if the field was missing from the original entity, it should be missing in the update request too). _However, this is not checked by the Rest.li framework and should be checked manually in the resource implementation._
 
 h3. Specifying Rest.li Validation Annotations
 
