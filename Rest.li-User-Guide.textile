@@ -1707,55 +1707,36 @@ h3. Depending on a Service's Client Bindings
 
 Usually, developers building Rest.li services publish Java client bindings for the Rest.li resources their service provides as artifacts into a shared repository, such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
 
-To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners. They are usually the artifact with a name ending in -client, -api or -rest.  Note that the "configuration":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to <code>restClient</code>:
+To add a dependency from a gradle project, add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners. They are usually the artifact with a name ending in -client, -api or -rest.  Note that the "configuration":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to <code>restClient</code>:
 
 build.gradle:
 ```groovy
 ...
 ﻿dependencies {
   // for a local project:
-  compile project(path: ':example-rest-client', configuration: 'restClient')
+  compile project(path: ':example-api', configuration: 'restClient')
   // for a versioned artifact:
-  compile group: 'org.somegroup', name: 'some-rest-client', version: '1.0', configuration: 'restClient'
+  compile group: 'org.somegroup', name: 'example-api', version: '1.0', configuration: 'restClient'
 }
 ...
-```
-
-Then add the dependency to the build.gradle of a module:
-
-build.gradle
-```groovy
-...
-  compile spec.product.example.restClient
-  ...
 ```
 
 <a id="wiki-DataTemplates"></a>
 
 h3. Depending on Data Templates
 
-To add a dependency to Java bindings for data models, add a <code>dataTemplate</code> configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, for example:
+To add a dependency to Java bindings for data models, add a <code>dataTemplate</code> configured dependency in your build.gradle, for example:
 
-product_spec.json
-<pre><code>
-...
-﻿    "example": {
-      "restClient": {
-        "group": "com.linkedin.example",
-        "name": "data",
-        "version": "@spec.product.example.version@",
-        "configuration": "dataTemplate"
-      },
-      "version": "0.0.1"
-    }
-  ...
-</code></pre>
-
-build.gradle
+build.gradle:
 ```groovy
 ...
-  compile spec.product.example.data
-  ...
+﻿dependencies {
+  // for a local project:
+  compile project(path: ':example-api', configuration: 'dataTemplate')
+  // for a versioned artifact:
+  compile group: 'org.somegroup', name: 'example-api', version: '1.0', configuration: 'dataTemplate'
+}
+...
 ```
 
 Note that you should not usually need to add such a dependency when adding a <code>restClient</code> dependency, as the <code>restClient</code> should bring in the <code>dataTemplate</code> transitively.
