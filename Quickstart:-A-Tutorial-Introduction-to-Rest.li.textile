@@ -3,15 +3,15 @@ h1. Contents
 * "Introduction":#introduction
 * "Example Source Code - Top Level Structure":#example-source-code--top-level-structure
 * "Creating a Server":#creating-a-server
-** "Step 1. Data Definition":#step-1-data-definition
-** "Step 2. Generating Java Record Templates":#step-2-generating-java-record-templates
-** "Step 3. Creating a Rest.li Server Resource":#step-3-creating-a-restli-server-resource
+** "Step 1. Define Data Schema":#step-1-define-data-schema
+** "Step 2. Generating Java Bindings":#step-2-generate-java-bindings
+** "Step 3. Implement Rest.li Server Resource":#step-3-implement-restli-server-resource
 ** "Step 4. Build and Run the Server":#step-4-build-and-run-the-server
-** "The Server's Public Interface":#the-servers-public-interface
+* "Publishing Server’s Interface Definition":#publishing-servers-interface-definition
 * "Creating a Client":#creating-a-client
-** "Step 1. Generating Client Code":#step-1-generating-client-code
-** "Step 2. Creating a Client Class":#step-2-creating-a-client-class
-** "Step 3. Building and Testing the Client":#step-3-building-and-testing-the-client
+** "Step 1. Generate Client Request Builders":#step-1-generate-client-request-builders
+** "Step 2. Implement Client Class":#step-2-implement-client-class
+** "Step 3. Build and Run the Client":#step-3-build-and-run-the-client
 * "Recap":#recap
 
 h1. Introduction
@@ -480,7 +480,7 @@ Building in the client directory generates java classes that represent the resou
 
 *Note:* You may also see two additional files: @FortuneBuilders.java@ and @FortunesGetBuilder.java@. These are deprecated interfaces that were used prior to Rest.li v1.24.4. If you are just getting started with Rest.li and using the latest version you can ignore these files.
 
-h2. Step 2. Implement a Client Class
+h2. Step 2. Implement Client Class
 
 Creating a client involves using a few classes to handle connecting to the server, and using the Builder classes generated in the previous step to construct requests. Let's see how that works before we look at the actual client code.
 
@@ -561,7 +561,7 @@ public class RestLiFortunesClient {
 }
 </code></pre>
 
-h2. Step 3. Build and Test the Client
+h2. Step 3. Build and Run the Client
 
 With your client code in place, your directory structure should look like this:
 
