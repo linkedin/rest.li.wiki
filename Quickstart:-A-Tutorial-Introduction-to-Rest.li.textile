@@ -55,15 +55,15 @@ h4. file: example-standalone-app/build.gradle
     mavenCentral()
   }
   dependencies {
-    classpath 'com.linkedin.pegasus:gradle-plugins:5.0.19'
+    classpath 'com.linkedin.pegasus:gradle-plugins:11.0.17'
   }
 }
 
 task wrapper(type: Wrapper) {
-  gradleVersion = '2.12'
+  gradleVersion = '4.1'
 }
 
-final pegasusVersion = '5.0.19'
+final pegasusVersion = '11.0.17'
 ext.spec = [
   'product' : [
     'pegasus' : [
