@@ -114,8 +114,7 @@ will generate an Idea project ready to open in Idea. Using Idea or Eclipse is a 
 
 Here's how the structure of your top-level project should look as we begin:
 
-<pre><code>
-example-standalone-app/
+<pre><code>example-standalone-app/
 +- build.gradle
 +- settings.gradle
 +- api/
@@ -388,7 +387,7 @@ h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com.example.fo
   "namespace" : "com.example.fortune",
   "path" : "/fortunes",
   "schema" : "com.linkedin.restli.example.Fortune",
-  "doc" : "Very simple RestLi Resource that serves up a fortune cookie.\n\ngenerated from: com.example.fortune.impl.FortunesResource",
+  "doc" : "Simple Rest.li Resource that serves up a fortune cookie.\n\ngenerated from: com.example.fortune.impl.FortunesResource",
   "collection" : {
     "identifier" : {
       "name" : "fortuneId",
@@ -464,6 +463,7 @@ h4. file: examples-standalone-app/client/build.gradle
 
 dependencies {
   compile project(path: ':api', configuration: 'restClient')
+  compile spec.product.pegasus.r2Netty
 }
 
 task startFortunesClient(type: JavaExec) {
