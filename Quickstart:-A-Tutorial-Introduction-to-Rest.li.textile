@@ -4,7 +4,7 @@ h1. Contents
 * "Example Source Code - Top Level Structure":#example-source-code--top-level-structure
 * "Creating a Server":#creating-a-server
 ** "Step 1. Define Data Schema":#step-1-define-data-schema
-** "Step 2. Generating Java Bindings":#step-2-generate-java-bindings
+** "Step 2. Generate Java Bindings":#step-2-generate-java-bindings
 ** "Step 3. Implement Rest.li Server Resource":#step-3-implement-restli-server-resource
 ** "Step 4. Build and Run the Server":#step-4-build-and-run-the-server
 * "Publishing Server’s Interface Definition":#publishing-servers-interface-definition
