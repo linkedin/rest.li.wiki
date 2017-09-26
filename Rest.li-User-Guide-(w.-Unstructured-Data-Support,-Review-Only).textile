@@ -58,7 +58,7 @@ h4. Rest.li Features Support For Unstructured Data
 | Resource Annotation | All | N/A | N/A |
 | Resource Method | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
 | Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
-| Transportation | Store and Forward | Reactive Streaming | N/A |
+| Transportation | "Store and Forward":https://en.wikipedia.org/wiki/Store_and_forward | "Reactive Streaming":http://www.reactive-streams.org/ | N/A |
 | Client | Any Http Client | Generated Rest.li Client | N/A |
 
 h4. Unstructured Data Resource Type
