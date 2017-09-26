@@ -1,3 +1,5 @@
+*This is an experimental feature at this point. Please consult Rest.li team before using it.*
+
 h2. Contents
 
 * "Goals":#goals
