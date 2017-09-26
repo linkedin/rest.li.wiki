@@ -43,7 +43,11 @@ h2. Contents
 ** "Rest.li-extras":#restli-extras
 * "Unstructured Data Support":#unstructured-data-support <<------------------- option 2
 
+
+
 ............ (long story not related)
+
+
 
 <a id="unstructured-data-support"></a>
 
@@ -110,5 +114,7 @@ The GET endpoint of unstructured data can be consumed by any basic HTTP client w
 d2://resumes/1
 ```
 If you open that link on a browser, it will behave like any other download endpoint.
+
+
 
 ............ (long story not related)
