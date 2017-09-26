@@ -1679,8 +1679,22 @@ h4. Initialize Online Documentation Generator
 
 h3. Support For Unstructured Data Models
 
-Not all data 
+So far, in order to define Rest.li data models, your data must be structural and definable by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data (aka BLOB) that have no defined structure? Can we create Rest.li resources for them? Yes, Rest.li now provide limited support to define resources base on unstructured data as an alternative to defined data models. 
 
+Essentially, this means that you can create a resource that serves binary/unstructured data as Rest.li response (instead of JSON).
+
+h4. What is currently supported? What is not?
+
+Supported:
+* All resource types are supported: Collection, Association and Simple
+* Resource method: GET
+
+Not Supported:
+* All types of asynchronous interface
+* Resource methods: POST, PUT, DEL
+
+h4. Define Unstructured Data-base Resource
+TBD
 
 <a id="wiki-ClientFramework"></a>
 
