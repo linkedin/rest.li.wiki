@@ -56,7 +56,7 @@ h4. Rest.li Features Support For Unstructured Data
 |_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
 | Resource Type | Collection, Simple, Association | Action | N/A |
 | Resource Annotation | All | N/A | N/A |
-| Resource Method | GET | CREATE, UPDATE, DELETE | All Batch Methods: BATCH_GET, BATCH_CREATE and FINDER etc. |
+| Resource Method | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
 | Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
 | Transportation | Store and Forward | Reactive Streaming | N/A |
 | Client | Any Http Client | Generated Rest.li Client | N/A |
