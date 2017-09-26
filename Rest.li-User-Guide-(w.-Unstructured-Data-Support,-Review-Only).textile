@@ -103,4 +103,12 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 }
 ```
 
+h4. Consume Unstructured Data
+
+The GET endpoint of unstructured data can be consumed by any basic HTTP client without Rest.li client support. The endpoint URL will look exactly like a regular Rest.li GET endpoint, for example:
+```
+d2://resumes/1
+```
+If you open that link on a browser, it will behave like any other download endpoint.
+
 ............ (long story not related)
