@@ -51,7 +51,7 @@ h3. Unstructured Data Support
 
 So far, in order to define a Rest.li data model, the data must be structural and definable by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data or "Blob":https://en.wikipedia.org/wiki/Binary_large_object that has no defined structure? Can we create Rest.li resources for them? Yes, Rest.li now provide limited support to define resources that base on binary unstructured data instead of structured JSON-based Data Models.
 
-h4. Rest.li Features Support For Unstructured Data
+h4. Feature Supports
 
 |_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
 | Resource Type | Collection, Simple, Association | Action | N/A |
@@ -63,7 +63,7 @@ h4. Rest.li Features Support For Unstructured Data
 
 h4. Unstructured Data Resource Type
 
-|_. Type |_. Record-base Resource |_. Equivalent of Binary-base Resource |
+|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
 | Collection Interface | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
 | Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
 | Association Interface | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
@@ -74,7 +74,7 @@ h4. Unstructured Data Resource Type
 
 h4. Define Unstructured Data Resource
 
-The way to define a Unstructured Data Resource is no different from how you define a regular Record-base Resource. You started by declaring your classes either by implementing the template or extending from the base interface, except that none of the these interface or templates require the _value_ type. 
+The way to define a Unstructured Data Resource is no different from how you define a regular Structured Data Resource. You started by declaring your classes either by implementing the template or extending from the base interface, except that none of the these interface or templates require the _value_ type. 
 
 ```java
 @RestLiCollection(name = "resumes", namespace = "com.example.foo")
