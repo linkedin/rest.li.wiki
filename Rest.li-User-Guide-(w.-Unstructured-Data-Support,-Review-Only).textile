@@ -1683,18 +1683,55 @@ So far, in order to define Rest.li data models, your data must be structural and
 
 Essentially, this means that you can create a resource that serves binary/unstructured data as Rest.li response (instead of JSON).
 
-h4. What is currently supported? What is not?
+h4. Rest.li Features Support
 
-Supported:
-* All resource types are supported: Collection, Association and Simple
-* Resource method: GET
+|_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
+| Resource Type | Collection, Simple, Association | Action | N/A |
+| Resource Annotation | All | N/A | N/A |
+| Resource Method | GET | CREATE, UPDATE, DELETE | All Batch Methods: BATCH_GET, BATCH_CREATE and FINDER etc. |
+| Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
+| Transportation | Store and Forward | Reactive Streaming | N/A |
+| Client | Any Http Client | Generated Rest.li Client | N/A |
 
-Not Supported:
-* All types of asynchronous interface
-* Resource methods: POST, PUT, DEL
+h4. Unstructured Data Resource Type
 
-h4. Define Unstructured Data-base Resource
-TBD
+|_. Type |_. Record-base Resource |_. Equivalent of Binary-base Resource |
+| Collection Interface | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
+| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
+| Association Interface | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
+| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
+| Simple Interface | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
+| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
+| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
+
+h4. Define Unstructured Data Resource
+The way to define a Unstructured Data Resource is no different from how you define a regular Record-base Resource. You started by declaring your classes and implement either the corresponding type interface or template, except that none of the Structured Data Interface/Template requires the _value_ type.
+
+```java
+@RestLiCollection(name = "resumes", namespace = "com.example.foo")
+public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String>
+{
+  @Override
+  public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
+  {
+    ... // your implementation
+  }
+}
+```
+
+h4. Writing Response
+Unstructured data cannot be represented as RecordTemplate. As you can see from the type interface, there is no response value type required by the resource interfaces. Therefore, there will be no "Record" to return in Unstructured Data Resource. Instead, you return unstructured data thru the @UnstructuredDataWriter@, which will be given to you from the GET interface by defining @@UnstructuredDataWriterParam@.
+
+@UnstructuredDataWriter@ includes everything the framework need to construct an proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the binary content.
+
+```java
+public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
+{
+  byte[] resumeData = ...
+  writer.setContentType("application/pdf");
+  writer.getOutputStream().write(resumeData);
+}
+```
 
 <a id="wiki-ClientFramework"></a>
 
