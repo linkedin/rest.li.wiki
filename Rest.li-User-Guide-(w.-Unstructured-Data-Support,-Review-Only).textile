@@ -28,7 +28,7 @@ h2. Contents
 ** "Dependency Injection":#dependency-injection
 ** "Asynchronous Resources":#asynchronous-resources
 ** "Online Documentation":#online-documentation
-** "Support For Unstructured Data Models":#unstructured-data-support <<------------------- option 1
+** "Unstructured Data Support":#unstructured-data-support <<------------------- option 1
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
 ** "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
@@ -41,7 +41,7 @@ h2. Contents
 ** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
-* "Support For Unstructured Data Models":#unstructured-data-support <<------------------- option 2
+* "Unstructured Data Support":#unstructured-data-support <<------------------- option 2
 
 ............ (long story not related)
 
