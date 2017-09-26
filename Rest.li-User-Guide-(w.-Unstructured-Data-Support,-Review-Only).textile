@@ -90,9 +90,9 @@ public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<S
 
 h4. Writing Response
 
-Unstructured data cannot be represented as RecordTemplate. As you can see from the type interface, there is no response value type required by the resource interfaces. Therefore, there will be no "Record" to return in Unstructured Data Resource. Instead, you return unstructured data thru the @UnstructuredDataWriter@, which will be given to you from the GET interface by defining @@UnstructuredDataWriterParam@.
+Because Unstructured data cannot be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":rest.li/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the method parameter.
 
-@UnstructuredDataWriter@ includes everything the framework need to construct an proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the binary content.
+@UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content.
 
 ```java
 public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
