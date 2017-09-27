@@ -1,6 +1,4 @@
-Rest.li is a Java framework that allows you to easily create clients and servers that use a REST style of communication. Rest.li is based on an inversion-of-control model. The framework handles most of the data flow and client/server interaction transparently and calls code you supply at the appropriate time.
-
-This document describes how to use Rest.li to build RESTful clients and servers. The first section introduces key architectural elements and provides an overview of the development process. The remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections in this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":./Quickstart:-A-Tutorial-Introduction-to-Rest.li.
+...
 
 h2. Contents
 
@@ -28,7 +26,6 @@ h2. Contents
 ** "Dependency Injection":#dependency-injection
 ** "Asynchronous Resources":#asynchronous-resources
 ** "Online Documentation":#online-documentation
-** "Unstructured Data Support":#unstructured-data-support <<------------------- option 1
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
 ** "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
@@ -41,21 +38,24 @@ h2. Contents
 ** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
-* "Unstructured Data Support":#unstructured-data-support <<------------------- option 2
+* "Unstructured Data Support":#unstructured-data-support <<-------- NEW SECTION HERE
+** "Introduction":#unstructured-data-intro
+** "Introduction":#unstructured-data-intro
+** "Introduction":#unstructured-data-intro
+** "Introduction":#unstructured-data-intro
 
 
 
 ............ (long story not related)
 
 
-
 <a id="unstructured-data-support"></a>
 
-h3. Unstructured Data Support
+h2. Unstructured Data Support
 
 So far, in order to define a Rest.li data model, the data must be structural and definable by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data or "Blob":https://en.wikipedia.org/wiki/Binary_large_object that has no defined structure? Can we create Rest.li resources for them? Yes, Rest.li now provide limited support to define resources that base on binary unstructured data instead of structured JSON-based Data Models.
 
-h4. Feature Supports
+h3. Rest.li Feature Supports
 
 |_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
 | Resource Type | Collection, Simple, Association | Action | N/A |
