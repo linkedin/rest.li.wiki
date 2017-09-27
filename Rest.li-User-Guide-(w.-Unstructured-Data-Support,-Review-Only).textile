@@ -71,7 +71,7 @@ h3. Feature Supports
 
 <a id="unstructured-data-resource-types"></a>
 
-h3. Resource Types
+h3. Unstructured Data Resource Interfaces
 
 |_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
@@ -86,10 +86,9 @@ h3. Resource Types
 
 h3. Unstructured Data Resources
 
-The way to define a Unstructured Data Resource is no different from how you define a regular Structured Data Resource. You started by declaring your classes either by implementing the template or extending from the base interface, except that none of the these interface or templates require the _value_ type. 
-
+*Example*: _A collection resource for resume download_
 ```java
-@RestLiCollection(name = "resumes", namespace = "com.example.foo")
+@RestLiCollection(name = "resumes", namespace = "com.example.talent")
 public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String>
 {
   @Override
@@ -99,6 +98,7 @@ public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<S
   }
 }
 ```
+As you can see, defining a resource for Unstructured Data isn't very different from a conventional Rest.li resource. You started by declaring your classes either by implementing the provided template or extending from the base interface of proper resource type. The key difference is that none of these interface/templates require the _value_ type.
 
 <a id="unstructured-data-response"></a>
 
