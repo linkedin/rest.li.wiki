@@ -40,11 +40,11 @@ h2. Contents
 ** "Rest.li-extras":#restli-extras
 * "Unstructured Data Support":#unstructured-data-support <<-------- NEW SECTION HERE
 ** "Structured v. Unstructured Data":#unstructured-data-intro
-** "Feature Supports":#unstructured-data-features
-** "Resource Types":#unstructured-data-resource-types
-** "Unstructured Data Resources":#unstructured-data-resource
+** "Rest.li Feature Supports":#unstructured-data-features
+** "Unstructured Data Resource Types":#unstructured-data-resource-types
+** "Unstructured Data Resource":#unstructured-data-resource
 ** "Unstructured Data Response":#unstructured-data-response
-** "Clients":#unstructured-data-clients
+** "Unstructured Data Clients":#unstructured-data-clients
 
 ...
 
