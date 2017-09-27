@@ -106,9 +106,9 @@ As you can see, defining a resource for Unstructured Data isn't very different f
 
 <a id="unstructured-data-response"></a>
 
-h4. Unstructured Data Response
+h3. Unstructured Data Response
 
-Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the method parameter.
+Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the GET method parameter.
 
 @UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content.
 
@@ -123,12 +123,12 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 
 <a id="unstructured-data-clients"></a>
 
-h4. Unstructured Data Clients
+h3. Unstructured Data Clients
 
-The GET endpoint of unstructured data can be consumed by any basic HTTP client without Rest.li client support. The endpoint URL will look exactly like a regular Rest.li GET endpoint, for example:
+The GET endpoint of unstructured data resource is intended to be consumed by HTTP client, such as Browser. There is no support in generated Rest.li client and attempts to invoke the endpoint from the client will fail to interpret the unstructured response. The endpoint URL look exactly like a regular Rest.li GET endpoint, for example:
 ```
 d2://resumes/1
 ```
-If you open that link on a browser, it will behave like any other download endpoint.
+If you open that link on a browser, it should behave like any other download endpoint.
 
 ...
