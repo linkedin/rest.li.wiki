@@ -40,11 +40,11 @@ h2. Contents
 ** "Rest.li-extras":#restli-extras
 * "Unstructured Data Support":#unstructured-data-support <<-------- NEW SECTION HERE
 ** "Structured v. Unstructured Data":#unstructured-data-intro
-** "Rest.li Feature Supports":#unstructured-data-supports
-** "Unstructured Data Resource Type":#unstructured-data-intro
-** "Define Unstructured Data Resource":#unstructured-data-intro
-** "Writing Response":#unstructured-data-intro
-** "Consume Unstructured Data":#unstructured-data-intro
+** "Feature Supports":#unstructured-data-features
+** "Resource Types":#unstructured-data-resource-types
+** "Unstructured Data Resources":#unstructured-data-resource
+** "Unstructured Data Response":#unstructured-data-response
+** "Clients":#unstructured-data-clients
 
 ...
 
@@ -52,13 +52,15 @@ h2. Contents
 
 h2. Unstructured Data Support
 
-<a id="unstructured-data-support"></a>
+<a id="unstructured-data-intro"></a>
 
 h3. Structured v. Unstructured Data
 
 So far, in order to define a Rest.li data model, the data must be structural and definable by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data or "Blob":https://en.wikipedia.org/wiki/Binary_large_object that has no defined structure? Can we create Rest.li resources for them? Yes, Rest.li now provide limited support to define resources that base on binary unstructured data instead of structured JSON-based Data Models.
 
-h3. Rest.li Feature Supports
+<a id="unstructured-data-features"></a>
+
+h3. Feature Supports
 
 |_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
 | Resource Type | Collection, Simple, Association | Action | N/A |
@@ -68,7 +70,9 @@ h3. Rest.li Feature Supports
 | Transportation | "Store and Forward":https://en.wikipedia.org/wiki/Store_and_forward | "Reactive Streaming":http://www.reactive-streams.org/ | N/A |
 | Client | Any Http Client | Generated Rest.li Client | N/A |
 
-h4. Unstructured Data Resource Type
+<a id="unstructured-data-resource-types"></a>
+
+h3. Resource Types
 
 |_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
 | Collection Interface | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
@@ -79,7 +83,9 @@ h4. Unstructured Data Resource Type
 | Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
 | Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
 
-h4. Define Unstructured Data Resource
+<a id="unstructured-data-resource"></a>
+
+h3. Unstructured Data Resources
 
 The way to define a Unstructured Data Resource is no different from how you define a regular Structured Data Resource. You started by declaring your classes either by implementing the template or extending from the base interface, except that none of the these interface or templates require the _value_ type. 
 
@@ -95,7 +101,9 @@ public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<S
 }
 ```
 
-h4. Writing Response
+<a id="unstructured-data-response"></a>
+
+h4. Unstructured Data Response
 
 Because Unstructured data cannot be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the method parameter.
 
@@ -110,7 +118,9 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 }
 ```
 
-h4. Consume Unstructured Data
+<a id="unstructured-data-clients"></a>
+
+h4. Unstructured Data Clients
 
 The GET endpoint of unstructured data can be consumed by any basic HTTP client without Rest.li client support. The endpoint URL will look exactly like a regular Rest.li GET endpoint, for example:
 ```
