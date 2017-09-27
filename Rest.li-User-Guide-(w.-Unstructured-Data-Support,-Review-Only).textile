@@ -45,7 +45,7 @@ h2. Contents
 ** "Unstructured Data Resource":#unstructured-data-resource
 ** "Unstructured Data Response":#unstructured-data-response
 ** "Unstructured Data Clients":#unstructured-data-clients
-** "Streaming Support":#unstructured-data-streaming
+** "Misc.":#unstructured-data-misc
 
 ...
 
@@ -134,7 +134,7 @@ d2://resumes/1
 ```
 If you open that link on a browser, it should behave like any other download endpoint.
 
-<a id="unstructured-data-streaming"></a>
+<a id="unstructured-data-misc"></a>
 
 h3. Misc.
 * R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
