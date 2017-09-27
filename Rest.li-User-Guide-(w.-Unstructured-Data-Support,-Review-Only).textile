@@ -62,7 +62,8 @@ So far, Rest.li data model is assumed to have structure and that structure is de
 
 h3. Feature Supports
 
-|_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
+*Table:* Unstructured Data Features List
+|_. Rest.li Features |_. Currently Support |_. Not Yet (on Roadmap) |_. Will Not Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
 | Resource Annotations | All | N/A | N/A |
 | Resource Methods | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
@@ -73,6 +74,7 @@ h3. Feature Supports
 
 h3. Unstructured Data Resource Interfaces
 
+*Table:* Mapping of Equivalent Interfaces
 |_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
 | Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
