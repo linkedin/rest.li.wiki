@@ -62,7 +62,8 @@ So far, Rest.li data model is assumed to have structure and that structure is de
 
 h3. Feature Supports
 
-*Table:* Unstructured Data Features List
+*Table:* _Unstructured Data Features List_
+
 |_. Rest.li Features |_. Currently Support |_. Not Yet (on Roadmap) |_. Will Not Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
 | Resource Annotations | All | N/A | N/A |
@@ -74,7 +75,8 @@ h3. Feature Supports
 
 h3. Unstructured Data Resource Interfaces
 
-*Table:* Mapping of Equivalent Interfaces
+*Table:* _Mapping of Equivalent Interfaces_
+
 |_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
 | Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
@@ -106,7 +108,7 @@ As you can see, defining a resource for Unstructured Data isn't very different f
 
 h4. Unstructured Data Response
 
-Because Unstructured data cannot be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the method parameter.
+Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the method parameter.
 
 @UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content.
 
