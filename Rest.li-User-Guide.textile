@@ -1,3 +1,5 @@
+(TEST)
+
 Rest.li is a Java framework that allows you to easily create clients and servers that use a REST style of communication. Rest.li is based on an inversion-of-control model. The framework handles most of the data flow and client/server interaction transparently and calls code you supply at the appropriate time.
 
 This document describes how to use Rest.li to build RESTful clients and servers. The first section introduces key architectural elements and provides an overview of the development process. The remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections in this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":./Quickstart:-A-Tutorial-Introduction-to-Rest.li.
@@ -55,7 +57,7 @@ h3. Introduction
 
 Rest.li allows you to build and access RESTful servers and clients, without worrying too much about the details of HTTP or JSON. You simply define a _data model_ (using an schema definition language) and _resources_ (Java classes that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. In this section, we'll describe the flow of control and data between a Rest.li server and client. We'll also look briefly at the development process, so you understand what tasks you need to do to develop Rest.li clients and servers, including what Rest.li does for you automatically.
 
-The Rest.li server framework consists of libraries that provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources. 
+The Rest.li server framework consists of libraries that provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources.
 
 The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. The yellow arrows indicate the flow of requests out of the client and into the server, while dark blue arrows represent the server's response. You as a developer implement the Resource classes in the server. Rest.li provides the platform code and infrastructure for dispatching and handling requests. It also generates the Record Templates and RequestBuilder classes:
 
@@ -93,7 +95,7 @@ Starting with the server (on the right in the diagram above), the following step
  # The resource object instantiates and returns a response, in the form of a RecordTemplate object.
  # Rest.li serializes the response object and passes it back to the requesting client through the R2 transport layer.
 
-We'll look at what you, as a developer, need to do to support this data flow shortly. Although, you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes, and invoking methods on objects at the right time. 
+We'll look at what you, as a developer, need to do to support this data flow shortly. Although, you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes, and invoking methods on objects at the right time.
 
 When writing resource classes, it is important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see "Dependency Injection":/linkedin/rest.li/wiki/Rest.li-User-Guide/#dependency-injection below).
 
@@ -103,7 +105,7 @@ h3. Client Data Flow
 
 Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object that supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object that can be passed to Rest.li and sent to the server using the R2 transport layer. When the server responds (as detailed above), the client receives the request using the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
 
-Both client and server work with the same Java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange using Java interfaces when using Rest.li for both client and server. 
+Both client and server work with the same Java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange using Java interfaces when using Rest.li for both client and server.
 
 <a id="wiki-DevelopmentFlow"></a>
 
@@ -160,7 +162,7 @@ Rest.li supports the following runtimes:
 
 h3. R2 Filter Configuration
 
-Rest.li servers can be configured with different R2 filters, according to your use case. How the filters are configured depends on which dependency injection framework (if any) you are using. For example, take a look at <a href="https://github.com/linkedin/rest.li/wiki/Compression">the compression wiki page</a> to see how we can configure a server for compression. Another example is to add a <code>SimpleLoggingFilter</code> with Spring, which requires you to do the following (full file <a href="https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml">here</a>): 
+Rest.li servers can be configured with different R2 filters, according to your use case. How the filters are configured depends on which dependency injection framework (if any) you are using. For example, take a look at <a href="https://github.com/linkedin/rest.li/wiki/Compression">the compression wiki page</a> to see how we can configure a server for compression. Another example is to add a <code>SimpleLoggingFilter</code> with Spring, which requires you to do the following (full file <a href="https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml">here</a>):
 
 ```xml
 <!-- Example of how to add filters,  here we'll enable logging and snappy compression support -->
@@ -221,7 +223,7 @@ This interface implements an HTTP GET:
 < { "fortune": "Your lucky color is purple" }
 </code></pre>
 
-Note that Rest.li does not automatically use the names of your Java identifiers. Class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations. 
+Note that Rest.li does not automatically use the names of your Java identifiers. Class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations.
 
 The above example supports the GET operation by overriding the @CollectionResourceTemplate@, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
 
@@ -690,7 +692,7 @@ public List<V> simpleFind(@Context PagingContext context);
 
 @Finder("complexFinder")
 public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10, defaultCount = 100)
-                                                      PagingContext context, 
+                                                      PagingContext context,
                                                       @AssocKey("key1") Long key,
                                                       @QueryParam("param1") String requiredParam,
                                                       @QueryParam("param2") @Optional String optionalParam);
@@ -721,7 +723,7 @@ The purpose of the typeref schemas is to keep track of the underlying type of th
    "ref" : "string",  // underlying type that the coercer converts to/from
    "java" : {
       "class" : "com.linkedin.example.CustomObject", // location of the custom type class
-      "coercerClass" : "com.linkedin.example.CustomObjectCoercer" // only needed if the custom 
+      "coercerClass" : "com.linkedin.example.CustomObjectCoercer" // only needed if the custom
                                                                   // type itself cannot contain
                                                                   // the coercer as an internal class.
    }
@@ -986,7 +988,7 @@ public UpdateResponse update(String key, PatchRequest<YourResource> patch )
    }
    try
    {
-     PatchApplier.applyPatch(resource, patch);  // Apply the patch. 
+     PatchApplier.applyPatch(resource, patch);  // Apply the patch.
                                                 // Be sure to save the resource if necessary
    }
    catch (DataProcessingException e)
@@ -1144,12 +1146,12 @@ DELETE methods model deleting (removing) an entity with a given key on collectio
 
 Resources providing the DELETE resource method must override one of the following method signatures.
 
-For collection and association resources: 
+For collection and association resources:
 ```java
 public UpdateResponse delete(K key);
 ```
 
-For simple resources: 
+For simple resources:
 ```java
 public UpdateResponse delete();
 ```
@@ -1257,11 +1259,11 @@ h5. @ActionParam vs. @QueryParam
 
 h5. Returning Nulls
 
-Resource methods should never explicitly return @null@. If the Rest.li framework detects this, it will return an HTTP @500@ back to the client with a message indicating ‘Unexpected null encountered’. The only exceptions to this rule are ACTION and GET. If an ACTION resource method returns @null@, the rest.li framework will return an HTTP @200@. If a GET returns @null@, the Rest.li framework will return an HTTP @404@. 
+Resource methods should never explicitly return @null@. If the Rest.li framework detects this, it will return an HTTP @500@ back to the client with a message indicating ‘Unexpected null encountered’. The only exceptions to this rule are ACTION and GET. If an ACTION resource method returns @null@, the rest.li framework will return an HTTP @200@. If a GET returns @null@, the Rest.li framework will return an HTTP @404@.
 
 Also note that the HTTP @500@ will also be generated by the Rest.li framework if subsequent data structures inside of resource method responses are null or contain null. This applies to any data structure that is not a RecordTemplate. For example, all of the the following would cause an HTTP @500@ to be returned. Note this list is not exhaustive:
 * A @BatchCreateResult@ returning a @null@ results list.
-* A @BatchCreateResult@ returning a valid list that as a @null@ element inside of it. 
+* A @BatchCreateResult@ returning a valid list that as a @null@ element inside of it.
 * A @CreateResponse@ returning a @null@ for the @HttpStatus@.
 * A @BatchUpdateResult@ returning a @null@ key in the results map.
 * A @BatchUpdateResult@ returning a @null@ errors map.
@@ -1411,7 +1413,7 @@ h4. Things to Remember about Free-Form Resources
 * Methods in free-form resources may add additional parameters *after* the fixed parameters
 * Free-form resources may not define multiple implementations of the same resource method.
 
-<a id="wiki-ReturningErrors"></a> 
+<a id="wiki-ReturningErrors"></a>
 
 h3. Returning Errors
 
@@ -1419,7 +1421,7 @@ There are several mechanisms available for resources to report errors to be retu
 
 h5. Return @null@ for GET
 
-If a resource method returns @null@ for GET, the framework will automatically generate a @404@ response to be sent to the client. 
+If a resource method returns @null@ for GET, the framework will automatically generate a @404@ response to be sent to the client.
 
 Note that returning @null@ for resource methods is generally forbidden with the exception of GET and ACTION. Returning a @null@ for a GET returns a 404 and returning a @null@ for an ACTION returns 200.
 
@@ -1530,9 +1532,9 @@ Rest.li provides built-in support for field projections, for example the structu
 
 For resource methods that return CollectionResult, the Rest.li framework also provides the ability to project the Metadata and as well as the Paging that is sent back to the client. More info on Collection Pagination is provided below.
 
-The Rest.li server framework recognizes the "fields", "metadataFields" or "pagingFields" query parameters in the request. If available, the Rest.li framework then parses each of these as individual @MaskTrees@. The resulting @MaskTrees@ are available through the ResourceContext (see above) or directly to the resource methods. 
+The Rest.li server framework recognizes the "fields", "metadataFields" or "pagingFields" query parameters in the request. If available, the Rest.li framework then parses each of these as individual @MaskTrees@. The resulting @MaskTrees@ are available through the ResourceContext (see above) or directly to the resource methods.
 
-Projection can also be toggled between @AUTOMATIC@ and @MANUAL@. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection. 
+Projection can also be toggled between @AUTOMATIC@ and @MANUAL@. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection.
 
 Additional details are described in "How to use projections in Java":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java
 
@@ -1950,7 +1952,7 @@ The projection for returned entities is supported.
 ```java
 ...
 // "greetings" is defined as a list of greeting in previous context
-BatchCreateIdEntityRequest<Long, Greeting> batchCreateIdEntityRequest = builders.batchCreateAndGet().fields(Greeting.fields().tone(), Greeting.fields().id()).inputs(greetings).build(); 
+BatchCreateIdEntityRequest<Long, Greeting> batchCreateIdEntityRequest = builders.batchCreateAndGet().fields(Greeting.fields().tone(), Greeting.fields().id()).inputs(greetings).build();
 ```
 
 h4. PARTIAL_UPDATE Request Builder
@@ -2159,7 +2161,7 @@ The standard pattern for making requests using the RestClient is as follows:
 # Use the @RestClient#sendRequest@ method to send the request and get back a @ResponseFuture@
 # Call @ResponseFuture#getResponse@ to get the @Response@ that the server returned. *Note that this call blocks until the server responds or there is an error!*
 
-Here is a more concrete example, where a client is making a GET request to the /greetings resource - 
+Here is a more concrete example, where a client is making a GET request to the /greetings resource -
 
 ```java
 // First we build the Request. builders is either a GreetingsBuilder or GreetingsRequestBuilder
@@ -2253,20 +2255,20 @@ When sending a Request, the caller can specify what protocol version option is t
 h5. FORCE_USE_NEXT
 
 Use the next version of the Rest.li protocol to encode requests, regardless of the version running on the server.  The next version of the Rest.li protocol is the version currently under development. This option should typically  NOT be used for production services.
-**CAUTION**: this can cause requests to fail if the server does not understand the next version of the protocol.  
+**CAUTION**: this can cause requests to fail if the server does not understand the next version of the protocol.
 "Next version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.NEXT_PROTOCOL_VERSION@.
 
 h5. FORCE_USE_LATEST
 
 Use the latest version of the Rest.li protocol to encode requests, regardless of the version running on the server.
-**CAUTION**: this can cause requests to fail if the server does not understand  the latest 
+**CAUTION**: this can cause requests to fail if the server does not understand  the latest
 version of the protocol.  "Latest version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.LATEST_PROTOCOL_VERSION@.
 
 h5. USE_LATEST_IF_AVAILABLE
 
-Use the latest version of the Rest.li protocol if the server supports it. If the server version is less than the baseline Rest.li protocol version then fail the request. If the server version is greater than the next Rest.li protocol version then fail the request. If the server is between the baseline and the latest version then use the server version to encode the request.  If the server version is greater than or equal to the latest protocol version then use that to encode the request. 
+Use the latest version of the Rest.li protocol if the server supports it. If the server version is less than the baseline Rest.li protocol version then fail the request. If the server version is greater than the next Rest.li protocol version then fail the request. If the server is between the baseline and the latest version then use the server version to encode the request.  If the server version is greater than or equal to the latest protocol version then use that to encode the request.
 * "Baseline version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.BASELINE_PROTOCOL_VERSION@.
-* "Latest version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.LATEST_PROTOCOL_VERSION@.  
+* "Latest version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.LATEST_PROTOCOL_VERSION@.
 * "Next version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.NEXT_PROTOCOL_VERSION@.
 
 **CAUTION**: Please be very careful setting the non-default **FORCE_USE_NEXT** or **FORCE_USE_LATEST** options as the protocol version option in @RestLiRequestOptions@, since they may cause requests to fail if the server does not understand the desired protocol request. This form of configuration is normally used in migration cases.
@@ -2298,16 +2300,16 @@ h5. PSON
 
 This will set “Content-Type” header value as “application/x-pson”
 
-**NOTE**: Besides @RestliRequestOption@, the caller can also specify the @ContentType@ through the @RestClient@ constructor by passing the contentType parameter (as shown below), which will apply to all requests sent through that client instance. 
+**NOTE**: Besides @RestliRequestOption@, the caller can also specify the @ContentType@ through the @RestClient@ constructor by passing the contentType parameter (as shown below), which will apply to all requests sent through that client instance.
 
 ```java
 public RestClient(Client client, String uriPrefix, ContentType contentType, List<AcceptType> acceptTypes)
 ```
 
-However, this form of configuration has been DEPRECATED. Please use @RestliRequestOptions@ instead to set such custom options. In cases where the caller has configured content type from multiple places, RestClient will resolve request content type based on the following precedence order: 
-# Request header. 
+However, this form of configuration has been DEPRECATED. Please use @RestliRequestOptions@ instead to set such custom options. In cases where the caller has configured content type from multiple places, RestClient will resolve request content type based on the following precedence order:
+# Request header.
 # RestliRequestOptions.
-# RestClient configuration. 
+# RestClient configuration.
 
 If @null@ is specified for content type from these 3 sources, @RestClient@ will use JSON as default.
 
@@ -2329,16 +2331,16 @@ h5. ANY
 
 This will accept any media type.
 
-**NOTE**: Besides @RestliRequestOption@, the caller can also specify AcceptType through the @RestClient@ constructor by passing the acceptTypes parameter (as shown below), which will apply to all requests sent through that client instance. 
+**NOTE**: Besides @RestliRequestOption@, the caller can also specify AcceptType through the @RestClient@ constructor by passing the acceptTypes parameter (as shown below), which will apply to all requests sent through that client instance.
 
-```java  
+```java
 public RestClient(Client client, String uriPrefix, List<AcceptType> acceptTypes)
 public RestClient(Client client, String uriPrefix, ContentType contentType, List<AcceptType> acceptTypes)
 ```
 However, this form of configuration has been DEPRECATED. Please use @RestliRequestOptions@ instead to set such custom options. In cases where the caller has configured accept types from multiple places, RestClient will resolve request accept type based on the following precedence order:
-# Request header. 
+# Request header.
 # RestliRequestOptions.
-# RestClient configuration. 
+# RestClient configuration.
 
 If @null@ is specified for the accept type from these 3 sources, @RestClient@ will not set the HTTP “Accept” header. If no accept header field is present, then it is assumed by the Rest.li server that the client accepts all media types based on the HTTP Spec (RFC 2616).
 
