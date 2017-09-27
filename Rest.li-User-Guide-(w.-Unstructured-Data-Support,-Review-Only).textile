@@ -45,6 +45,7 @@ h2. Contents
 ** "Unstructured Data Resource":#unstructured-data-resource
 ** "Unstructured Data Response":#unstructured-data-response
 ** "Unstructured Data Clients":#unstructured-data-clients
+** "Streaming Support":#unstructured-data-streaming
 
 ...
 
@@ -70,6 +71,8 @@ h3. Feature Supports
 | Resource Methods | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
 | Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
 | Clients | Any Http Client | Rest.li Client | N/A |
+| R2 Filters | Yes | N/A | N/A |
+| Rest.li Filters | Yes | N/A | N/A |
 
 <a id="unstructured-data-resource-types"></a>
 
@@ -130,5 +133,12 @@ The GET endpoint of unstructured data resource is intended to be consumed by HTT
 d2://resumes/1
 ```
 If you open that link on a browser, it should behave like any other download endpoint.
+
+<a id="unstructured-data-streaming"></a>
+
+h3. Misc.
+* R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
+* Streaming support for unstructured data will be considered in the future.
+* ResourceContext can be accessed the same way with getContext() from a resource.
 
 ...
