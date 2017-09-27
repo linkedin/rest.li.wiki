@@ -39,19 +39,22 @@ h2. Contents
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
 * "Unstructured Data Support":#unstructured-data-support <<-------- NEW SECTION HERE
-** "Introduction":#unstructured-data-intro
-** "Introduction":#unstructured-data-intro
-** "Introduction":#unstructured-data-intro
-** "Introduction":#unstructured-data-intro
+** "Structured v. Unstructured Data":#unstructured-data-intro
+** "Rest.li Feature Supports":#unstructured-data-supports
+** "Unstructured Data Resource Type":#unstructured-data-intro
+** "Define Unstructured Data Resource":#unstructured-data-intro
+** "Writing Response":#unstructured-data-intro
+** "Consume Unstructured Data":#unstructured-data-intro
 
-
-
-............ (long story not related)
-
+...
 
 <a id="unstructured-data-support"></a>
 
 h2. Unstructured Data Support
+
+<a id="unstructured-data-support"></a>
+
+h3. Structured v. Unstructured Data
 
 So far, in order to define a Rest.li data model, the data must be structural and definable by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data or "Blob":https://en.wikipedia.org/wiki/Binary_large_object that has no defined structure? Can we create Rest.li resources for them? Yes, Rest.li now provide limited support to define resources that base on binary unstructured data instead of structured JSON-based Data Models.
 
@@ -115,6 +118,4 @@ d2://resumes/1
 ```
 If you open that link on a browser, it will behave like any other download endpoint.
 
-
-
-............ (long story not related)
+...
