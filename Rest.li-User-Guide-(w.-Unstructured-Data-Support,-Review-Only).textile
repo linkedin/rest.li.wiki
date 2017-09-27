@@ -45,7 +45,7 @@ h2. Contents
 ** "Unstructured Data Resource":#unstructured-data-resource
 ** "Unstructured Data Response":#unstructured-data-response
 ** "Unstructured Data Clients":#unstructured-data-clients
-** "Misc.":#unstructured-data-misc
+** "Miscellaneous":#unstructured-data-misc
 
 ...
 
@@ -136,7 +136,7 @@ If you open that link on a browser, it should behave like any other download end
 
 <a id="unstructured-data-misc"></a>
 
-h3. Misc.
+h3. Miscellaneous
 * R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
 * Streaming support for unstructured data will be considered in the future.
 * ResourceContext can be accessed the same way with getContext() from a resource.
