@@ -56,30 +56,29 @@ h2. Unstructured Data Support
 
 h3. Structured v. Unstructured Data
 
-So far, in order to define a Rest.li data model, the data must be structural and definable by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data or "Blob":https://en.wikipedia.org/wiki/Binary_large_object that has no defined structure? Can we create Rest.li resources for them? Yes, Rest.li now provide limited support to define resources that base on binary unstructured data instead of structured JSON-based Data Models.
+So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as image, PDF or any data file? These data aren't representable by any schema or JSON (over the wire) and they are usually consumed by non-Rest.li http clients (e.g. Browsers render images response directly or prompt to download PDF files). Is it possible to build Rest.li Resource for unstructured data? Yes, Rest.li now provide limited support for that.
 
 <a id="unstructured-data-features"></a>
 
 h3. Feature Supports
 
 |_. Rest.li Features |_. Supported |_. Not Yet |_. Will Not Support |
-| Resource Type | Collection, Simple, Association | Action | N/A |
-| Resource Annotation | All | N/A | N/A |
-| Resource Method | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
+| Resource Types | Collection, Simple, Association | Action | N/A |
+| Resource Annotations | All | N/A | N/A |
+| Resource Methods | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
 | Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
-| Transportation | "Store and Forward":https://en.wikipedia.org/wiki/Store_and_forward | "Reactive Streaming":http://www.reactive-streams.org/ | N/A |
-| Client | Any Http Client | Generated Rest.li Client | N/A |
+| Clients | Any Http Client | Rest.li Client | N/A |
 
 <a id="unstructured-data-resource-types"></a>
 
 h3. Resource Types
 
 |_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
-| Collection Interface | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
+| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
 | Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
-| Association Interface | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
+| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
 | Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
-| Simple Interface | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
+| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
 | Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
 | Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
 
