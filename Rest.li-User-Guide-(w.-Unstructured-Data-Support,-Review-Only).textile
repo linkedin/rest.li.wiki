@@ -131,6 +131,10 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 
 h3. Unstructured Data Resource IDL
 
+Unstructured Data Resources share the same ResourceSchema and generation tooling used by regular Rest.li resources. However, there are some changes (backward-compatible) in the "schema":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/pegasus/com/linkedin/restli/restspec/ResourceSchema.pdsc to accommodate the new resource type. Here is the list of changes:
+
+* Added a new "entityType" field to indicate the entity type of the resource. Default value is STRUCTURED_DATA
+* The "schema" field is empty when the "entityType" value is UNSTRUCTURED_DATA
 
 <a id="unstructured-data-misc"></a>
 
