@@ -30,8 +30,9 @@ h2. Contents
 *** "Structured v. Unstructured Data":#unstructured-data-intro
 *** "Server Features Support":#unstructured-data-features
 *** "Equivalent Resource Types":#unstructured-data-resource-types
-*** "Defining Resource":#unstructured-data-resource
-*** "Sending Response":#unstructured-data-response
+*** "Define Unstructured Data Resource":#unstructured-data-resource
+*** "Send Unstructured Data Response":#unstructured-data-response
+*** "Unstructured Data Resource IDL":#unstructured-data-idl
 *** "Miscellaneous":#unstructured-data-misc
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
@@ -112,7 +113,7 @@ As you can see, defining a resource for Unstructured Data isn't very different f
 
 <a id="unstructured-data-response"></a>
 
-h3. Write Unstructured Data Response
+h3. Send Unstructured Data Response
 
 Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the GET method parameter.
 
