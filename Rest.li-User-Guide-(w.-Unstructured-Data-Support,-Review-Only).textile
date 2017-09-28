@@ -142,9 +142,10 @@ Unstructured Data Resources share the same ResourceSchema and generation tooling
 h3. Miscellaneous
 
 * R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
-* Streaming support for unstructured data will be considered in the future.
+* Some types of streaming support for unstructured data will be considered in the future.
 * ResourceContext can be accessed the same way with getContext() from a resource.
-
+* Errors handling is the same as regular resource.
+* Projection is not supported, because there is no record.
 
 ...
 
