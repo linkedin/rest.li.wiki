@@ -91,7 +91,7 @@ h3. Unstructured Data Resource Interfaces
 
 <a id="unstructured-data-resource"></a>
 
-h3. Unstructured Data Resources
+h3. Define Unstructured Data Resources
 
 *Example*: _A collection resource for resume download_
 ```java
@@ -109,11 +109,11 @@ As you can see, defining a resource for Unstructured Data isn't very different f
 
 <a id="unstructured-data-response"></a>
 
-h3. Unstructured Data Response
+h3. Write Unstructured Data Response
 
-Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the GET method parameter.
+Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the GET method parameter.
 
-@UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content.
+@UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content. 
 
 ```java
 public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
@@ -124,6 +124,17 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 }
 ```
 
+<a id="unstructured-data-misc"></a>
+
+h3. Miscellaneous
+* R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
+* Streaming support for unstructured data will be considered in the future.
+* ResourceContext can be accessed the same way with getContext() from a resource.
+
+
+...
+
+
 <a id="unstructured-data-clients"></a>
 
 h3. Unstructured Data Response and Client Support
@@ -132,24 +143,15 @@ Rest.li client currently don't support invoking unstructured data resource. In f
 
 Unstructured Data resource is designed to be fully compatible with any HTTP client that expects standard web downloadable. For example, the resource's GET endpoint can be directly used in HTML and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
 
-_html_
+*HTML*
 ```html
 <a src="d2://resumes/key">
 ```
 
-_http response_
+*HTTP Response*
 ```
 HTTP/1.1 200 OK
 Content-Type: text/csv
 Content-Length: 5
 Content: <<< binary data >>>
 ```
-
-<a id="unstructured-data-misc"></a>
-
-h3. Miscellaneous
-* R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
-* Streaming support for unstructured data will be considered in the future.
-* ResourceContext can be accessed the same way with getContext() from a resource.
-
-...
