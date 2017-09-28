@@ -48,4 +48,4 @@ To build from source, see [this page](https://github.com/linkedin/rest.li/wiki/B
 Quickstart Guides and Examples
 ------------------------------
 
-* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
+* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li)
