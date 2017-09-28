@@ -28,6 +28,14 @@ h2. Contents
 ** "Dependency Injection":#dependency-injection
 ** "Asynchronous Resources":#asynchronous-resources
 ** "Online Documentation":#online-documentation
+** "Unstructured Data Support":#unstructured-data-support
+*** "Structured v. Unstructured Data":#unstructured-data-intro
+*** "Server Features Support":#unstructured-data-features
+*** "Equivalent Resource Types":#unstructured-data-resource-types
+*** "Define Unstructured Data Resource":#unstructured-data-resource
+*** "Send Unstructured Data Response":#unstructured-data-response
+*** "Unstructured Data Resource IDL":#unstructured-data-idl
+*** "Miscellaneous":#unstructured-data-misc
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
 ** "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
@@ -40,6 +48,7 @@ h2. Contents
 ** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
+** "Unstructured Data Response":#unstructured-data-clients
 
 <a id="wiki-ArchitectureOverview"></a>
 
@@ -1673,6 +1682,103 @@ h4. Initialize Online Documentation Generator
 * @documentationRequestHandler@: instance of @RestLiDocumentationRequestHandler@ class, default to null. Specify which implementation of documentation generator is used in the server. If null, the on-line documentation feature is disabled.
 * @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually, this should be an absolute path.
 
+<a id="unstructured-data-support"></a>
+
+h2. Unstructured Data Support
+
+<a id="unstructured-data-intro"></a>
+
+h3. Structured v. Unstructured Data
+
+So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as Image, PDF or any other binaries? These data aren't representable by any schema or JSON over the wire and are usually consumed by non-Rest.li http clients natively (e.g. a browser would render image responses inline without going thru any JavaScript). To support these use cases, Rest.li framework let you define a special type of resource that model around unstructured data instead of structured one that base on RecordTemplate.
+
+<a id="unstructured-data-features"></a>
+
+h3. Server Features Support
+
+*Table:* _Features List of Unstructured Data Resource_
+
+|_. Rest.li Features |_. Currently Support |_. Not Yet (on Roadmap) |_. Will Not Be Supported |
+| Resource Types | Collection, Simple, Association | Action | N/A |
+| Resource Annotations | All | N/A | N/A |
+| Resource Methods | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
+| Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
+| Clients | Any Http Client | Rest.li Client | N/A |
+| R2 Filters | Yes* | N/A | N/A |
+| Rest.li Filters | Yes* | N/A | N/A |
+| Resource Context | Yes | N/A | N/A |
+
+*_ See "Miscellaneous":#unstructured-data-misc
+
+<a id="unstructured-data-resource-types"></a>
+
+h3. Equivalent Resource Interfaces
+
+*Table:* _Equivalent Interfaces_
+
+|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
+| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
+| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
+| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
+| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
+| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
+| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
+| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
+
+<a id="unstructured-data-resource"></a>
+
+h3. Define Unstructured Data Resources
+
+*Example*: _A collection resource for resume download_
+```java
+@RestLiCollection(name = "resumes", namespace = "com.example.talent")
+public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String>
+{
+  @Override
+  public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
+  {
+    ... // your implementation
+  }
+}
+```
+As you can see, defining a resource for Unstructured Data isn't very different from a conventional Rest.li resource. You started by declaring your classes either by implementing the provided template or extending from the base interface of proper resource type. The key difference is that none of these interface/templates require the _value_ type.
+
+<a id="unstructured-data-response"></a>
+
+h3. Send Unstructured Data Response
+
+Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the GET method parameter.
+
+@UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content. 
+
+```java
+public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
+{
+  byte[] resumeData = ...
+  writer.setContentType("application/pdf");
+  writer.getOutputStream().write(resumeData);
+}
+```
+
+<a id="unstructured-data-idl"></a>
+
+h3. Unstructured Data Resource IDL
+
+Unstructured Data Resources share the same ResourceSchema and generation tooling used by regular Rest.li resources. However, there are some changes (backward-compatible) in the "schema":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/pegasus/com/linkedin/restli/restspec/ResourceSchema.pdsc to accommodate the new resource type. Here is the list of changes:
+
+* Added a new "entityType" field to indicate the entity type of the resource. Default value is STRUCTURED_DATA
+* The "schema" field is empty when the "entityType" value is UNSTRUCTURED_DATA
+
+<a id="unstructured-data-misc"></a>
+
+h3. Miscellaneous
+
+* R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
+* Some types of streaming support for unstructured data will be considered in the future.
+* ResourceContext can be accessed the same way with getContext() from a resource.
+* Errors handling is the same as regular resource.
+* Projection is not supported, because there is no record.
+
 <a id="wiki-ClientFramework"></a>
 
 h2. Rest.li Client Framework
@@ -1688,6 +1794,7 @@ h2. Rest.li Client Framework
 * "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 * "Client Code Generator Tool":#client-code-generator-tool
 * "Rest.li-extras":#restli-extras
+* "Handling Unstructured Data Response":#unstructured-data-clients
 
 h3. Introduction
 
@@ -2387,3 +2494,24 @@ h4. Scatter / Gather
 The main feature supported in @restli-extras@ is the ability to make parallel "scatter/gather" requests across all the nodes in a cluster.  Currently, scatter/gather functionality is only supported for BATCH_GET methods.
 
 Scatter/gather makes use of D2's support for consistent hashing, to ensure that a given key is routed to the same server node when possible.  The @ScatterGatherBuilder@ interface can be used to partition a single large @BatchGetRequest@ into @N@ @BatchGetRequests@, one for each node in the cluster.  The key partitioning is done according to the D2 consistent hashing policy, using a @KeyMapper@ object obtained from the D2 @Facilities@ interface.   Batch updates and deletes are also supported.
+
+<a id="unstructured-data-clients"></a>
+
+h3. Handling Unstructured Data Response
+
+The APIs of unstructured data-based resource is designed to be fully compatible with any HTTP clients. No special headers or payload decoding are required. For example, the GET API endpoint can be directly used in HTMLs and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
+
+*HTML*
+```html
+<a src="d2://resumes/key">
+```
+
+*HTTP Response*
+```
+HTTP/1.1 200 OK
+Content-Type: text/csv
+Content-Length: 5
+Content: <<< binary data >>>
+```
+
+Currently, Rest.li client doesn't support invoking unstructured data resource. In fact, no request builders will be generated at all. Attempting to invoke unstructured data endpoint will result in client decoding error.
