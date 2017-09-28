@@ -28,10 +28,10 @@ h2. Contents
 ** "Online Documentation":#online-documentation
 ** "Unstructured Data Support":#unstructured-data-support
 *** "Structured v. Unstructured Data":#unstructured-data-intro
-*** "Feature Supports":#unstructured-data-features
-*** "Unstructured Data Resource Types":#unstructured-data-resource-types
-*** "Unstructured Data Resource":#unstructured-data-resource
-*** "Unstructured Data Response":#unstructured-data-response
+*** "Server Features Support":#unstructured-data-features
+*** "Equivalent Resource Types":#unstructured-data-resource-types
+*** "Defining Resource":#unstructured-data-resource
+*** "Sending Response":#unstructured-data-response
 *** "Miscellaneous":#unstructured-data-misc
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
@@ -45,7 +45,7 @@ h2. Contents
 ** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
-** "Client for Unstructured Data":#unstructured-data-clients
+** "Client of Unstructured Data Resource":#unstructured-data-clients
 
 ...
 
@@ -57,13 +57,13 @@ h2. Unstructured Data Support
 
 h3. Structured v. Unstructured Data
 
-So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as image, PDF or any data file? These data aren't representable by any schema or JSON (over the wire) and they are usually consumed by non-Rest.li http clients (e.g. Browsers render images response directly or prompt to download PDF files). Is it possible to build Rest.li Resource for unstructured data? Yes, Rest.li now provide limited support for that.
+So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as Image, PDF or any other binaries? These data aren't representable by any schema or JSON over the wire and are usually consumed by non-Rest.li http clients natively (e.g. a browser would render image responses inline without going thru any JavaScript). To support these use cases, Rest.li framework let you define a special type of resource that model around unstructured data instead of structured one that base on RecordTemplate.
 
 <a id="unstructured-data-features"></a>
 
-h3. Rest.li Server Feature Supports
+h3. Server Features Support
 
-*Table:* _Unstructured Data Features List_
+*Table:* _Features List of Unstructured Data Resource_
 
 |_. Rest.li Features |_. Currently Support |_. Not Yet (on Roadmap) |_. Will Not Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
@@ -71,14 +71,17 @@ h3. Rest.li Server Feature Supports
 | Resource Methods | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
 | Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
 | Clients | Any Http Client | Rest.li Client | N/A |
-| R2 Filters | Yes | N/A | N/A |
-| Rest.li Filters | Yes | N/A | N/A |
+| R2 Filters | Yes* | N/A | N/A |
+| Rest.li Filters | Yes* | N/A | N/A |
+| Resource Context | Yes | N/A | N/A |
+
+*_ See "Miscellaneous":#unstructured-data-misc
 
 <a id="unstructured-data-resource-types"></a>
 
-h3. Unstructured Data Resource Interfaces
+h3. Equivalent Resource Interfaces
 
-*Table:* _Mapping of Equivalent Interfaces_
+*Table:* _Equivalent Interfaces_
 
 |_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
@@ -124,9 +127,15 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 }
 ```
 
+<a id="unstructured-data-idl"></a>
+
+h3. Unstructured Data Resource IDL
+
+
 <a id="unstructured-data-misc"></a>
 
 h3. Miscellaneous
+
 * R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
 * Streaming support for unstructured data will be considered in the future.
 * ResourceContext can be accessed the same way with getContext() from a resource.
@@ -137,9 +146,7 @@ h3. Miscellaneous
 
 <a id="unstructured-data-clients"></a>
 
-h3. Unstructured Data Response and Client Support
-
-Rest.li client currently don't support invoking unstructured data resource. In fact, no request builders will be generated at all.
+h3. Client of Unstructured Data Resource
 
 Unstructured Data resource is designed to be fully compatible with any HTTP client that expects standard web downloadable. For example, the resource's GET endpoint can be directly used in HTML and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
 
@@ -155,3 +162,5 @@ Content-Type: text/csv
 Content-Length: 5
 Content: <<< binary data >>>
 ```
+
+Currently, Rest.li client doesn't support invoking unstructured data resource. In fact, no request builders will be generated at all. Attempting to invoke unstructured data endpoint will result in client decoding error.
