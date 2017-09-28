@@ -126,13 +126,24 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 
 <a id="unstructured-data-clients"></a>
 
-h3. Unstructured Data Clients
+h3. Unstructured Data Response and Client Support
 
-The GET endpoint of unstructured data resource is intended to be consumed by HTTP client, such as Browser. There is no support in generated Rest.li client and attempts to invoke the endpoint from the client will fail to interpret the unstructured response. The endpoint URL look exactly like a regular Rest.li GET endpoint, for example:
+Rest.li client currently don't support invoking unstructured data resource. In fact, no request builders will be generated at all.
+
+Unstructured Data resource is designed to be fully compatible with any HTTP client that expects standard web downloadable. For example, the resource's GET endpoint can be directly used in HTML and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
+
+_html_
+```html
+<a src="d2://resumes/key">
 ```
-d2://resumes/1
+
+_http response_
 ```
-If you open that link on a browser, it should behave like any other download endpoint.
+HTTP/1.1 200 OK
+Content-Type: text/csv
+Content-Length: 5
+Content: <<< binary data >>>
+```
 
 <a id="unstructured-data-misc"></a>
 
