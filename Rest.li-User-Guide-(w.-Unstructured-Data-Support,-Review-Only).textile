@@ -26,6 +26,13 @@ h2. Contents
 ** "Dependency Injection":#dependency-injection
 ** "Asynchronous Resources":#asynchronous-resources
 ** "Online Documentation":#online-documentation
+** "Unstructured Data Support":#unstructured-data-support
+*** "Structured v. Unstructured Data":#unstructured-data-intro
+*** "Feature Supports":#unstructured-data-features
+*** "Unstructured Data Resource Types":#unstructured-data-resource-types
+*** "Unstructured Data Resource":#unstructured-data-resource
+*** "Unstructured Data Response":#unstructured-data-response
+*** "Miscellaneous":#unstructured-data-misc
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
 ** "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
@@ -38,14 +45,7 @@ h2. Contents
 ** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
-* "Unstructured Data Support":#unstructured-data-support <<-------- NEW SECTION HERE
-** "Structured v. Unstructured Data":#unstructured-data-intro
-** "Rest.li Server Feature Supports":#unstructured-data-features
-** "Unstructured Data Resource Types":#unstructured-data-resource-types
-** "Unstructured Data Resource":#unstructured-data-resource
-** "Unstructured Data Response":#unstructured-data-response
-** "Unstructured Data Clients":#unstructured-data-clients
-** "Miscellaneous":#unstructured-data-misc
+** "Client for Unstructured Data":#unstructured-data-clients
 
 ...
 
