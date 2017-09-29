@@ -3,7 +3,7 @@ _*Document Status: Draft*_
 h1. Contents
 
 * "Introduction":#introduction
-* "Example Source Code":#example-source-code--top-level-structure
+* "Example":#example-source-code--top-level-structure
 * "Creating a Server":#creating-a-server
 ** "Step 1. Implement Rest.li Server Resource":#step-3-implement-restli-server-resource
 ** "Step 2. Build and Run the Server":#step-4-build-and-run-the-server
