@@ -1,223 +1,40 @@
-_*Document Status: Draft*_
-
 h1. Contents
 
-* "Introduction":#introduction
-* "Example":#example-source-code--top-level-structure
-* "Creating a Server":#creating-a-server
-** "Step 1. Implement Rest.li Server Resource":#step-3-implement-restli-server-resource
-** "Step 2. Build and Run the Server":#step-4-build-and-run-the-server
-* "Publishing Server’s Interface Definition":#publishing-servers-interface-definition
-* "Creating a Client":#creating-a-client
-** "Step 1. Generate Client Request Builders":#step-1-generate-client-request-builders
-** "Step 2. Implement Client Class":#step-2-implement-client-class
-** "Step 3. Build and Run the Client":#step-3-build-and-run-the-client
-* "Recap":#recap
+* "Introduction":intro
+* "Serving Unstructured Data":serve
+* "Consuming Unstructured Data":consume
+* "Recap":recap
 
 h1. Introduction
 
-In this tutorial, we will demonstrate how to serve unstructured data in Rest.li server. We'll define a Rest.li resource that responds with _Resumes_ PDF files for GET requests and also show you how easy they can be consumed by any HTTP clients.
+This tutorial demonstrates how to serve unstructured data such as "blob":https://en.wikipedia.org/wiki/Binary_large_object in a Rest.li server. We'll define a Rest.li resource that responds with _fortune reports_ (as PDFs) for GET requests and show you how to consume the GET response from a HTTP client.
 
-We assume you already know the basic of how Rest.li framework works: how to setup a server, how to create a simple structured-data based resource. Otherwise, you should first follow the "Rest.li Quick Start":https://github.com/linkedin/rest.li/wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li or read the "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide for more comprehensive details.
+This tutorial assumes that you already have a working Rest.li server. Otherwise, please follow the "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li before you continue.
 
-Remember the key difference between structured and unstructured data is that: unstructured data like blob doesn't need or can't be defined by data schema. This unconventionally property is what drove most of the differences in building a Rest.li resource for them.
+h1. Serving Unstructured Data
 
-*Note*: You will notice references to 'blob' in various places as you work through this tutorial and read other Rest.li documents. In the context of Rest.li, it is equivalent to 'unstructured data' or one type of 'unstructured data' to be exact.
+We define our resource class by extending the @CollectionUnstructuredDataResourceTemplate@ and specify the type of the resource key ("String"). Different from regular Rest.li resource interface, there is no need for value type in unstructured data resources. You then annotate the resource as _@RestLiCollection_, just like you do for regular resources.
 
-h1. Example
-
-<pre><code>include 'api'
-include 'server'
-include 'client'
-</code></pre>
-
-The first thing we will do is implement a very simple server that responds to GET requests.
-
-1) How to Create a Resource
-The way to define a Unstructured Data Resource is no different from how you define a regular Structured Data Resource. You started by declaring your classes either by implementing the template or extending from the base interface, except that none of the these interface or templates require the value type.
- 
-@RestLiCollection(name = "resumes", namespace = "com.example.foo")
-public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String>
+@RestLiCollection(name = "fortuneReports", namespace = "com.example.fortune")
+public class FortuneReportsResource extends CollectionUnstructuredDataResourceTemplate<String>
 {
   @Override
   public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
   {
-    ... // your implementation
+    byte[] fortuneReportPDF = fortuneReportDB.get(key);  // Fetch the data from source
+    writer.setContentType("application/pdf");            // Set the proper MIME content-type
+    writer.getOutputStream().write(fortuneReportPDF);    // Output the data into response
   }
 }
-2) How to Implement an Get
-Because Unstructured data cannot be represented as RecordTemplate, no value type is required by any of the resource interfaces/templates. To return unstructured data as response, you use UnstructuredDataWriter, which is given to you from the GET interface by defining @UnstructuredDataWriterParam in the method parameter.
-UnstructuredDataWriter includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as “Content-Type”) and an OutputStream for writing the actual binary content.
- 
-public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
-{
-  byte[] resumeData = ...
-  writer.setContentType("application/pdf");
-  writer.getOutputStream().write(resumeData);
-}
-3) How to Consume GET Response
+
+h1. Consume Unstructured Data
+
 The GET endpoint of unstructured data can be consumed by any basic HTTP client without Rest.li client support. The endpoint URL will look exactly like a regular Rest.li GET endpoint, for example:
 d2://resumes/1
 If you open this link on a browser, it will behave like any other download endpoint.
 
+h1. Recap
 
+Remember the key difference between structured and unstructured data is that: unstructured data like blob doesn't need or can't be defined by data schema. This unconventionally property is what drove most of the differences in building a Rest.li resource for them.
 
-h2. Step 1. Define Data Schema
-
-The first step in creating a Rest.li service is to define a data model or schema for the data that will be returned by your server. We will define the data model in the @api/@ directory, which serves to define the API or interface between the server and clients. 
-
-All Rest.li data models are defined in Pegasus Data Schema files, which have a @.pdsc@ suffix. We'll define a Fortune data model in @Fortune.pdsc@. The location of this file is important, be sure to place it in a path corresponding to your namespace, under @api/src/main/pegasus/@
-
-h4. file: example-standalone-app/api/src/main/pegasus/com/example/fortune/Fortune.pdsc
-
-<pre><code>{
-  "type": "record",
-  "name": "Fortune",
-  "namespace": "com.example.fortune",
-  "doc": "Generate a fortune cookie",
-  "fields": [
-    {
-      "name": "fortune",
-      "type": "string",
-      "doc": "The Fortune cookie string"
-    }
-  ]
-}
-</code></pre>
-
-@Fortune.pdsc@ defines a record named Fortune, with an associated namespace. The record has one field, a string whose name is @fortune@. Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for details on the syntax and more complex examples.
-
-h2. Step 2. Generate Java Bindings
-
-Rest.li uses the data model in @.pdsc@ files to generate java versions of the model that can be used by the server. The easiest way to generate these classes is to use the Gradle integration provided as part of Rest.li. You will need a @build.gradle@ file in the @api/@ directory that looks like this:
-
-h4. file: example-standalone-app/api/build.gradle
-
-<pre><code>apply plugin: 'pegasus'</code></pre>
-
-With @Fortune.pdsc@ and @build.gradle@ files in place, you can generate a java binding for the data model. This java version is what will actually be used by your server to return data to calling clients. Change into the @api/@ directory and run the following command:
-
-<pre><code>$ gradle build</code></pre>
-
-The @pegasus@ Gradle plugin will detect the presence of @Fortune.pdsc@ and use the _dataTemplateGenerator_ to generate @Fortune.java@. The generated java classes will be placed under @api/src/mainGeneratedDataTemplate/@ directory.
-
-Your file system structure should now look like this:
-
-<pre><code>example-standalone-app/
-+- build.gradle
-+- settings.gradle
-+- api/
-|  +- build.gradle
-|  +- src/
-|     +- main/
-|     |  +- pegasus/
-|     |     +- com/
-|     |        +- example/
-|     |           +- fortune/
-|     |              +- Fortune.pdsc
-|     +- mainGeneratedDataTemplate/
-|        +- java/
-|           +- com/
-|              +- example/
-|                 +- fortune/
-|                    +- Fortune.java
-+- client/
-+- server/
-</code></pre>
-
-The generated java file contains a java representation of the data model defined in the schema, and includes @get@ and @set@ methods for each element of the model, as well as other supporting methods. You can look at the generated file to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
-
-h4. file: example-standalone-app/api/src/mainGeneratedDataTemplate/java/com/example/fortune/Fortune.java
-
-<pre><code language="java">@Generated(...)
-public class Fortune extends RecordTemplate {
-  public String getFortune() {
-    return getFortune(GetMode.STRICT);
-  }
-
-  public Fortune setFortune(String value) {
-    putDirect(FIELD_Fortune, String.class, String.class, value, SetMode.DISALLOW_NULL);
-    return this;
-  }
-
-  // ... other methods
-}
-</code></pre>
-
-h2. Step 3. Implement Rest.li Server Resource
-
-Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the Rest.li server in response to requests from clients. We'll create a class named @FortunesResource@. This class is written by hand, and implements any REST operations you want to support, returning data using the java data model class generated in the previous step. The file should be placed according to your package path under @server/src/main/java@.
-
-h4. file: example-standalone-app/server/src/main/java/com/example/fortune/impl/FortunesResource.java
-
-<pre><code language="java">package com.example.fortune.impl;
-
-import com.linkedin.restli.server.annotations.RestLiCollection;
-import com.linkedin.restli.server.resources.CollectionResourceTemplate;
-import com.example.fortune.Fortune;
-import java.util.HashMap;
-import java.util.Map;
-
-/**
- * Simple Rest.li Resource that serves up a fortune cookie.
- */
-@RestLiCollection(name = "fortunes", namespace = "com.example.fortune")
-public class FortunesResource extends CollectionResourceTemplate<Long, Fortune> {
-
-  // In-memory store for the fortunes
-  static Map<Long, String> fortunes = new HashMap<Long, String>();
-  static {
-    fortunes.put(1L, "Today is your lucky day.");
-    fortunes.put(2L, "There's no time like the present.");
-    fortunes.put(3L, "Don't worry, be happy.");
-  }
-
-  @Override
-  public Fortune get(Long key) {
-    // Retrieve the requested fortune
-    String fortune = fortunes.get(key);
-    if (fortune == null) {
-      fortune = "Your luck has run out. No fortune for id = " + key;
-    }
-
-    // return an object that represents the fortune cookie
-    return new Fortune().setFortune(fortune);
-  }
-}
-</code></pre>
-
-FortunesResource extends a Rest.li class, @CollectionResourceTemplate@ and, for this simple example, overrides a single method, @get@, which takes a single argument, an id of a resource to be returned. Rest.li will call this method when it dispatches a GET request to the Fortune resource. Additional REST operations could be provided by overriding other methods. See the "Rest.li User Guide":/linkedin/rest.li/wiki/Rest.li-User-Guide for more details about supporting additional REST methods and other types of resources.
-
-Notice that if this GET were to perform any IO it would be 'blocking', meaning that the thread handling this request will wait for that IO to complete.  Later we will show how we can build async GET methods that return "ParSeq":/linkedin/parseq @Promise@ and @Task@ classes so that we do not block while performing IO operations.
-
-The @RestLiCollection@ annotation at the top of the file marks this class as a REST collection, and declares that this resource handles the @/fortunes@ URI. The result is that calling http://localhost/fortunes/<id> (assuming your server is running on localhost) will call @FortunesResource.get()@, which should return a @Fortune@ object corresponding to the given fortune identifier. For this simple implementation, we will create a static HashMap that maps several fortune strings to ids. If a requested id is found in the HashMap, we will construct a @Fortune@ object, set the message and id, and return the object. If the requested id is not found, we'll return a default message. Rest.li will handle delivering the result to the calling client as a JSON object. (Recall that Fortune.java was generated in a previous step and is found under the @api@ directory)
-
-In a real implementation, you would, of course, perform whatever steps are required to retrieve or construct your response to the request, but ultimately, you will return an instance of your data model class that represents the data defined in your schema.
-
-Once the server is running, you can perform tests using @curl@:
-
-<pre><code>
-$ curl -v http://localhost:8080/fortunes/1
-
-* About to connect() to localhost port 8080 (#0)
-*   Trying ::1... connected
-* Connected to localhost (::1) port 8080 (#0)
-> GET /fortunes/1 HTTP/1.1
-> User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.12.9.0 zlib/1.2.3 libidn/1.18 libssh2/1.2.2
-> Host: localhost:8080
-> Accept: */*
-> 
-< HTTP/1.1 200 OK
-< X-LinkedIn-Type: com.example.fortune.Fortune
-< Content-Type: application/json
-< Content-Length: 45
-< Server: Jetty(6.1.26)
-< 
-* Connection #0 to host localhost left intact
-* Closing connection #0
-{"id":1,"fortune":"Today is your lucky day."}[
-</code></pre>
-
-Here, @curl@ issued a GET request for @/fortunes/1@. Rest.li routed the request to the @FortunesResource@, which interpreted the argument @1@, found the corresponding string, and constructed a @Fortune@ object to return. Rest.li automatically transforms the java data model to JSON and returns the result to the caller.
-
-To learn more about Rest.li, proceed to the more complex examples in the source code and read the "Rest.li User's Guide":/linkedin/rest.li/wiki/Rest.li-User-Guide.
+You can learn more about unstructured data support in "Rest.li User Guide":/linkedin/rest.li/wiki/Rest.li-User-Guide#unstructured-data-support.
