@@ -7,15 +7,17 @@ h1. Contents
 
 h1. Introduction
 
-This tutorial demonstrates how to serve unstructured data such as "blob":https://en.wikipedia.org/wiki/Binary_large_object in a Rest.li server. We'll define a Rest.li resource that responds with _fortune reports_ (in PDF format) for GET requests and show you how to consume the GET response from a HTTP client.
+This tutorial demonstrates how to serve unstructured binary data such as "blob":https://en.wikipedia.org/wiki/Binary_large_object in a Rest.li server. We'll define a Rest.li resource that responds with _fortune reports_ (in PDF format) for GET requests and show you how to consume the GET response from a HTTP client.
 
-_This tutorial assumes that you already have a working Rest.li server. Otherwise, please follow the "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li before you continue._
+_This tutorial assumes that you already have a working Rest.li server. Otherwise, please follow the "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li before you continue._
 
 h1. Serve Unstructured Data
 
-We start by defining the resource class on the server side by extending the provided @CollectionUnstructuredDataResourceTemplate@ with the generic type of our resource key ("String"). Notice that, difference from a regular Rest.li resource interface, we don't require a value type. Next, we annotate our resource with _@RestLiCollection_ and specify the resource name and namespace.
+We start by defining a *resource* class on the server side by extending the provided @CollectionUnstructuredDataResourceTemplate@ with the generic type of our resource key as @String@. Notice that, difference from a regular Rest.li resource interface, it doesn't require a _value_ type. Next, we annotate the resource with _@RestLiCollection_ and specify the required resource name and namespace.
 
-We implement the GET method simply by overriding it from the template class. To return the fortune report response, we use the @UnstructuredDataWriter@ instance given from the method parameter. @UnstructuredDataWriter@ provides setters for required response headers and an @OutputStream@ instance for writing the binary data that goes into the response body. The response will then be sent to the client after the GET method is returned. 
+We then implement the GET method simply by overriding from the template class. We obtain the requested fortune report PDF (in bytes) and use the @UnstructuredDataWriter@ instance given from the method parameter to return the response. 
+
+@UnstructuredDataWriter@ provides a setter for the required Content-Type header and an @OutputStream@ instance for writing the binary data that goes into the response content. The final response will then be sent to the client after the GET method is successfully returned. 
 
 ```java
 @RestLiCollection(name = "fortuneReports", namespace = "com.example.fortune")
@@ -33,20 +35,20 @@ public class FortuneReportsResource extends CollectionUnstructuredDataResourceTe
 
 h1. Consume Unstructured Data
 
-The response wire format contains the headers and body payload exactly as they were specified in the GET method _without any alterations from Rest.li framework_. That means the response can be consumed directly by _any http client_ without special client-side handling.
+The response wire format contains the Content-Type header and content payload *exactly* as they were specified in the GET method _without any alterations from Rest.li framework_. That means the response can be consumed directly by _any http client_ with no special client-side handling.
 
-This example demostrate the endpoint being used in a HTML anchor:
+This example demostrates the GET endpoint being used in a HTML anchor:
 
 ```html
 <a src="d2://fortuneReports/1">
 ```
 
-When the link is clicked, the browser receive the PDF response and either render it inline or as file-download depends on the "Content-Disposition" header the resource implementation sets.
+When the link is clicked, the browser receive the PDF response and render the PDF inline or as file-download depends on the resource implementation.
 
 _Currently, Rest.li client doesn't support unstructured data resource yet. Request builders are generated for unstructured data resources._
 
 h1. Recap
 
-As you can see, serving unstructured data in Rest.li is easy. Defining a resource for unstructured data is similar to how you define a regular Rest.li resource for Record, except that instead of returning a record, you write the data with a @OutputStream@ from the special writer.
+As you can see, serving unstructured data in Rest.li is very easy. Defining a resource for unstructured data is similar to how you define a regular Rest.li resource for Records, except that, instead of returning records, you respond with writing the data to an @OutputStream@.
 
 You can learn more about unstructured data support in "Rest.li User Guide":/linkedin/rest.li/wiki/Rest.li-User-Guide#unstructured-data-support.
