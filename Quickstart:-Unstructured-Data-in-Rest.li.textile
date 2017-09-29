@@ -37,14 +37,14 @@ h1. Consume Unstructured Data
 
 The response wire format contains the Content-Type header and content payload *exactly* as they were specified in the GET method _without any alterations from Rest.li framework_. That means the response can be consumed directly by any http client with no special client-side handling required.
 
-_Example: Use the GET endpoint in a HTML anchor tag:_
+_Example: Using the GET endpoint in a HTML anchor_
 ```html
 <a src="d2://fortuneReports/1">
 ```
 
 When the link is clicked, the browser receive the PDF response and render the PDF inline or as file-download depends on the resource implementation.
 
-_Example: Calling a local deployed endpoint with *curl*_
+_Example: Calling a local deployed GET endpoint with *curl*_
 ```bash
 $ curl -v http://localhost:1338/fortuneReports/1
 ...
