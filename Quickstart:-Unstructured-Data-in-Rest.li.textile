@@ -13,7 +13,7 @@ _This tutorial assumes that you already have a working Rest.li server. Otherwise
 
 h1. Serve Unstructured Data
 
-We start by defining a *resource* class on the server side by extending the provided @CollectionUnstructuredDataResourceTemplate@ with the generic type of our resource key as @String@. Notice that, difference from a regular Rest.li resource interface, it doesn't require a _value_ type. Next, we annotate the resource with _@RestLiCollection_ and specify the required resource name and namespace.
+We start by defining a *resource* class on the server side by extending the provided @CollectionUnstructuredDataResourceTemplate@ with the generic type of our resource key as @String@. Notice that, different from a regular Rest.li resource interface/template that also requires a _value_ type, an unstructured data resource doesn't require one. Next, we annotate the resource with _@RestLiCollection_ and specify the required resource name and namespace.
 
 We then implement the GET method simply by overriding from the template class. We obtain the requested fortune report PDF (in bytes) and use the @UnstructuredDataWriter@ instance given from the method parameter to return the response. 
 
