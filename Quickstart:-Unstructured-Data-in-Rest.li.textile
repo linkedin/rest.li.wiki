@@ -9,7 +9,7 @@ h1. Introduction
 
 This tutorial demonstrates how to serve unstructured data such as "blob":https://en.wikipedia.org/wiki/Binary_large_object in a Rest.li server. We'll define a Rest.li resource that responds with _fortune reports_ (in PDF format) for GET requests and show you how to consume the GET response from a HTTP client.
 
-This tutorial assumes that you already have a working Rest.li server. Otherwise, please follow the "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li before you continue.
+_This tutorial assumes that you already have a working Rest.li server. Otherwise, please follow the "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li before you continue._
 
 h1. Serving Unstructured Data
 
