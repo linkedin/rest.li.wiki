@@ -15,8 +15,6 @@ h1. Serve Unstructured Data
 
 We start by defining a *resource* class on the server side by extending the provided @CollectionUnstructuredDataResourceTemplate@ with the generic type of our resource key as @String@. Notice that, different from a regular Rest.li resource interface/template that also requires a _value_ type, an unstructured data resource doesn't require one. Next, we annotate the resource with @@RestLiCollection@ and specify the required resource name and namespace.
 
-We then implement the GET method simply by overriding from the template class. We obtain the requested fortune report PDF from source (in bytes) and use the @UnstructuredDataWriter@ instance given by the method parameter to return the response. 
-
 ```java
 @RestLiCollection(name = "fortuneReports", namespace = "com.example.fortune")
 public class FortuneReportsResource extends CollectionUnstructuredDataResourceTemplate<String>
@@ -30,6 +28,8 @@ public class FortuneReportsResource extends CollectionUnstructuredDataResourceTe
   }
 }
 ```
+
+We then implement the GET method simply by overriding from the template class. We obtain the requested fortune report PDF from source (in bytes) and use the @UnstructuredDataWriter@ instance given by the method parameter to return the response. 
 
 @UnstructuredDataWriter@ provides a setter for the required Content-Type header and an @OutputStream@ instance for writing the binary data that goes into the response content. The final response will then be sent to the client after the GET method is successfully returned. 
 
