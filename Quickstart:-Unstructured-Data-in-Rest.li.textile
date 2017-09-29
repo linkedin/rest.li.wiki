@@ -1,8 +1,8 @@
 h1. Contents
 
 * "Introduction":#intro
-* "Serving Unstructured Data":#serve
-* "Consuming Unstructured Data":#consume
+* "Serve Unstructured Data":#serve
+* "Consume Unstructured Data":#consume
 * "Recap":#recap
 
 h1. Introduction
@@ -11,7 +11,7 @@ This tutorial demonstrates how to serve unstructured data such as "blob":https:/
 
 _This tutorial assumes that you already have a working Rest.li server. Otherwise, please follow the "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quick-start:-A-Tutorial-Introduction-to-Rest.li before you continue._
 
-h1. Serving Unstructured Data
+h1. Serve Unstructured Data
 
 We start by defining the resource class on the server side by extending the provided @CollectionUnstructuredDataResourceTemplate@ with the generic type of our resource key ("String"). Notice that, difference from a regular Rest.li resource interface, we don't require a value type. Next, we annotate our resource with _@RestLiCollection_ and specify the resource name and namespace.
 
