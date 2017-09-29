@@ -33,17 +33,34 @@ include 'client'
 
 The first thing we will do is implement a very simple server that responds to GET requests.
 
-The basic steps you will follow to create a Rest.li server are:
+1) How to Create a Resource
+The way to define a Unstructured Data Resource is no different from how you define a regular Structured Data Resource. You started by declaring your classes either by implementing the template or extending from the base interface, except that none of the these interface or templates require the value type.
+ 
+@RestLiCollection(name = "resumes", namespace = "com.example.foo")
+public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String>
+{
+  @Override
+  public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
+  {
+    ... // your implementation
+  }
+}
+2) How to Implement an Get
+Because Unstructured data cannot be represented as RecordTemplate, no value type is required by any of the resource interfaces/templates. To return unstructured data as response, you use UnstructuredDataWriter, which is given to you from the GET interface by defining @UnstructuredDataWriterParam in the method parameter.
+UnstructuredDataWriter includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as “Content-Type”) and an OutputStream for writing the actual binary content.
+ 
+public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
+{
+  byte[] resumeData = ...
+  writer.setContentType("application/pdf");
+  writer.getOutputStream().write(resumeData);
+}
+3) How to Consume GET Response
+The GET endpoint of unstructured data can be consumed by any basic HTTP client without Rest.li client support. The endpoint URL will look exactly like a regular Rest.li GET endpoint, for example:
+d2://resumes/1
+If you open this link on a browser, it will behave like any other download endpoint.
 
-# Define data schema. Rest.li uses an Avro-like format known as _"Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates_ to define the resource data.
 
-#3 Implement resource classes containing methods to act on your data. Rest.li provides a set of base classes and annotations that will map these methods to URIs and REST operations.
-
-#4 Create an HTTP server that instantiates a Rest.li server. The Rest.li server will automatically locate your resource classes and invoke the appropriate methods when a request is received.
-
-Rest.li provides tools to make these steps simple, including code generators that create classes from the data schema, base classes, and annotations that map entry points in your code to REST operations.
-
-Let's walk through each step of the process. 
 
 h2. Step 1. Define Data Schema
 
