@@ -1,9 +1,9 @@
 h1. Contents
 
-* "Introduction":intro
-* "Serving Unstructured Data":serve
-* "Consuming Unstructured Data":consume
-* "Recap":recap
+* "Introduction":#intro
+* "Serving Unstructured Data":#serve
+* "Consuming Unstructured Data":#consume
+* "Recap":#recap
 
 h1. Introduction
 
@@ -17,6 +17,7 @@ We start by defining the resource class on the server side by extending the prov
 
 We implement the GET method simply by overriding it from the template class. To return the fortune report response, we use the @UnstructuredDataWriter@ instance given from the method parameter. @UnstructuredDataWriter@ provides setters for required response headers and an @OutputStream@ instance for writing the binary data that goes into the response body. The response will then be sent to the client after the GET method is returned. 
 
+```java
 @RestLiCollection(name = "fortuneReports", namespace = "com.example.fortune")
 public class FortuneReportsResource extends CollectionUnstructuredDataResourceTemplate<String>
 {
@@ -28,6 +29,7 @@ public class FortuneReportsResource extends CollectionUnstructuredDataResourceTe
     writer.getOutputStream().write(fortuneReportPDF);    // Output the data into response
   }
 }
+```
 
 h1. Consume Unstructured Data
 
@@ -35,7 +37,7 @@ The response wire format contains the headers and body payload exactly as they w
 
 This example demostrate the endpoint being used in a HTML anchor:
 
-```
+```html
 <a src="d2://fortuneReports/1">
 ```
 
