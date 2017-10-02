@@ -48,4 +48,5 @@ To build from source, see [this page](https://github.com/linkedin/rest.li/wiki/B
 Quickstart Guides and Examples
 ------------------------------
 
-* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
+* [Quickstart - A Tutorial Introduction to Rest.li](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
+* [Quickstart - Unstructured Data in Rest.li](wiki/Quickstart:-Unstructured-Data-in-Rest.li)
