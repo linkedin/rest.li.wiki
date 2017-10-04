@@ -1690,7 +1690,7 @@ h2. Unstructured Data Support
 
 h3. Structured v. Unstructured Data
 
-So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as Image, PDF or any other binaries? These data aren't representable by any schema or JSON over the wire and are usually consumed by non-Rest.li http clients natively (e.g. a browser would render image responses inline without going thru any JavaScript). To support these use cases, Rest.li framework let you define a special type of resource that model around unstructured data instead of structured one that base on RecordTemplate.
+So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as Image, PDF or any other binaries? These data aren't representable by a schema or JSON over the wire and they are usually consumed by non-Rest.li http clients directly (e.g. a browser would render an image response without JavaScript). To support these use cases, Rest.li framework lets you define a special type of resource that models around unstructured data instead of structured one that base on RecordTemplate.
 
 <a id="unstructured-data-features"></a>
 
@@ -1708,7 +1708,7 @@ h3. Server Features Support
 | Rest.li Filters | Yes* | N/A | N/A |
 | Resource Context | Yes | N/A | N/A |
 
-*_ See "Miscellaneous":#unstructured-data-misc
+* See "Miscellaneous":#unstructured-data-misc
 
 <a id="unstructured-data-resource-types"></a>
 
@@ -1749,7 +1749,7 @@ h3. Send Unstructured Data Response
 
 Because Unstructured Data can't be represented as RecordTemplate, no _value_ type is required by any of the resource interfaces/templates. To return unstructured data as response, you use "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java which is given to you from the GET interface by defining @@UnstructuredDataWriterParam@ in the GET method parameter.
 
-@UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for required response header (such as "Content-Type") and an @OutputStream@ for writing the actual binary content. 
+@UnstructuredDataWriter@ includes everything the framework needs to construct a proper HTTP response for your unstructured data. It has setter methods for _required_ response headers (such as "Content-Type") and an @OutputStream@ for writing the actual binary content. 
 
 ```java
 public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
@@ -2514,4 +2514,4 @@ Content-Length: 5
 Content: <<< binary data >>>
 ```
 
-Currently, Rest.li client doesn't support invoking unstructured data resource. In fact, no request builders will be generated at all. Attempting to invoke unstructured data endpoint will result in client decoding error.
+Rest.li client doesn't have support for unstructured data yet (on the roadmap). Currently, no request builders will be generated for unstructured data resource. Attempting to invoke unstructured data endpoint will result in client decoding error.
