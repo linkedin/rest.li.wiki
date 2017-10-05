@@ -35,7 +35,7 @@ h2. Contents
 *** "Define Unstructured Data Resource":#unstructured-data-resource
 *** "Send Unstructured Data Response":#unstructured-data-response
 **** "Write Unstructured Data":#unstructured-data-write-data
-**** "Set Content-Type":#unstructured-data-content-type
+**** "Required Attributes":#unstructured-data-content-type
 *** "Unstructured Data Resource IDL":#unstructured-data-idl
 *** "Miscellaneous":#unstructured-data-misc
 * "Rest.li Client Framework":#restli-client-framework
@@ -1751,15 +1751,15 @@ h3. Send Unstructured Data Response
 
 <a id="unstructured-data-write-data"></a>
 
-h4. Write the Content of Unstructured Data
+h4. Write Unstructured Data
 
 Because unstructured data can't be represented as RecordTemplate, the _value_ type isn't needed by its resource interfaces and templates. In order to write unstructured data as response, you use the "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is provided to you by the GET method parameter annotated with @@UnstructuredDataWriterParam@. @UnstructuredDataWriter@ contains an @OutputStream@ for writing the content of your unstructured data in bytes.
 
 ```java
 public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
 {
-  byte[] resumePDF = ...                          // fetch unstructured data
-  ...
+  byte[] resumePDF = fetchDataFromSource();
+  writer.setContentType("application/pdf");
   writer.getOutputStream().write(resumePDF);      // write unstructured data
 }
 ```
@@ -1767,17 +1767,16 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 
 <a id="unstructured-data-content-type"></a>
 
-h4. Set Content-Type
+h4. Required Attributes
 
-Unlike the regular structure data-based resource, which the response "Content-Type":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#contenttype is set by the framework, you will need to set the proper Content-Type for your unstructured data. For convenience, @UnstructuredDataWriter@ provides setter for that.
+Unlike the regular structure data-based resource, which the response "Content-Type":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#contenttype is set by the framework, you will need to set the proper Content-Type for your unstructured data. For convenience, @UnstructuredDataWriter@ provides setter for that. Only Content-Type is currently required.
 
 ```java
 public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
 {
-  ...
-  writer.setContentType("application/pdf");   // make sure the correct Content-Type is set
-  ...
-  writer.getOutputStream().write(resumePDF);
+  byte[] resumePDF = fetchDataFromSource();
+  writer.setContentType("application/pdf");        // set proper Content-Type
+  writer.getOutputStream().write(resumePDF);       // write unstructured data
 }
 ```
 *Note*: although not a requirement, it is recommended to set the Content-Type before writing the unstructured data. This allows potential optimization to be done in the future.
