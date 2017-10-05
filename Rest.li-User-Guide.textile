@@ -34,6 +34,8 @@ h2. Contents
 *** "Equivalent Resource Types":#unstructured-data-resource-types
 *** "Define Unstructured Data Resource":#unstructured-data-resource
 *** "Send Unstructured Data Response":#unstructured-data-response
+**** "Write Unstructured Data":#unstructured-data-write-data
+**** "Set Content-Type":#unstructured-data-content-type
 *** "Unstructured Data Resource IDL":#unstructured-data-idl
 *** "Miscellaneous":#unstructured-data-misc
 * "Rest.li Client Framework":#restli-client-framework
