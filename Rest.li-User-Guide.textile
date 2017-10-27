@@ -690,7 +690,7 @@ Valid types for query parameters are:
 * @long@ / @Long@
 * @float@ / @Float@
 * @double@ / @Double@
-* @Enum@
+* A Pegasus Enum (any enum defined in a @.pdsc@ schema)
 * Custom types (see the bottom of this section)
 * Record template types (any subclass of @RecordTemplate@ generated from a @.pdsc@ schema)
 * Arrays of one of the types above, e.g. @String[]@, @long[]@, ...
@@ -1234,7 +1234,7 @@ Valid parameter types and return types for action are:
 * @float@ / @Float@
 * @double@ / @Double@
 * @ByteString@
-* @Enum@
+* A Pegasus Enum (any enum defined in a @.pdsc@ schema)
 * @RecordTemplate@ or a subclass of @RecordTemplate@ generated from a record schema
 * @FixedTemplate@ or a subclass of @FixedTemplate@ generated from a fixed schema
 * @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, for example, @StringArray@, @LongArray@, and so on.
