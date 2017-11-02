@@ -1026,7 +1026,7 @@ For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each d
 { "type" : "array", "items" : { "type" : "map" : "values" : "string" } }
 </code></pre>
 *Java package and class* <pre><code>
-package com.linkedin.data.templates;
+package com.linkedin.data.template;
 public class BooleanMap extends DirectArrayTemplate<Boolean> ...
 public class StringMapArray extends DirectArrayTemplate<StringMap> ...
 </code></pre><br /> |
