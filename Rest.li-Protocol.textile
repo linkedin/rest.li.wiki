@@ -30,7 +30,7 @@ Rest.li provides "online documentation":https://github.com/linkedin/rest.li/wiki
 
 h2. Content Types
 
-The content types of Rest.li data are @application/json@ and @application/pson@. PSON is a compressed version of JSON.
+The content types of Rest.li data are @application/json@ and @application/pson@. PSON is a compressed version of JSON. For instructions on adding custom codecs to restli see "Using Custom CODECs with rest.li":https://github.com/linkedin/rest.li/wiki/Using-custom-CODECs-with-rest.li
 
 h2. Rest.li Protocol 2.0 Object and List/Array Representation
 
