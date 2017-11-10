@@ -1,7 +1,7 @@
 Pegasus version 12.0.0 adds support for custom codecs provided by implementing applications. RestLi server, by default has support for JSON and PSON codecs. Custom codecs can be added both on the client and server side. 
 
 ## Creating a new Codec:
-New or custom codecs for parsing the request and encoding the response can be done by implementing the [DataCodec](rest.li/data/src/main/java/com/linkedin/data/codec/DataCodec.java) interface. After creating the custom codec, follow the steps below to configure RestLI server and client.
+New or custom codecs for parsing the request and encoding the response can be done by implementing the [DataCodec](https://github.com/linkedin/rest.li/blob/35de002f4113b70bee34bb7b61b3cd9bd036eb69/data/src/main/java/com/linkedin/data/codec/DataCodec.java) interface. After creating the custom codec, follow the steps below to configure RestLI server and client.
 
 ### Server
 Add the codec on the server side during boot-up. This is done by registering the codec to a `MimeType` on restli config.
