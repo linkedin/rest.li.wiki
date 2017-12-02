@@ -567,7 +567,7 @@ The syntax for array representation is the following:
 
 will be represented as:
 
-<pre><code>array_field:($*:(field1,field2),$start=10,$count=15)
+<pre><code>array_field:($*:(field1,field2),$start:10,$count:15)
 </code></pre>
 
 h3. Map
