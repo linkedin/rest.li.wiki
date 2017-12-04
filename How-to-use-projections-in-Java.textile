@@ -29,6 +29,12 @@ Using projections in Java code relies heavily on @PathSpec@ objects, which repre
 PathSpec pathSpec = Foo.fields().bar();
 ```
 
+For array fields, you can additionally pass _start_ and/or _count_ values to restrict the number of elements returned back in the array field. Here is an example of how to project 10 elements starting from the 5th element.
+
+```java
+PathSpec arrayPathSpec = Foo.fields().bars(5, 10);
+```
+
 For Paging projection, here is an example on how to get the @PathSpec@ of the __total__ field:
 ```java
 PathSpec pathSpec = CollectionMetadata.fields().total();
