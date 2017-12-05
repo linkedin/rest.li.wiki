@@ -51,7 +51,7 @@ Fields in a pegasus data schema can be either required or optional. However, the
 
 A @@ReadOnly@ field cannot be set or changed by the client, ex. server-generated ID field. A @@CreateOnly@ field can be set the client when creating the entity, but cannot be changed by the client afterwards. This annotation implies that the field is immutable, ex. a purchase price. The client will send the price to the CREATE method while creating a purchase entry.
 
-As a best practice, Rest.li validation annotation should not conflict with schema validation rules and custom validation rules specified in the schema. For example, @@ReadOnly@ should only be used to enforce that an optional field is not present. It should not be specified for a required field, making missing required field value invalid.
+As a best practice, Rest.li validation annotation should not conflict with schema validation rules and custom validation rules specified in the schema. For example, @@ReadOnly@ should only be used to enforce that an optional field is not present. It should not be specified for a required field, causing a conflict when required field value is missing.
 
 The "Rest.li data validator":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/java/com/linkedin/restli/common/validation/RestLiDataValidator.java will enforce the following rules for fields in request data based on the annotation:
 
