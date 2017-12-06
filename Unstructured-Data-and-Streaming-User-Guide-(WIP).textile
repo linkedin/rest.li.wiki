@@ -2,7 +2,7 @@ h2. Unstructured Data Support
 
 <a id="unstructured-data-intro"></a>
 
-h3. Structured v. Unstructured Data
+h3. Structured and Unstructured Data
 
 So far, Rest.li data model is assumed to have structure and that structure is defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about data without structure such as Image, PDF or any other binaries? These data aren't representable by a schema or JSON over the wire and they are usually consumed by non-Rest.li http clients directly (e.g. a browser would render an image response without JavaScript). To support these use cases, Rest.li framework lets you define a special type of resource that models around unstructured data instead of structured one that base on RecordTemplate.
 
