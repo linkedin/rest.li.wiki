@@ -5,10 +5,10 @@ h2. Unstructured Data Support
 h3. Definition of Unstructured Data
 
 Abstract data models are usually structural and representable as JSON-like entities. In Rest.li framework, their structures are well defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data that don't necessarily have structures, such as images and PDFs? They are very common web resources, however often don't fit well in high level web framework due to these differences:
-* Requires different wire protocol. E.g. content type must be "application/octet-stream" or proper MIME type
-* Tends to be larger in content size per unit comparing to even structured data collection. E.g. 1 PDF > 100 Profiles
-* Usage patterns are different. For example, web browsers can directly render/save PDFs without any JavaScript client.
-* Easily chunkable for streaming. Depends on the content size, streaming could be a requirement in order to reduce memory footprint.
+* Requires different wire protocol. E.g. content type must be "application/octet-stream" or proper MIME type. Web framework will need to be flexible enough to support multiple wire protocol.
+* Tends to be larger in content size per unit comparing to even structured data collection. E.g. 1 PDF (2MB) > 100 User Profiles (500KB). So buffering an entire unstructured data in server memory is a very bad idea.
+* Different use patterns. E.g. On the receiver end, binary data resource are usually handled by web browser directly without the need to go thru JavaScript logic.
+* Binary data can be easily break down into chunks for streaming. For large data, this is a must in order to reduce memory footprint.
 
 To unlock these types of use cases, Rest.li framework provides limited support for building unstructured data resources.
 
