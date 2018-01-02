@@ -10,25 +10,28 @@ Abstract data models are usually structural and representable as JSON-like entit
 * Different use patterns. E.g. On the receiver end, binary data resource are usually handled by web browser directly without the need to go thru JavaScript logic.
 * Binary data can be easily break down into chunks for streaming. For large data, this is a must in order to reduce memory footprint.
 
-To unlock these types of use cases, Rest.li framework provides limited support for building unstructured data resources.
-
 <a id="unstructured-data-features"></a>
 
-h3. Server Features Support
+h3. Supports in Rest.li
+Overall, the support for unstructured data resource can be categorized into two groups:
 
-*Table:* _Features List of Unstructured Data Resource_
+1) Rest.li features support
+This covers all the existing features that Rest.li framework provides for structured data.
 
-|_. Rest.li Features |_. Currently Support |_. Not Yet (on Roadmap) |_. Will Not Be Supported |
+2) Streaming support
+
+Due to these differences, among all the features Rest.li provides for Structured Data resources, not all of them makes sense for Unstructured Data. This table should give you a good idea what are supported or not.
+
+*Table:* _Modeling Features Supports_
+
+|_. Rest.li Features |_. Supported |_. Future |_. Won't Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
 | Resource Annotations | All | N/A | N/A |
-| Resource Methods | GET | CREATE, UPDATE, DELETE | All Batch and Partial Methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
-| Parent/Sub-Resource | As Sub-Resource  | N/A | As Parent-Resource |
-| Clients | Any Http Client | Rest.li Client | N/A |
-| R2 Filters | Yes* | N/A | N/A |
-| Rest.li Filters | Yes* | N/A | N/A |
+| Resource Methods | GET | CREATE, UPDATE, DELETE | All batch and partial methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
 | Resource Context | Yes | N/A | N/A |
-
-* See "Miscellaneous":#unstructured-data-misc
+| Parent/Sub Resource | As Sub-Resource  | N/A | As Parent-Resource |
+| Request Builders | N/A | Yes | N/A |
+| Filters | Access to request headers only | Access to content | N/A |
 
 <a id="unstructured-data-resource-types"></a>
 
