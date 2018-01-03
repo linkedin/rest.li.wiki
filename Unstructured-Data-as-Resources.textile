@@ -9,30 +9,45 @@ Here are the highlights of what are so special about _unstructured data_ in gene
 * Unique client-side handling. E.g. web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript.
 * Unstructured data can be naturally broken down into smaller chunks. This is perfect for streaming, which is critical for performance when data size is huge.
 
-<a id="unstructured-data-features"></a>
+h1. Features Support
 
-h3. Supports in Rest.li
-Overall, the support for unstructured data resource can be categorized into two groups:
+h2. Support of Rest.li Features
 
-1) Rest.li features support
-This covers all the existing features that Rest.li framework provides for structured data.
+Given the differences, not all existing features Rest.li provides for _structured_ data resources make sense for unstructured one. This table gives an overview of what is the status:
 
-2) Streaming support
-
-Due to these differences, among all the features Rest.li provides for Structured Data resources, not all of them makes sense for Unstructured Data. This table should give you a good idea what are supported or not.
-
-*Table:* _Modeling Features Supports_
-
-|_. Rest.li Features |_. Supported |_. Future |_. Won't Be Supported |
+|_. Rest.li Features |_. Support Now |_. Future |_. Won't Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
-| Resource Annotations | All | N/A | N/A |
-| Resource Methods | GET | CREATE, UPDATE, DELETE | All batch and partial methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE etc. |
+| Resource Methods | GET | CREATE, UPDATE, DELETE | All batch and partial methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE |
 | Resource Context | Yes | N/A | N/A |
 | Parent/Sub Resource | As Sub-Resource  | N/A | As Parent-Resource |
 | Request Builders | N/A | Yes | N/A |
-| Filters | Access to request headers only | Access to content | N/A |
+| Rest.li Filters | Access to request headers only | Access to content | N/A |
 
-<a id="unstructured-data-resource-types"></a>
+*Table:* _Equivalent Interfaces_
+
+|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
+| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
+| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
+| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
+| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
+| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
+| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
+| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
+
+h2. Support of Streaming
+
+'Streaming' here means the ability to send and/or receive unstructured data in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it is harder to get right for both the framework and the developers. That is why Rest.li provides 2 set of resource interfaces: one with streaming and one without.
+
+*Table:* _Equivalent Interfaces w. Streaming_
+
+|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
+| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
+| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
+| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
+| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
+| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
+| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
+| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
 
 h3. Equivalent Resource Interfaces
 
