@@ -25,7 +25,7 @@ Given the aforementioned differences, not all the Rest.li features exist for _st
 
 This is currently no support on the Rest.li client side to send a request to an unstructured data resource endpoint, although it is on the roadmap.
 
-h2. Support of Streaming
+h2. Streaming
 
 'Streaming' here means the ability to send and/or receive unstructured data in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it is harder to get right for both the framework and the developers. That is why Rest.li provides 2 set of resource interfaces: one with streaming and one without.
 
