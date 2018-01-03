@@ -11,11 +11,11 @@ Here are the highlights of what are so special about _unstructured data_ in gene
 
 h1. Features Support
 
-h2. Support of Rest.li Features
+h2. Rest.li Features
 
-Given the differences, not all existing features Rest.li provides for _structured_ data resources make sense for unstructured one. This table gives an overview of what is the status:
+Given the aforementioned differences, not all the Rest.li features exist for _structured_ data resources make sense for unstructured one. This table gives an overview of what is the status:
 
-|_. Rest.li Features |_. Support Now |_. Future |_. Won't Be Supported |
+|_. Features |_. Support Now |_. Future |_. Won't Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
 | Resource Methods | GET | CREATE, UPDATE, DELETE | All batch and partial methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE |
 | Resource Context | Yes | N/A | N/A |
@@ -23,46 +23,42 @@ Given the differences, not all existing features Rest.li provides for _structure
 | Request Builders | N/A | Yes | N/A |
 | Rest.li Filters | Access to request headers only | Access to content | N/A |
 
-*Table:* _Equivalent Interfaces_
-
-|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
-| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
-| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
-| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
-| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
-| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
-| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
-| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
+This is currently no support on the Rest.li client side to send a request to an unstructured data resource endpoint, although it is on the roadmap.
 
 h2. Support of Streaming
 
 'Streaming' here means the ability to send and/or receive unstructured data in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it is harder to get right for both the framework and the developers. That is why Rest.li provides 2 set of resource interfaces: one with streaming and one without.
 
-*Table:* _Equivalent Interfaces w. Streaming_
+h2. Resource Interfaces
 
-|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
-| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
-| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
-| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
-| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
-| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
-| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
-| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
+Like regular resources, unstructured data resources must inherit from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have option to go with streaming and non-streaming depends on your actual requirements.
 
-h3. Equivalent Resource Interfaces
+The key difference is that all unstructured data interfaces is rooted with _KeyUnstructuredDataResource_ which does not require an _value_ type which defines the traditional _RecordTemplate_ base data model.
 
 *Table:* _Equivalent Interfaces_
 
-|_. Type |_. Structured Data Resource |_. Equivalent for Unstructured Data Resource |
-| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ |
-| Collection Template | @CollectionResourceTemplate@ | @CollectionUnstructuredDataResourceTemplate@ |
-| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ |
-| Association Template | @AssociationResourceTemplate@ | @AssociationUnstructuredDataResourceTemplate@ |
-| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ |
-| Simple Template | @SimpleResourceTemplate@ | @SimpleUnstructuredDataResourceTemplate@ |
-| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ |
+|_. Type |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
+| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ | @UnstructuredDataCollectionResourceReactive@ |
+| Collection Async | @CollectionResourceAsync@ | @UnstructuredDataCollectionResourceAsync@ | N/A |
+| Collection Task | @CollectionResourceTask@ | @UnstructuredDataCollectionResourceTask@ | N/A |
+| Collection Promise | @CollectionResourcePromise@ | @UnstructuredDataCollectionResourcePromise@ | N/A |
+| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ | @UnstructuredDataAssociationResourceReactive@ |
+| Association Async | @AssociationResourceAsync@ | @UnstructuredDataAssociationResourceAsync@ | N/A |
+| Association Task | @AssociationResourceTask@ | @UnstructuredDataAssociationResourceTask@ | N/A |
+| Association Promise | @AssociationResourcePromise@ | @UnstructuredDataAssociationResourcePromise@ | N/A |
+| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ | @UnstructuredDataSimpleResourceReactive@ |
+| Simple Async | @SimpleResourceTask@ | @UnstructuredDataSimpleResourceAsync@ | N/A |
+| Simple Task | @SimpleResourceTask@ | @UnstructuredDataSimpleResourceTask@ | N/A |
+| Simple Promise | @SimpleResourcePromise@ | @UnstructuredDataSimpleResourcePromise@ | N/A |
+| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ | @KeyUnstructuredDataResource@ |
 
-<a id="unstructured-data-resource"></a>
+h2. To Stream or Not to Stream
+
+Good question deserves good answer: it depends, they both fulfill the same functional needs but with differences mainly on performance. This section highlights the pros and cons:
+
+|_.  |_. Pros |_. Cons |
+| Streaming | n/a | n/a |
+| Non-Streaming | n/a | n/a |
 
 h3. Define Unstructured Data Resources
 
