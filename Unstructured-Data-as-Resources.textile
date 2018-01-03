@@ -1,14 +1,13 @@
 Data models in web applications typically have JSON-like structures. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates are what define these data model structures, which enables them to be represented as type-safe _RecordTemplate_ in memory. Along with some public APIs, they become so called "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
 
-But how do you model _resources_ that serve unstructured data? Binary data like images or PDFs are very commonly served in the web as resource with no artificial structure.
+However, some data have no such structures (mostly binary data) like images or PDFs etc are very commonly served as standalone web resources in binary form without any containing structures. These data obviously don't fit into before mentioned workflow well. In order to unlock these use cases to be able to leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
 
+Here are the highlights of what are special about _unstructured data_ in general:
 
-Binary data (refers as _Unstructured Data_ here) is very common web resource in its own, with no extra structure. They often don't fit very well in API web framework mostly due to these differences:
-
-* Requires different wire protocol. E.g. content type must be "application/octet-stream" or proper MIME type. Web framework will need to be flexible enough to support multiple wire protocol.
-* Tends to be larger in content size per unit comparing to even structured data collection. E.g. 1 PDF (2MB) > 100 User Profiles (500KB). So buffering an entire unstructured data in server memory is a very bad idea.
-* Different use patterns. E.g. On the receiver end, binary data resource are usually handled by web browser directly without the need to go thru JavaScript logic.
-* Binary data can be easily break down into chunks for streaming. For large data, this is a must in order to reduce memory footprint.
+* Different http wire protocol. Web framework will need to be flexible enough to support multiple wire protocols in the same time.
+* Larger sheer content size. Therefore, buffering an entire unstructured data in server memory is a very bad idea, while it is relatively okay to do that for even a large collection of structured one.
+* Unique client-side handling. E.g. web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript.
+* Unstructured data can be naturally broken down into smaller chunks. This is perfect for streaming, which is critical for performance when data size is huge.
 
 <a id="unstructured-data-features"></a>
 
