@@ -1,26 +1,24 @@
-* "Dynamic Discovery":https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery (D2)
-** "Dynamic Discovery Quickstart":https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial
-** "List of D2 configuration properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties
-* "Request Response API":https://github.com/linkedin/rest.li/wiki/Request---Response-API-(R2)
-* "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
-* "Rest.li Protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol
-* "Rest.li":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
-** "Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-2-restli-server
-*** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
-*** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resource-annotations
-*** Base Operations
-**** "Create":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create
-**** "Get":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#get
-**** "Update":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#update
-**** "Delete":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#delete
+*Quick Access:*
+
+* "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
+** "Rest.li Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-2-restli-server
+** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
+** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resource-annotations
+** Resource Methods
+*** "Create":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create
+*** "Get":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#get
+*** "Update":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#update
+*** "Delete":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#delete
 *** "Finders":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#finder
 *** "Actions":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#action
-** "Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-3-restli-client-framework
-** "Projections":https://github.com/linkedin/rest.li/wiki/Projections
-** "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
-** "Attachment Streaming":https://github.com/linkedin/rest.li/wiki/Attachment-Streaming
-** Tools
-*** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#idl-generator-tool
-*** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#client-code-generator-tool
-* FAQs
-** "Data FAQ":https://github.com/linkedin/rest.li/wiki/Data-FAQ
+** "Rest.li Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-3-restli-client-framework
+* "Projections":https://github.com/linkedin/rest.li/wiki/Projections
+* "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
+* "Wire Protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol
+* "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
+* "Dynamic Discovery":https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery (D2)
+* "Dynamic Discovery Quickstart":https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial
+* "Request Response API":https://github.com/linkedin/rest.li/wiki/Request---Response-API-(R2)
+* "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#idl-generator-tool
+* "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#client-code-generator-tool
+* "Data FAQ":https://github.com/linkedin/rest.li/wiki/Data-FAQ
