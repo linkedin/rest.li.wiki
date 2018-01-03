@@ -28,16 +28,7 @@ h2. Contents
 ** "Dependency Injection":#dependency-injection
 ** "Asynchronous Resources":#asynchronous-resources
 ** "Online Documentation":#online-documentation
-** "Unstructured Data Support":#unstructured-data-support
-*** "Structured v. Unstructured Data":#unstructured-data-intro
-*** "Server Features Support":#unstructured-data-features
-*** "Equivalent Resource Types":#unstructured-data-resource-types
-*** "Define Unstructured Data Resource":#unstructured-data-resource
-*** "Send Unstructured Data Response":#unstructured-data-response
-**** "Write Unstructured Data":#unstructured-data-write-data
-**** "Required Attributes":#unstructured-data-content-type
-*** "Unstructured Data Resource IDL":#unstructured-data-idl
-*** "Miscellaneous":#unstructured-data-misc
+** "Unstructured Data Resources":#unstructured-data-support
 * "Rest.li Client Framework":#restli-client-framework
 ** "Introduction":#introduction
 ** "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
@@ -1686,7 +1677,7 @@ h4. Initialize Online Documentation Generator
 
 <a id="unstructured-data-support"></a>
 
-h2. Unstructured Data Support
+h2. Unstructured Data Resources
 
 <a id="unstructured-data-intro"></a>
 
