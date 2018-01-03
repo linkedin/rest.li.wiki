@@ -1,4 +1,9 @@
-Abstract data models are usually structural and representable as JSON-like entities. In Rest.li framework, their structures are well defined by "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. But what about binary data that don't necessarily have structures, such as images and PDFs? They are very common web resources, however often don't fit well in high level web framework due to these differences:
+Typical _data models_ in web applications have JSON-like structures. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates is what defines this structure of data model, which enables them to be represented as type-safe _RecordTemplate_ in memory and with some public APIs, they become "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
+
+But what about _data_ that don't need such structure and in itself is served as web resource? 
+
+such as images and PDF files? Binary data (aka _Unstructured Data_ here) is very common web resource in its own, with no extra structure. They often don't fit very well in API web framework mostly due to these differences:
+
 * Requires different wire protocol. E.g. content type must be "application/octet-stream" or proper MIME type. Web framework will need to be flexible enough to support multiple wire protocol.
 * Tends to be larger in content size per unit comparing to even structured data collection. E.g. 1 PDF (2MB) > 100 User Profiles (500KB). So buffering an entire unstructured data in server memory is a very bad idea.
 * Different use patterns. E.g. On the receiver end, binary data resource are usually handled by web browser directly without the need to go thru JavaScript logic.
