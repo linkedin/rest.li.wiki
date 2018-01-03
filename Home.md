@@ -20,7 +20,7 @@ Features
 * Backward compatibility checking to ensure all API changes are safe
 * Support for batch operations, partial updates and projections
 * [Web UI](https://github.com/linkedin/rest.li-api-hub) for browsing and searching a catalog of Rest.li APIs
-* Support serving [unstructured binary data](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#unstructured-data-support) (aka [blob](https://en.wikipedia.org/wiki/Binary_large_object)) as Rest.li resources
+* Support resources modeling with [unstructured data](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#unstructured-data-support) (aka [blob](https://en.wikipedia.org/wiki/Binary_large_object))
 
 Website
 -------
