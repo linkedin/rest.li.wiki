@@ -2,7 +2,7 @@ Data models in web applications typically have JSON-like structures. In Rest.li 
 
 However, some data have no such structures (mostly binary data) like images or PDFs etc are very commonly served as standalone web resources in binary form without any containing structures. These data obviously don't fit into before mentioned workflow well. In order to unlock these use cases to be able to leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
 
-Here are the highlights of what are special about _unstructured data_ in general:
+Here are the highlights of what are so special about _unstructured data_ in general:
 
 * Different http wire protocol. Web framework will need to be flexible enough to support multiple wire protocols in the same time.
 * Larger sheer content size. Therefore, buffering an entire unstructured data in server memory is a very bad idea, while it is relatively okay to do that for even a large collection of structured one.
