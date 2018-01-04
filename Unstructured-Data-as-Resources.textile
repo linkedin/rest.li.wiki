@@ -27,15 +27,15 @@ This is currently no support on the Rest.li client side to send a request to an 
 
 h2. Streaming
 
-'Streaming' here means the ability to send and/or receive unstructured data in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it is harder to get right for both the framework and the developers. That is why Rest.li provides 2 set of resource interfaces: one with streaming and one without.
+_Streaming_ here means the ability to send and/or receive unstructured data in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it is harder to get right for both the framework and the developers. That is why Rest.li provides 2 set of resource interfaces: one with streaming and one without.
 
 h2. Resource Interfaces
 
-Like regular resources, unstructured data resources must inherit from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have option to go with streaming and non-streaming depends on your actual requirements.
+Like regular resources, unstructured data resources must inherit from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have options to go with streaming or non-streaming depends on your needs.
 
-The key difference is that all unstructured data interfaces is rooted with _KeyUnstructuredDataResource_ which does not require an _value_ type which defines the traditional _RecordTemplate_ base data model.
+The key difference is that all unstructured data interfaces are based on _KeyUnstructuredDataResource_ which doesn't require the definition of _value_ type (as RecordTemplate).
 
-*Table:* _Equivalent Interfaces_
+*Table:* _Resource Interfaces_
 
 |_. Type |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ | @UnstructuredDataCollectionResourceReactive@ |
@@ -54,11 +54,11 @@ The key difference is that all unstructured data interfaces is rooted with _KeyU
 
 h2. To Stream or Not to Stream
 
-Good question deserves good answer: it depends, they both fulfill the same functional needs but with differences mainly on performance. This section highlights the pros and cons:
+Good question deserves good answer: it depends. This table highlights the pros and cons:
 
-|_.  |_. Pros |_. Cons |
-| Streaming | n/a | n/a |
-| Non-Streaming | n/a | n/a |
+|_. Interface Type |_. Pros |_. Cons |
+| Streaming | No need to buffer the entire content | Harder to implement and maintain. Could result in long live thread |
+| Non-Streaming | Easier to implement and maintain. | n/a |
 
 h3. Define Unstructured Data Resources
 
