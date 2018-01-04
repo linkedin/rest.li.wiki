@@ -1,19 +1,19 @@
-Data models in web applications typically have JSON-like structures. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates are what define these data model structures, which enables them to be represented as type-safe _RecordTemplate_ in memory. Along with some public APIs, they become so called "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
+Data models in web applications typically have JSON-like structures. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates is what defines such structures for Rest.li's data models and allows the auto generation of type-safe _RecordTemplate_ subclass for each data model. Equips with some public APIs, they become so called "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
 
-However, some data have no such structures (mostly binary data) like images or PDFs etc are very commonly served as standalone web resources in binary form without any containing structures. These data obviously don't fit into before mentioned workflow well. In order to unlock these use cases to be able to leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
+However, some web resources such as binary contents (e.g. images or PDFs) are commonly served as standalone web resources in their binary forms. Obviously, they don't quite fit into aforementioned workflow without some serious hacks. In order to unlock these use cases so that they can leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
 
-Here are the highlights of what are so special about _unstructured data_ in general:
+It is very important to understand what are the differences about _unstructured data_ in general:
 
-* Different http wire protocol. Web framework will need to be flexible enough to support multiple wire protocols in the same time.
-* Larger sheer content size. Therefore, buffering an entire unstructured data in server memory is a very bad idea, while it is relatively okay to do that for even a large collection of structured one.
-* Unique client-side handling. E.g. web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript.
-* Unstructured data can be naturally broken down into smaller chunks. This is perfect for streaming, which is critical for performance when data size is huge.
+* Different http wire protocol. Web framework will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
+* Larger sheer content size. Buffering the entire data content in server memory was the norm, and in fact a prerequisite for the codec of structured data to work (translate between RecordTemplate and JSON). However, it is a very bad idea for unstructured data due to the size.
+* Special client-side handling (by some clients). For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
+* Unstructured data can be easily broken down into smaller chunks. This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
 
 h1. Features Support
 
-h2. Rest.li Features
+Given these differences, not every existing Rest.li feature that was designed for structured data makes sense for unstructured one. Therefore, only a smaller subset of Rest.li features is available now. On top of that, a new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
 
-Given the aforementioned differences, not all the Rest.li features exist for _structured_ data resources make sense for unstructured one. This table gives an overview of what is the status:
+*Table:* _Support of Rest.li Features for Unstructured Data Resources_
 
 |_. Features |_. Support Now |_. Future |_. Won't Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
@@ -23,7 +23,7 @@ Given the aforementioned differences, not all the Rest.li features exist for _st
 | Request Builders | N/A | Yes | N/A |
 | Rest.li Filters | Access to request headers only | Access to content | N/A |
 
-This is currently no support on the Rest.li client side to send a request to an unstructured data resource endpoint, although it is on the roadmap.
+Note that there is currently no support on the Rest.li client side for sending requests to unstructured data resources, although it is on the roadmap.
 
 h2. Streaming
 
