@@ -31,7 +31,9 @@ h2. Support for Streaming
 
 _Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-h1. Resource Interfaces
+h1. Details of Unstructured Data Resources
+
+h2. Resource Interfaces
 
 Like regular resources, unstructured data resources must extend from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have options to go with streaming or non-streaming depends on your needs.
 
@@ -62,7 +64,9 @@ Good question deserves good answer: it depends. Here are some details to help yo
 | Streaming | No need to buffer the entire content | Harder to implement and maintain. Could result in long live thread |
 | Non-Streaming | Easier to implement and maintain. | n/a |
 
-h3. Define Unstructured Data Resources
+h2. 
+
+h1. Define Unstructured Data Resources
 
 *Example*: _A collection resource for resume download_
 ```java
