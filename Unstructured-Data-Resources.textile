@@ -2,7 +2,28 @@ Typical data models in web applications have data structure that is representabl
 
 However, some web resources such as binary contents (e.g. images or PDFs) are commonly served as standalone web resources in their binary forms. Obviously, they don't quite fit into aforementioned workflow without some serious hacks. In order to unlock these use cases so that they can leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
 
-h1. The Differences
+* "Understand the Differences":#differences
+* "Understand the Differences":#differences
+* "Understand the Differences":#differences
+
+** "Introduction":#introduction
+** "Asynchronous APIs":#asynchronous-apis
+** "Server Data Flow":#server-data-flow
+** "Client Data Flow":#client-data-flow
+** "Development Flow":#development-flow
+* "Rest.li Server":#restli-server
+** "Runtimes":#runtimes
+** "R2 Filter Configuration":#r2-filter-configuration
+** "Defining Data Models":#defining-data-models
+** "Writing Resources":#writing-resources
+** "Documenting Resources":#documenting-resources
+** "Resource Annotations":#resource-annotations
+** "Sub-Resources":#sub-resources
+
+<a id="differences"></a>
+<a id="differences"></a>
+
+h1. Understand the Differences
 
 It is important to understand what are special about _unstructured data_ when comparing to regular Rest.li data models:
 
