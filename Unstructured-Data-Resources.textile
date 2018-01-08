@@ -6,7 +6,7 @@ However, some web resources such as binary contents (e.g. images or PDFs) are co
 * "Features Overview":#features
 ** "Support for Rest.li Features":#support-restli
 ** "Support for Streaming":#support-streaming
-* "Serving Unstructured Data":#serving
+* "Creating Unstructured Data Resources":#creating
 ** "Base Resource Interfaces":#base-interfaces
 ** "Writing Streaming Resources":#write-streaming
 ** "Writing Non-Streaming Resources":#write-nonstreaming
@@ -49,9 +49,9 @@ h2. Support for Streaming
 
 _Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-<a id="serving"></a>
+<a id="creating"></a>
 
-h1. Serving Unstructured Data
+h1. Creating Unstructured Data Resources
 
 The general process of creating unstructured data resources is very similar to the one with structure data, which has been detailed in Rest.li User Guide. Therefore, we only highlight the differences here.
 
