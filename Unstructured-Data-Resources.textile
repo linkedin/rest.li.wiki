@@ -2,6 +2,8 @@ Typical data models in web applications have data structure that is representabl
 
 However, some web resources such as binary contents (e.g. images or PDFs) are commonly served as standalone web resources in their binary forms. Obviously, they don't quite fit into aforementioned workflow without some serious hacks. In order to unlock these use cases so that they can leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
 
+h1. The Differences
+
 It is very important to understand what are the differences about _unstructured data_ in general:
 
 * *Different http wire protocol.* Web framework will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
@@ -9,11 +11,11 @@ It is very important to understand what are the differences about _unstructured 
 * *Special client-side handling (by some clients).* For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
 * *Unstructured data can be easily broken down into smaller chunks.* This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
 
-h1. Features Support
+h1. Supports Overview
 
-Given these differences, not every existing Rest.li feature that was designed for structured data makes sense for unstructured one. Therefore, only a smaller subset of Rest.li features is available now. On top of that, a new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
+Given the fundamental differences, not every existing Rest.li feature that was designed for structured data makes sense for unstructured one. Therefore, only a subset of Rest.li features is available now. Besides, a new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
 
-*Table:* _Support of Rest.li Features for Unstructured Data Resources_
+h2. Support for Rest.li Features
 
 |_. Features |_. Support Now |_. Future |_. Won't Be Supported |
 | Resource Types | Collection, Simple, Association | Action | N/A |
@@ -25,13 +27,13 @@ Given these differences, not every existing Rest.li feature that was designed fo
 
 Note that there is currently no support on the Rest.li client side for sending requests to unstructured data resources, although it is on the roadmap.
 
-h2. Streaming
+h2. Support for Streaming
 
-_Streaming_ here means the ability to send and/or receive unstructured data in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it is harder to get right for both the framework and the developers. That is why Rest.li provides 2 set of resource interfaces: one with streaming and one without.
+_Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-h2. Resource Interfaces
+h1. Resource Interfaces
 
-Like regular resources, unstructured data resources must inherit from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have options to go with streaming or non-streaming depends on your needs.
+Like regular resources, unstructured data resources must extend from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have options to go with streaming or non-streaming depends on your needs.
 
 The key difference is that all unstructured data interfaces are based on _KeyUnstructuredDataResource_ which doesn't require the definition of _value_ type (as RecordTemplate).
 
@@ -54,7 +56,7 @@ The key difference is that all unstructured data interfaces are based on _KeyUns
 
 h2. To Stream or Not to Stream
 
-Good question deserves good answer: it depends. This table highlights the pros and cons:
+Good question deserves good answer: it depends. Here are some details to help you decide:
 
 |_. Interface Type |_. Pros |_. Cons |
 | Streaming | No need to buffer the entire content | Harder to implement and maintain. Could result in long live thread |
