@@ -2,28 +2,19 @@ Typical data models in web applications have data structure that is representabl
 
 However, some web resources such as binary contents (e.g. images or PDFs) are commonly served as standalone web resources in their binary forms. Obviously, they don't quite fit into aforementioned workflow without some serious hacks. In order to unlock these use cases so that they can leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
 
-* "Understand the Differences":#differences
-* "Understand the Differences":#differences
-* "Understand the Differences":#differences
-
-** "Introduction":#introduction
-** "Asynchronous APIs":#asynchronous-apis
-** "Server Data Flow":#server-data-flow
-** "Client Data Flow":#client-data-flow
-** "Development Flow":#development-flow
-* "Rest.li Server":#restli-server
-** "Runtimes":#runtimes
-** "R2 Filter Configuration":#r2-filter-configuration
-** "Defining Data Models":#defining-data-models
-** "Writing Resources":#writing-resources
-** "Documenting Resources":#documenting-resources
-** "Resource Annotations":#resource-annotations
-** "Sub-Resources":#sub-resources
+* "Differences":#differences
+* "Features Overview":#features
+** "Support for Rest.li Features":#support-restli
+** "Support for Streaming":#support-streaming
+* "Serving Unstructured Data":#serving
+** "Base Resource Interfaces":#base-interfaces
+** "Writing Streaming Resources":#write-streaming
+** "Writing Non-Streaming Resources":#write-nonstreaming
+* "Consuming Unstructured Data":#consuming
 
 <a id="differences"></a>
-<a id="differences"></a>
 
-h1. Understand the Differences
+h1. Differences
 
 It is important to understand what are special about _unstructured data_ when comparing to regular Rest.li data models:
 
@@ -32,9 +23,13 @@ It is important to understand what are special about _unstructured data_ when co
 * *Special client-side handling (by some clients).* For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
 * *Unstructured data can be easily broken down into smaller chunks.* This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
 
+<a id="features"></a>
+
 h1. Features Overview
 
 Given the fundamental differences, not every existing Rest.li feature that was designed for structured data makes sense for unstructured one. Therefore, only a subset of Rest.li features is available now. Besides, a new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
+
+<a id="support-restli"></a>
 
 h2. Support for Rest.li Features
 
@@ -48,13 +43,19 @@ h2. Support for Rest.li Features
 
 Note that there is currently no support on the Rest.li client side for sending requests to unstructured data resources, although it is on the roadmap.
 
+<a id="support-streaming"></a>
+
 h2. Support for Streaming
 
 _Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-h1. Creating Unstructured Data Resources
+<a id="serving"></a>
+
+h1. Serving Unstructured Data
 
 The general process of creating unstructured data resources is very similar to the one with structure data, which has been detailed in Rest.li User Guide. Therefore, we only highlight the differences here.
+
+<a id="base-interfaces"></a>
 
 h2. Base Resource Interfaces
 
@@ -78,6 +79,12 @@ Unstructured data resource can be modeled as Collection, Association or Simple t
 | Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ | @KeyUnstructuredDataResource@ |
 
 Note: For streaming resources, there is no need for separate "async" style interfaces due to the fact that streaming interfaces supports async inherently. The initial stream response can be returned in callback style, which is fully adaptable to Promise and Task async interface if desires. 
+
+<a id="streaming"></a>
+
+h2. Writing Streaming Resources
+
+<a id="nonstreaming"></a>
 
 h2. Writing Non-Streaming Resources
 
@@ -156,7 +163,15 @@ h3. Miscellaneous
 * Errors handling is the same as regular resource.
 * Projection is not supported, because there is no record.
 
-h3. Handling Unstructured Data Response
+<a id="consuming"></a>
+
+h1. Consuming Unstructured Data
+
+Rest.li client doesn't have support for unstructured data yet. Currently, no request builders will be generated for unstructured data resource. Attempting to invoke unstructured data endpoint will result in client decoding error.
+
+<a id="http-clients"></a>
+
+h2. Http Clients
 
 The APIs of unstructured data-based resource is designed to be fully compatible with any HTTP clients. No special headers or payload decoding are required. For example, the GET API endpoint can be directly used in HTMLs and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
 
@@ -173,4 +188,6 @@ Content-Length: 5
 Content: <<< binary data >>>
 ```
 
-Rest.li client doesn't have support for unstructured data yet (on the roadmap). Currently, no request builders will be generated for unstructured data resource. Attempting to invoke unstructured data endpoint will result in client decoding error.
+<a id="d2-clients"></a>
+
+h2. D2 Clients
