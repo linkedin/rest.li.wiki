@@ -4,7 +4,7 @@ However, some web resources such as binary contents (e.g. images or PDFs) are co
 
 h1. The Differences
 
-It is very important to understand what are the differences about _unstructured data_ in general:
+It is important to understand what are special about _unstructured data_ when comparing to regular Rest.li data models:
 
 * *Different http wire protocol.* Web framework will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
 * *Larger sheer content size.* Buffering the entire data content in server memory was the norm, and in fact a prerequisite for the codec of structured data to work (translate between RecordTemplate and JSON). However, it is a very bad idea for unstructured data due to the size.
