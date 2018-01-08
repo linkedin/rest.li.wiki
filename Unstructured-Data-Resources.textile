@@ -31,15 +31,11 @@ h2. Support for Streaming
 
 _Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-h1. Details of Unstructured Data Resources
+h1. Resource Implementation 
 
-h2. Resource Interfaces
+h2. Base Resource Interfaces
 
-Like regular resources, unstructured data resources must extend from a proper parent interface or template provided by Rest.li that supports unstructured data instead. From that, you have options to go with streaming or non-streaming depends on your needs.
-
-The key difference is that all unstructured data interfaces are based on _KeyUnstructuredDataResource_ which doesn't require the definition of _value_ type (as RecordTemplate).
-
-*Table:* _Resource Interfaces_
+To model an unstructured data resource, it must extend from one of the base interface/template provided for unstructured data. Comparing to a structured data resource, the key difference is that the root base-interface _KeyUnstructuredDataResource_ doesn't require a _value_ type (RecordTemplate) at all. From that, you have options to go with streaming or non-streaming style depends on the requirements. 
 
 |_. Type |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ | @UnstructuredDataCollectionResourceReactive@ |
@@ -56,17 +52,11 @@ The key difference is that all unstructured data interfaces are based on _KeyUns
 | Simple Promise | @SimpleResourcePromise@ | @UnstructuredDataSimpleResourcePromise@ | N/A |
 | Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ | @KeyUnstructuredDataResource@ |
 
-h2. To Stream or Not to Stream
-
-Good question deserves good answer: it depends. Here are some details to help you decide:
-
-|_. Interface Type |_. Pros |_. Cons |
-| Streaming | No need to buffer the entire content | Harder to implement and maintain. Could result in long live thread |
-| Non-Streaming | Easier to implement and maintain. | n/a |
-
-h2. 
+Note: For streaming resources, there is no need for separate "async" style interfaces due to the fact that streaming interfaces supports async inherently. The initial stream response can be returned in callback style, which is fully adaptable to Promise and Task async interface if desires. 
 
 h1. Define Unstructured Data Resources
+
+h2. Non-Streaming Resource
 
 *Example*: _A collection resource for resume download_
 ```java
@@ -84,11 +74,11 @@ As you can see, defining a resource for Unstructured Data isn't very different f
 
 <a id="unstructured-data-response"></a>
 
-h3. Send Unstructured Data Response
+*Send Unstructured Data Response*
 
 <a id="unstructured-data-write-data"></a>
 
-h4. Write Unstructured Data
+*Write Unstructured Data*
 
 Because unstructured data can't be represented as RecordTemplate, the _value_ type isn't needed by its resource interfaces and templates. In order to write unstructured data as response, you use the "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is provided to you by the GET method parameter annotated with @@UnstructuredDataWriterParam@. @UnstructuredDataWriter@ contains an @OutputStream@ for writing the content of your unstructured data in bytes.
 
@@ -104,7 +94,7 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 
 <a id="unstructured-data-content-type"></a>
 
-h4. Required Attributes
+*Required Attributes*
 
 Unlike the regular structure data-based resource, which the response "Content-Type":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#contenttype is set by the framework, you will need to set the proper Content-Type for your unstructured data. For convenience, @UnstructuredDataWriter@ provides setter for that. Only Content-Type is currently required.
 
@@ -117,6 +107,12 @@ public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter 
 }
 ```
 *Note*: although not a requirement, it is recommended to set the Content-Type before writing the unstructured data. This allows potential optimization to be done in the future.
+
+h2. Streaming Resource
+
+|_. Interface Type |_. Pros |_. Cons |
+| Streaming | No need to buffer the entire content | Harder to implement and maintain. Could result in long live thread |
+| Non-Streaming | Easier to implement and maintain. | n/a |
 
 <a id="unstructured-data-idl"></a>
 
