@@ -11,7 +11,7 @@ It is very important to understand what are the differences about _unstructured 
 * *Special client-side handling (by some clients).* For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
 * *Unstructured data can be easily broken down into smaller chunks.* This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
 
-h1. Supports Overview
+h1. Features Overview
 
 Given the fundamental differences, not every existing Rest.li feature that was designed for structured data makes sense for unstructured one. Therefore, only a subset of Rest.li features is available now. Besides, a new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
 
