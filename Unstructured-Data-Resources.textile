@@ -31,11 +31,15 @@ h2. Support for Streaming
 
 _Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-h1. Resource Implementation 
+h1. Creating Unstructured Data Resources
+
+The general process of creating unstructured data resources is very similar to the one with structure data, which has been detailed in Rest.li User Guide. Therefore, we only highlight the differences here.
 
 h2. Base Resource Interfaces
 
 To model an unstructured data resource, it must extend from one of the base interface/template provided for unstructured data. Comparing to a structured data resource, the key difference is that the root base-interface _KeyUnstructuredDataResource_ doesn't require a _value_ type (RecordTemplate) at all. From that, you have options to go with streaming or non-streaming style depends on the requirements. 
+
+Unstructured data resource can be modeled as Collection, Association or Simple type (with the absence of Action type, which has no application for now.) Refer to the main "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources if you have no idea which one to use. The only difference for unstructured data 
 
 |_. Type |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ | @UnstructuredDataCollectionResourceReactive@ |
@@ -54,9 +58,7 @@ To model an unstructured data resource, it must extend from one of the base inte
 
 Note: For streaming resources, there is no need for separate "async" style interfaces due to the fact that streaming interfaces supports async inherently. The initial stream response can be returned in callback style, which is fully adaptable to Promise and Task async interface if desires. 
 
-h1. Define Unstructured Data Resources
-
-h2. Non-Streaming Resource
+h2. Writing Non-Streaming Resources
 
 *Example*: _A collection resource for resume download_
 ```java
