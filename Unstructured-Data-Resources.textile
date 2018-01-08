@@ -84,6 +84,8 @@ Note: For streaming resources, there is no need for separate "async" style inter
 
 h2. Writing Streaming Resources
 
+
+
 <a id="nonstreaming"></a>
 
 h2. Writing Non-Streaming Resources
