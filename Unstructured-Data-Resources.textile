@@ -1,6 +1,6 @@
-Typical data models in web applications have data structure that is representable in a JSON-like schema. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates is what defines such structures for Rest.li's data models and allows the auto-generation of type-safe _RecordTemplate_ subclass for each data model. Equips with some public APIs, they become so called "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
+A common data model of web applications have key-value base structure that resembles the JSON format. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates is what defines such structures for Rest.li data models and subsequently allows the generation of type-safe _RecordTemplate_ classes. With public APIs, they become "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
 
-However, some web resources such as binary contents (e.g. images or PDFs) are commonly served as standalone web resources in their binary forms. Obviously, they don't quite fit into aforementioned workflow without some serious hacks. In order to unlock these use cases so that they can leverage Rest.li framework's features, we provided some degree of supports to _model unstructured data as Rest.li resources_.
+However, some data like binaries (e.g. Images and PDFs) are commonly served as standalone web resources in their native binary forms. Because of the lack of definable structure, they don't quite fit into aforementioned workflow without some serious workarounds (Such as jamming base64-encoded binaries into a data model). In order to support these use cases so that they can leverage Rest.li framework's rich features fully, Rest.li provides certain supports for modeling unstructured data as Rest.li resources.
 
 * "Differences":#differences
 * "Features Overview":#features
@@ -53,7 +53,9 @@ _Streaming_ here means the ability to send and/or receive _unstructured data_ in
 
 h1. Creating Unstructured Data Resources
 
-The general process of creating unstructured data resources is very similar to the one with structure data, which has been detailed in Rest.li User Guide. Therefore, we only highlight the differences here.
+The overall process of creating unstructured data resources is very similar to that of structure data, which has been detailed in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. 
+
+We only call out the major differences here.
 
 <a id="base-interfaces"></a>
 
