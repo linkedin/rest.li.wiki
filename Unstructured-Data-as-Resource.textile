@@ -2,7 +2,7 @@ Typical data models in web applications have key-value base structure that resem
 
 However, some data such as images or PDFs etc binaries are commonly served as standalone web resources in their native binary forms. Because of the lack of definable structure (and unnecessary), they don't quite fit into aforementioned workflow without some serious workarounds (e.g. jamming base64-encoded binaries into a data field). In order to support these use cases natively so they can leverage Rest.li framework's features, Rest.li provides certain supports for modeling unstructured data as Rest.li resources.
 
-* "Differences":#differences
+* "Keys Differences":#differences
 * "Features Overview":#features
 ** "Support for Rest.li Features":#support-restli
 ** "Support for Streaming":#support-streaming
@@ -14,12 +14,12 @@ However, some data such as images or PDFs etc binaries are commonly served as st
 
 <a id="differences"></a>
 
-h1. Differences
+h1. Key Differences
 
 It is important to understand what are special about _unstructured data_ when comparing to regular Rest.li data models:
 
-* *Different http wire protocol.* Web framework will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
-* *Larger sheer content size.* Buffering the entire data content in server memory was the norm, and in fact a prerequisite for the codec of structured data to work (translate between RecordTemplate and JSON). However, it is a very bad idea for unstructured data due to the size.
+* *Different HTTP wire protocols.* Rest.li will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
+* *Larger Sheer Size.* Buffering the entire data content in server memory was the norm, and in fact a prerequisite for the codec of structured data to work (translate between RecordTemplate and JSON). However, it is a very bad idea for unstructured data due to the size.
 * *Special client-side handling (by some clients).* For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
 * *Unstructured data can be easily broken down into smaller chunks.* This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
 
@@ -101,16 +101,28 @@ public class ResumesResource extends UnstructuredDataCollectionResourceReactiveT
 
     @Override
     public void get(String id, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
-        if (checkExists(id)) {
-            callback.onError(new InvalidKeyException(id));
-            return;
-        }
-        Writer dataWriter = new ResumesDataWriter(id);
-        Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
+        Publisher<ByteString> dataPublisher = new ResumeDataPublisher(id);
         UnstructuredDataReactiveResult result = new UnstructuredDataReactiveResult(dataPublisher, MIME_CONTENT_TYPE);
         callback.onSuccess(result);
     }
 }
+```
+
+h3. UnstructuredDataReactiveResult
+Encapsulates all the data needed to send the response. Specifically, it contains the content-type and data publisher.
+
+h3. Publisher
+Writer dataWriter = new ResumeDataWriter(id);
+Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
+
+h3. Content-Type
+Defines the MIME type of the unstructured data. The value is used as it-is in the HTTP response header. The clients usually rely on this value to determine the proper handling.
+
+h3. Additional Response Headers
+More headers can be defined as usual via the ResourceContext APIs. Here is an example to add a 'disposition' header to the response:
+
+```java
+getContext().setResponseHeader("Content-Disposition", "attachment; filename=\"filename.jpg\"");
 ```
 
 <a id="nonstreaming"></a>
