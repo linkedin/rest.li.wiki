@@ -1,13 +1,19 @@
-* "Summary":#differences
-* "Key Differences":#differences
+* "Summary":#summary
+* "Structured vs. Unstructured":#vs
+** "Key Differences":#diff
+** "Detailed Comparison":#compare
 * "Features Overview":#features
-** "Support for Rest.li Features":#support-restli
-** "Support for Streaming":#support-streaming
-* "Creating Unstructured Data Resources":#creating
-** "Base Resource Interfaces":#base-interfaces
-** "Writing Streaming Resources":#write-streaming
-** "Writing Non-Streaming Resources":#write-nonstreaming
-* "Consuming Unstructured Data":#consuming
+** "Support for Rest.li Features":#restli
+** "Support for Streaming":#streaming
+* "Creating Resources":#create
+** "Steps Overview":#steps
+** "Base Resource Interfaces":#base
+** "Working with Non-Streaming":#nonstream
+** "Working with Reactive Streaming":#stream
+* "Consuming Unstructured Data":#consume
+** "Basic Http Client":#basic
+** "D2 Client":#d2
+* "Future Enhancements":#future
 
 h1. Summary
 
@@ -237,7 +243,7 @@ Rest.li client doesn't have support for unstructured data yet. Currently, no req
 
 <a id="http-clients"></a>
 
-h2. Http Clients
+h2. Basic Http Client
 
 The APIs of unstructured data-based resource is designed to be fully compatible with any HTTP clients. No special headers or payload decoding are required. For example, the GET API endpoint can be directly used in HTMLs and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
 
@@ -256,4 +262,4 @@ Content: <<< binary data >>>
 
 <a id="d2-clients"></a>
 
-h2. D2 Clients
+h2. D2 Client
