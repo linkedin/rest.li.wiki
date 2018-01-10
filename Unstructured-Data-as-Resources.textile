@@ -63,24 +63,38 @@ h2. Base Resource Interfaces
 
 To model an unstructured data resource, it must extend from one of the base interface/template provided for unstructured data. Comparing to a structured data resource, the key difference is that the root base-interface _KeyUnstructuredDataResource_ doesn't require a _value_ type (RecordTemplate) at all. From that, you have options to go with streaming or non-streaming style depends on the requirements. 
 
-Unstructured data resource can be modeled as Collection, Association or Simple type (with the absence of Action type, which has no application for now.) Refer to the main "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources if you have no idea which one to use. The only difference for unstructured data 
+Unstructured data resource can be modeled as Collection, Association or Simple type (with the absence of Action type, which has no application for now.) Refer to the main "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources if you have no idea which one to use. 
 
-|_. Type |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
+Note: For streaming resources, there is no need for separate "async" style interfaces due to the fact that streaming interfaces supports async inherently. The initial stream response can be returned in callback style, which is fully adaptable to Promise and Task async interface if desires. 
+
+h3. Collection
+
+|_. Subtype |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
 | Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ | @UnstructuredDataCollectionResourceReactive@ |
 | Collection Async | @CollectionResourceAsync@ | @UnstructuredDataCollectionResourceAsync@ | N/A |
 | Collection Task | @CollectionResourceTask@ | @UnstructuredDataCollectionResourceTask@ | N/A |
 | Collection Promise | @CollectionResourcePromise@ | @UnstructuredDataCollectionResourcePromise@ | N/A |
+
+h3. Association
+
+|_. Subtype |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
 | Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ | @UnstructuredDataAssociationResourceReactive@ |
 | Association Async | @AssociationResourceAsync@ | @UnstructuredDataAssociationResourceAsync@ | N/A |
 | Association Task | @AssociationResourceTask@ | @UnstructuredDataAssociationResourceTask@ | N/A |
 | Association Promise | @AssociationResourcePromise@ | @UnstructuredDataAssociationResourcePromise@ | N/A |
+
+h3. Simple
+
+|_. Subtype |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
 | Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ | @UnstructuredDataSimpleResourceReactive@ |
 | Simple Async | @SimpleResourceTask@ | @UnstructuredDataSimpleResourceAsync@ | N/A |
 | Simple Task | @SimpleResourceTask@ | @UnstructuredDataSimpleResourceTask@ | N/A |
 | Simple Promise | @SimpleResourcePromise@ | @UnstructuredDataSimpleResourcePromise@ | N/A |
-| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ | @KeyUnstructuredDataResource@ |
 
-Note: For streaming resources, there is no need for separate "async" style interfaces due to the fact that streaming interfaces supports async inherently. The initial stream response can be returned in callback style, which is fully adaptable to Promise and Task async interface if desires. 
+h3. Base Interface
+
+|_. |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
+| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ | @KeyUnstructuredDataResource@ |
 
 <a id="streaming"></a>
 
