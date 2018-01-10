@@ -1,19 +1,21 @@
 * "Summary":#summary
-* "Structured vs. Unstructured":#vs
+* "Structured vs. Unstructured Data":#vs
 ** "Key Differences":#diff
 ** "Detailed Comparison":#compare
 * "Features Overview":#features
 ** "Support for Rest.li Features":#restli
 ** "Support for Streaming":#streaming
-* "Creating Resources":#create
-** "Steps Overview":#steps
+* "Create Unstructured Data Resources":#create
+** "Steps":#steps
 ** "Base Resource Interfaces":#base
-** "Working with Non-Streaming":#nonstream
-** "Working with Reactive Streaming":#stream
-* "Consuming Unstructured Data":#consume
+** "Work With Non-Streaming":#nonstream
+** "Work With Streaming":#stream
+* "Consume Unstructured Data Responses":#consume
 ** "Basic Http Client":#basic
-** "D2 Client":#d2
+** "R2D2 Client":#d2
 * "Future Enhancements":#future
+** "RestClient Support":#restclient
+** "Generic Streaming Support":#generic
 
 h1. Summary
 
