@@ -21,7 +21,7 @@ h1. Summary
 
 Rest.li framework was built around the idea of "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. And to create such resource, one of the key ingredient is _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in kind of key-value manner. The fundamental presumption was that such structure exists for every data model and that schema can be used for type-safety handling purpose.
 
-However, this doesn't work for binary data such as images and PDFs that are commonly served as web resources in  their native binary forms.
+However, this doesn't work for binary data such as images and PDFs that are commonly served as web resources in  their native binary forms. 
 
 <a id="differences"></a>
 
