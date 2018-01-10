@@ -19,9 +19,9 @@
 
 h1. Summary
 
-Rest.li framework was built around the idea of "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. And to create such resource, one of the key ingredient is _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates(PDSC files) in a key-value manner. The presumption was that such structure exists for the data model and this schema can be used for type-safety purpose.
+Rest.li framework was built around the idea of "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. And to create such resource, one of the key ingredient is _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in kind of key-value manner. The fundamental presumption was that such structure exists for every data model and that schema can be used for type-safety handling purpose.
 
-However, some data such as images or PDFs etc binaries are commonly served as standalone web resources in their native binary forms. Because of the lack of definable structure (and unnecessary), they don't quite fit into aforementioned workflow without some serious workarounds (e.g. jamming base64-encoded binaries into a data field). In order to support these use cases natively so they can leverage Rest.li framework's features, Rest.li provides certain supports for modeling unstructured data as Rest.li resources.
+However, this doesn't work for binary data such as images and PDFs that are commonly served as web resources in  their native binary forms.
 
 <a id="differences"></a>
 
