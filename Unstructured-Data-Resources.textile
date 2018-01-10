@@ -86,7 +86,32 @@ Note: For streaming resources, there is no need for separate "async" style inter
 
 h2. Writing Streaming Resources
 
+```java
+import com.linkedin.restli.common.streaming.FlowBridge;
+import com.linkedin.restli.server.resources.unstructuredData.UnstructuredDataCollectionResourceReactiveTemplate;
+import com.linkedin.restli.server.UnstructuredDataReactiveResult;
+import com.linkedin.common.callback.Callback;
+import com.linkedin.java.util.concurrent.Flow.Publisher;
+import com.linkedin.r2.message.stream.entitystream.Writer;
 
+@RestLiCollection(name = "resumes", namespace = "com.mycompany.jobs")
+public class ResumesResource extends UnstructuredDataCollectionResourceReactiveTemplate<String> {
+
+    private static String MIME_CONTENT_TYPE = "application/pdf"
+
+    @Override
+    public void get(String id, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
+        if (checkExists(id)) {
+            callback.onError(new InvalidKeyException(id));
+            return;
+        }
+        Writer dataWriter = new ResumesDataWriter(id);
+        Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
+        UnstructuredDataReactiveResult result = new UnstructuredDataReactiveResult(dataPublisher, MIME_CONTENT_TYPE);
+        callback.onSuccess(result);
+    }
+}
+```
 
 <a id="nonstreaming"></a>
 
