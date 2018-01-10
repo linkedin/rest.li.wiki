@@ -1,8 +1,5 @@
-Typical data models in web applications have key-value base structure that resembles JSON. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates allows the definition of such structures for Rest.li data models and the generation of type-safe _RecordTemplate_ classes. With some public APIs, they become "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
-
-However, some data such as images or PDFs etc binaries are commonly served as standalone web resources in their native binary forms. Because of the lack of definable structure (and unnecessary), they don't quite fit into aforementioned workflow without some serious workarounds (e.g. jamming base64-encoded binaries into a data field). In order to support these use cases natively so they can leverage Rest.li framework's features, Rest.li provides certain supports for modeling unstructured data as Rest.li resources.
-
-* "Keys Differences":#differences
+* "Summary":#differences
+* "Key Differences":#differences
 * "Features Overview":#features
 ** "Support for Rest.li Features":#support-restli
 ** "Support for Streaming":#support-streaming
@@ -11,6 +8,12 @@ However, some data such as images or PDFs etc binaries are commonly served as st
 ** "Writing Streaming Resources":#write-streaming
 ** "Writing Non-Streaming Resources":#write-nonstreaming
 * "Consuming Unstructured Data":#consuming
+
+h1. Summary
+
+Typical data models in web applications have key-value base structure that resembles JSON. In Rest.li framework, "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates allows the definition of such structures for Rest.li data models and the generation of type-safe _RecordTemplate_ classes. With some public APIs, they become "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources.
+
+However, some data such as images or PDFs etc binaries are commonly served as standalone web resources in their native binary forms. Because of the lack of definable structure (and unnecessary), they don't quite fit into aforementioned workflow without some serious workarounds (e.g. jamming base64-encoded binaries into a data field). In order to support these use cases natively so they can leverage Rest.li framework's features, Rest.li provides certain supports for modeling unstructured data as Rest.li resources.
 
 <a id="differences"></a>
 
