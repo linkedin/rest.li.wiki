@@ -109,16 +109,20 @@ public class ResumesResource extends UnstructuredDataCollectionResourceReactiveT
 ```
 
 h3. UnstructuredDataReactiveResult
+
 Encapsulates all the data needed to send the response. Specifically, it contains the content-type and data publisher.
 
 h3. Publisher
+
 Writer dataWriter = new ResumeDataWriter(id);
 Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
 
 h3. Content-Type
+
 Defines the MIME type of the unstructured data. The value is used as it-is in the HTTP response header. The clients usually rely on this value to determine the proper handling.
 
 h3. Additional Response Headers
+
 More headers can be defined as usual via the ResourceContext APIs. Here is an example to add a 'disposition' header to the response:
 
 ```java
