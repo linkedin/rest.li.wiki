@@ -31,7 +31,7 @@ It is very important to understand what the differences between _structured_ and
 
 * *Different Wire Protocol.* Rest.li transports _structured_ data as JSON in HTTP, while _unstructured_ data should be transported in their own MIME type with the body contains only the binaries.
 * *Larger Data Size.* Unstructured data are usually larger in sheer size. Buffering the entire payload in system memory may not be a good idea and not as necessary as for structured data (in order for the codec to work).
-* *Different Data Handling.* Application logic is much less likely to have reasons to peek into or even mutate unstructured data on the fly, when comparing to structured one. Once minted or fetched, they should remain immutable during transport. (except maybe for special handling like compression/decompression)
+* *Different Data Handling.* Application logic is much less likely to have reasons to peek into or even mutate unstructured data on the fly. Once the data is minted or fetched, they should remain immutable during transportation. (except maybe for special handling like compression/decompression which is taken care by the framework anyway)
 * *Different Types of Client.* The query for unstructured data are usually initiated by end-user clients in some native manner. A good example is that a web browser could initiates an binary upload/download without invoking any JavaScript logic.
 * *Breakable.* Unstructured data can be naturally broken down into smaller data chunks for handling. This is perfect for streaming and is performance-critical for transporting large data between network.
 
