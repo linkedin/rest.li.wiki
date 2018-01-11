@@ -1,7 +1,7 @@
 * "Summary":#summary
-* "Structured vs. Unstructured Data":#vs
-** "Key Differences":#diff
-** "Detailed Comparison":#compare
+* "About Unstructured Data":#about
+** "Properties":#prop
+** "Structured vs. Unstructured Data":#vs
 * "Features Overview":#features
 ** "Support for Rest.li Features":#restli
 ** "Support for Streaming":#streaming
@@ -17,24 +17,42 @@
 ** "RestClient Support":#restclient
 ** "Generic Streaming Support":#generic
 
+<a id="summary"></a>
+
 h1. Summary
 
-Rest.li framework was built around the idea of "Rest.li Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. And to create such resource, one of the key ingredient is _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in kind of key-value manner. The fundamental presumption was that such structure exists for every data model and that schema can be used for type-safety handling purpose.
+Rest.li framework was built around the idea of _resource_. And the key ingredient to create such resource is the _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-value manner. The fundamental presumption was that such internal structure exists for every Rest.li data model. However, this is not the case for unstructured data types such as images and PDFs, which are conventionally transported in their raw binary forms without a containing structure.
 
-However, this doesn't work for binary data such as images and PDFs that are commonly served as web resources in  their native binary forms. 
+This user guide details the support of _unstructured data_ currently provided by Rest.li framework. This is _not_ a comprehensive guide on building Rest.li resources in general, which is covered in great length already in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide mainly highlights the differences.
 
-<a id="differences"></a>
+<a id="vs"></a>
 
-h1. Key Differences
+h1. Structured vs. Unstructured Data
 
-It is important to understand what are special about _unstructured data_ when comparing to regular Rest.li data models:
+<a id="about"></a>
+
+** "About Unstructured Data":#about
+
+It is important to understand what are so special about _unstructured data_
 
 * *Different HTTP wire protocols.* Rest.li will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
 * *Larger Sheer Size.* Buffering the entire data content in server memory was the norm, and in fact a prerequisite for the codec of structured data to work (translate between RecordTemplate and JSON). However, it is a very bad idea for unstructured data due to the size.
 * *Special client-side handling (by some clients).* For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
 * *Unstructured data can be easily broken down into smaller chunks.* This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
 
-h1. Structured VS Unstructured In Details
+<a id="compare"></a>
+
+** "Detailed Comparison":#compare
+
+h1. Structured vs. Unstructured Data
+
+|_. Category |_. Structured Data |_. Unstructured Data |
+| Data Types | Key-Value Map | Bytes |
+| HTTP Content Type | "application/json" or alike | "application/octet-stream" or specific MIME type |
+| HTTP Content | Yes | N/A | N/A |
+| Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus | As Sub-Resource  | N/A | As Parent-Resource |
+| Data | N/A | Yes | N/A |
+| Rest.li Filters | Access to request headers only | Access to content | N/A |
 
 Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc,
 
