@@ -26,9 +26,9 @@ This user guide is about working with _unstructured data_ in Rest.li framework. 
 
 h1. About Unstructured Data
 
-To Rest.li framework's concern, the main difference of unstructured data is that they don't have any defined schemas and don't have to be represented by a fixed generated class in Rest.li like schema-base data does (RecordTemplate). Unstructured data can be handled in the most raw form which is just a bytes array or a more advanced form with InputStream/ByteBuffer in Java. 
+To Rest.li framework's concern, the key difference about unstructured data is that they don't have any defined schemas and don't have to be represented by a single generated class in Rest.li like schema-base data does (RecordTemplate). Unstructured data can be handled in the most raw form which is just a bytes array or a more advanced form with InputStream/ByteBuffer in Java. 
 
-However, there are also numerous 'minor' differences when dealing with _unstructured data_:
+Additionally, there are several other major differences:
 
 * *Different Wire Protocol.* Rest.li transports _structured_ data as JSON in HTTP, while _unstructured_ data should be transported in their own MIME type with the body contains only the binaries.
 * *Larger Data Size.* Unstructured data are usually larger in sheer size. Buffering the entire payload in system memory may not be a good idea and not as necessary as for structured data (in order for the codec to work).
@@ -40,117 +40,114 @@ However, there are also numerous 'minor' differences when dealing with _unstruct
 
 h1. Features Overview
 
-A subset of Rest.li features are currently supported for unstructured data as resource. A new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
+Most Rest.li features should be available for unstructured data by default, *unless* they are only applicable when the resource value type is _structured data_.
 
-<a id="restli"></a>
+*No Support*
+* Model as Action or Free-Form resource
+* Batch and partial APIs: BATCH_*, FINDERS, PARTIAL_UPDATES
+* Model as as a parent-resource
+* Field projections
+* Collection pagination
+* Limited automatic online documentation
+* Decoration
 
-h2. Support for Rest.li Features
+*On Roadmap*
+* Resource APIs: POST, UPDATE, DELETE
+* Generated Request Builders
+* RestClient Support
 
-|_. Features |_. Support Now |_. Future |_. Won't Be Supported |
-| Resource Types | Collection, Simple, Association | Action | N/A |
-| Resource Methods | GET | CREATE, UPDATE, DELETE | All batch and partial methods: BATCH_GET, BATCH_CREATE, FINDER, PATIAL_UPDATE |
-| Resource Context | Yes | N/A | N/A |
-| Parent/Sub Resource | As Sub-Resource  | N/A | As Parent-Resource |
-| Request Builders | N/A | Yes | N/A |
-| Rest.li Filters | Access to request headers only | Access to content | N/A |
+*Streaming Support*
 
-Note that there is currently no support on the Rest.li client side for sending requests to unstructured data resources, although it is on the roadmap.
-
-<a id="streaming"></a>
-
-h2. Support for Streaming
-
-_Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
+For unstructured data, _streaming_ means the ability to transport _unstructured data_ in smaller chunks without buffering the entire payload in memory. This sounds appealing, but it introduces complexities for the framework and app developers that might be unnecessary in some simpler use cases. Therefore, Rest.li support both the simpler store-and-forward and streaming method, which each have its own resource interfaces.
 
 <a id="create"></a>
 
-h1. Creating Unstructured Data Resources
+h1. Modeling Unstructured Data Resources
 
-The overall process of creating unstructured data resources is very similar to that of structure data, which has been detailed in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. 
-
-We only call out the major differences here.
+The process of creating an unstructured data resource is very similar to that of structure data described in great details in the "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources and won't be repeated here. This guide calls out the main differences. 
 
 <a id="base-interfaces"></a>
 
 h2. Base Resource Interfaces
 
-To model an unstructured data resource, it must extend from one of the base interface/template provided for unstructured data. Comparing to a structured data resource, the key difference is that the root base-interface _KeyUnstructuredDataResource_ doesn't require a _value_ type (RecordTemplate) at all. From that, you have options to go with streaming or non-streaming style depends on the requirements. 
+Base interface determines the resource type, the key type and the value type. Unstructured data got its own set of base interfaces. Compare to the standard ones, the key difference is that they don't ask for the value type. For non-streaming, each resource type has multiple base interfaces for synchronous and asynchronous styles. For streaming, there is only one for each resource type, that combine both sync and async use cases.
 
-Unstructured data resource can be modeled as Collection, Association or Simple type (with the absence of Action type, which has no application for now.) Refer to the main "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources if you have no idea which one to use. 
+*Standard base interfaces*
+* Collection
+** @UnstructuredDataCollectionResource@
+** @UnstructuredDataCollectionResourceAsync@
+** @UnstructuredDataCollectionResourceTask@
+** @UnstructuredDataCollectionResourcePromise@
+* Association
+** @UnstructuredDataAssociationResource@
+** @UnstructuredDataAssociationResourceAsync@
+** @UnstructuredDataAssociationResourceTask@
+** @UnstructuredDataAssociationResourcePromise@
+* Simple
+** @UnstructuredDataSimpleResource@
+** @UnstructuredDataSimpleResourceAsync@
+** @UnstructuredDataSimpleResourceTask@
+** @UnstructuredDataSimpleResourcePromise@
 
-Note: For streaming resources, there is no need for separate "async" style interfaces due to the fact that streaming interfaces supports async inherently. The initial stream response can be returned in callback style, which is fully adaptable to Promise and Task async interface if desires. 
-
-h3. Collection
-
-|_. Subtype |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
-| Collection | @CollectionResource@ | @CollectionUnstructuredDataResource@ | @UnstructuredDataCollectionResourceReactive@ |
-| Collection Async | @CollectionResourceAsync@ | @UnstructuredDataCollectionResourceAsync@ | N/A |
-| Collection Task | @CollectionResourceTask@ | @UnstructuredDataCollectionResourceTask@ | N/A |
-| Collection Promise | @CollectionResourcePromise@ | @UnstructuredDataCollectionResourcePromise@ | N/A |
-
-h3. Association
-
-|_. Subtype |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
-| Association | @AssociationResource@ | @AssociationUnstructuredDataResource@ | @UnstructuredDataAssociationResourceReactive@ |
-| Association Async | @AssociationResourceAsync@ | @UnstructuredDataAssociationResourceAsync@ | N/A |
-| Association Task | @AssociationResourceTask@ | @UnstructuredDataAssociationResourceTask@ | N/A |
-| Association Promise | @AssociationResourcePromise@ | @UnstructuredDataAssociationResourcePromise@ | N/A |
-
-h3. Simple
-
-|_. Subtype |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
-| Simple | @SimpleResource@ | @SimpleUnstructuredDataResource@ | @UnstructuredDataSimpleResourceReactive@ |
-| Simple Async | @SimpleResourceTask@ | @UnstructuredDataSimpleResourceAsync@ | N/A |
-| Simple Task | @SimpleResourceTask@ | @UnstructuredDataSimpleResourceTask@ | N/A |
-| Simple Promise | @SimpleResourcePromise@ | @UnstructuredDataSimpleResourcePromise@ | N/A |
-
-h3. Base Interface
-
-|_. |_. Structured Data |_. Unstructured Data |_. Unstructured Data Streaming |
-| Base Interface | @KeyValueResource@ | @KeyUnstructuredDataResource@ | @KeyUnstructuredDataResource@ |
+*Streaming base interfaces*
+** @UnstructuredDataCollectionResourceReactive@
+** @UnstructuredDataAssociationResourceReactive@ 
+** @UnstructuredDataSimpleResourceReactive@ 
 
 <a id="streaming"></a>
 
-h2. Writing Streaming Resources
+h2. Working with Streaming Resources
+
+*Highlights:*
+
+* Streaming resource is relatively more complicated to write, maintain and debug, it is only recommended if the context demands higher performance and end-to-end streaming is actually achievable. Still, performance gain with using streaming is not guaranteed. Benchmarking is the only way to tell. 
+* Creating a streaming resource doesn't automatically make it end-to-end streaming across network nodes. It only guarantees that no buffering will happen within the Rest.li application that host this resource. For example, the data source must provide a way to partially fetch the data, same goes to the other end: data destination node.
+*Rest.li streaming adapts the Flow interfaces introduced in Java 9 and will maintain its own copies locally until Rest.li officially supports Java 9.
+
+h3. Create Resource
 
 ```java
-import com.linkedin.restli.common.streaming.FlowBridge;
-import com.linkedin.restli.server.resources.unstructuredData.UnstructuredDataCollectionResourceReactiveTemplate;
-import com.linkedin.restli.server.UnstructuredDataReactiveResult;
-import com.linkedin.common.callback.Callback;
-import com.linkedin.java.util.concurrent.Flow.Publisher;
-import com.linkedin.r2.message.stream.entitystream.Writer;
+@RestLiCollection(name = "resumes", namespace = "com.foo.bar")
+class ResumesResource extends UnstructuredDataCollectionResourceReactiveTemplate<String> { ... }
+```
 
-@RestLiCollection(name = "resumes", namespace = "com.mycompany.jobs")
-public class ResumesResource extends UnstructuredDataCollectionResourceReactiveTemplate<String> {
+h3. Implement Download(Get)
 
-    private static String MIME_CONTENT_TYPE = "application/pdf"
+The method interface is largely identical to the standard Rest.li "asychronous interface":/wiki/Rest.li-User-Guide#asynchronous-resources with callback parameter.
 
-    @Override
-    public void get(String id, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
-        Publisher<ByteString> dataPublisher = new ResumeDataPublisher(id);
-        UnstructuredDataReactiveResult result = new UnstructuredDataReactiveResult(dataPublisher, MIME_CONTENT_TYPE);
-        callback.onSuccess(result);
-    }
+```java
+@Override
+void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
+    Publisher<ByteString> publisher = new ResumeDataPublisher(resumeId);
+    UnstructuredDataReactiveResult result = new UnstructuredDataReactiveResult(publisher, "application/pdf");
+    callback.onSuccess(result);
 }
 ```
 
-h3. UnstructuredDataReactiveResult
+*Download Response*
 
-Encapsulates all the data needed to send the response. Specifically, it contains the content-type and data publisher.
+_UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data publisher as well as the metadata needed to return a successful response. Its merely an container and could be subclassed if desires.
 
-h3. Publisher
+*Unstructured Data Output*
 
+Streaming requires the data to be read/write in continous chunks manner. ByteString is essentially Rest.li's immutable bytes array implementation and is used to represent the 'chunk' unit. Publisher is the interface that provide the chunks when needed. It's completely identical to the "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html class from Java 9 Flow package. Note that the chunk size is not enforced, however it's recommended to make it reasonable and constant for your application.
+
+*Unstructured Data Output with R2 Writer*
+
+Rest.li R2 layer has its own Reactive Streaming implementation, somewhat similar to Java 9 Flow. If a writer is already provided, it can be easily converted to Publisher using the provided FlowBridge util. 
+
+```java
 Writer dataWriter = new ResumeDataWriter(id);
 Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
+```
 
-h3. Content-Type
+*Content Type*
 
-Defines the MIME type of the unstructured data. The value is used as it-is in the HTTP response header. The clients usually rely on this value to determine the proper handling.
+An MIME content-type is required for any HTTP message to be handled properly. Since unstructured data could have various content-type, it needs to be defined as part of the _UnstructuredDataReactiveResult_ and will be used 'as it is' in the response header. No validation is done by Rest.li framework.
 
-h3. Additional Response Headers
+*Optional Headers*
 
-More headers can be defined as usual via the ResourceContext APIs. Here is an example to add a 'disposition' header to the response:
+More headers/metadata can be defined thru the ResourceContext. Here is an example to add a 'disposition' header to the response:
 
 ```java
 getContext().setResponseHeader("Content-Disposition", "attachment; filename=\"filename.jpg\"");
@@ -158,40 +155,34 @@ getContext().setResponseHeader("Content-Disposition", "attachment; filename=\"fi
 
 <a id="nonstreaming"></a>
 
-h2. Writing Non-Streaming Resources
+h2. Working with Non-Streaming Resources
 
-*Example*: _A collection resource for resume download_
+*Highlights:*
+
+* Non-streaming might be a better choice for simple use cases that have lighter traffic and simpler network topology (2-3 nodes).
+* There are sync and async style interfaces, much similar to the structured data. Async interface is recommended for larger data and thus longer initial fetch. 
+
+h3. Create Resource
+
 ```java
-@RestLiCollection(name = "resumes", namespace = "com.example.talent")
-public class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String>
-{
-  @Override
-  public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
-  {
-    ... // your implementation
-  }
-}
+@RestLiCollection(name = "resumes", namespace = "com.mycompany")
+class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String> {...}
 ```
-As you can see, defining a resource for Unstructured Data isn't very different from a conventional Rest.li resource. You started by declaring your classes either by implementing the provided template or extending from the base interface of proper resource type. The key difference is that none of these interface/templates require the _value_ type.
 
-<a id="unstructured-data-response"></a>
-
-*Send Unstructured Data Response*
-
-<a id="unstructured-data-write-data"></a>
-
-*Write Unstructured Data*
-
-Because unstructured data can't be represented as RecordTemplate, the _value_ type isn't needed by its resource interfaces and templates. In order to write unstructured data as response, you use the "UnstructuredDataWriter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/UnstructuredDataWriter.java, which is provided to you by the GET method parameter annotated with @@UnstructuredDataWriterParam@. @UnstructuredDataWriter@ contains an @OutputStream@ for writing the content of your unstructured data in bytes.
+h3. Implement Download (GET)
 
 ```java
-public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
-{
-  byte[] resumePDF = fetchDataFromSource();
+void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter writer) {
+  byte[] resumeData = fetchResumeDataFromSource();
   writer.setContentType("application/pdf");
-  writer.getOutputStream().write(resumePDF);      // write unstructured data
+  writer.getOutputStream().write(resumeData);
 }
 ```
+
+*Download Response*
+
+UnstructuredDataWriter is provided by the GET method parameter. @UnstructuredDataWriter@ contains an @OutputStream@ for writing the content of your unstructured data in bytes.
+
 *Warning*: Don't write to the @OutputStream@ asynchronously. As soon as the GET method is returned, the response _could_ be initiated by the framework immediately. If the data isn't fully written to the @OutputStream@ at that moment, incomplete response could be sent.
 
 <a id="unstructured-data-content-type"></a>
