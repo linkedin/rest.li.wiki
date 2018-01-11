@@ -1,15 +1,13 @@
 * "Summary":#summary
 * "About Unstructured Data":#about
-** "Properties":#prop
-** "Structured vs. Unstructured Data":#vs
 * "Features Overview":#features
 ** "Support for Rest.li Features":#restli
 ** "Support for Streaming":#streaming
 * "Create Unstructured Data Resources":#create
 ** "Steps":#steps
 ** "Base Resource Interfaces":#base
-** "Work With Non-Streaming":#nonstream
-** "Work With Streaming":#stream
+** "Work with Non-Streaming":#nonstream
+** "Work with Streaming":#stream
 * "Consume Unstructured Data Responses":#consume
 ** "Basic Http Client":#basic
 ** "R2D2 Client":#d2
@@ -25,36 +23,17 @@ Rest.li framework was built around the idea of _resource_. And the key ingredien
 
 This user guide details the support of _unstructured data_ currently provided by Rest.li framework. This is _not_ a comprehensive guide on building Rest.li resources in general, which is covered in great length already in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide mainly highlights the differences.
 
-<a id="vs"></a>
-
-h1. Structured vs. Unstructured Data
-
 <a id="about"></a>
 
-** "About Unstructured Data":#about
+h1. About Unstructured Data
 
-It is important to understand what are so special about _unstructured data_
+It is very important to understand what the differences between _structured_ and _unstructured data_ in the context of web applications:
 
-* *Different HTTP wire protocols.* Rest.li will need to be flexible enough to support multiple wire protocols in the same time. For instance, http content-type is either JSON or PSON for transporting structured data in Rest.li. However for unstructured data, the content-type could be different binary MIME types.
-* *Larger Sheer Size.* Buffering the entire data content in server memory was the norm, and in fact a prerequisite for the codec of structured data to work (translate between RecordTemplate and JSON). However, it is a very bad idea for unstructured data due to the size.
-* *Special client-side handling (by some clients).* For example, web binaries could be handled (upload/download) directly by a web browser without going thru JavaScript, unlike JSON based data.
-* *Unstructured data can be easily broken down into smaller chunks.* This is perfect for streaming and is performance-critical for transporting large data. Besides, there is rarely a reason for application to want to get hold of an entire binary content, given that features like data compression also works on the stream/chunks level.
-
-<a id="compare"></a>
-
-** "Detailed Comparison":#compare
-
-h1. Structured vs. Unstructured Data
-
-|_. Category |_. Structured Data |_. Unstructured Data |
-| Data Types | Key-Value Map | Bytes |
-| HTTP Content Type | "application/json" or alike | "application/octet-stream" or specific MIME type |
-| HTTP Content | Yes | N/A | N/A |
-| Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus | As Sub-Resource  | N/A | As Parent-Resource |
-| Data | N/A | Yes | N/A |
-| Rest.li Filters | Access to request headers only | Access to content | N/A |
-
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc,
+* *Different Wire Protocol.* Rest.li transports _structured_ data as JSON in HTTP, while _unstructured_ data should be transported in their own MIME type with the body contains only the binaries.
+* *Larger Data Size.* Unstructured data are usually larger in sheer size. Buffering the entire payload in system memory may not be a good idea and not as necessary as for structured data (in order for the codec to work).
+* *Different Data Handling." Application logic is much less likely to have reasons to peek into or even mutate unstructured data on the fly, when comparing to structured one. Once minted or fetched, they should remain immutable during transport. (except maybe for special handling like compression/decompression)
+* *Different Types of Client.* The query for unstructured data are usually initiated by end-user clients in some native manner. A good example is that a web browser could initiates an binary upload/download without invoking any JavaScript logic.
+* *Breakable.* Unstructured data can be naturally broken down into smaller data chunks for handling. This is perfect for streaming and is performance-critical for transporting large data between network.
 
 <a id="features"></a>
 
