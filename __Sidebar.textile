@@ -21,7 +21,7 @@
 * "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
 * "Wire Protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol
 * "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
-* "Unstructured Data":https://github.com/linkedin/rest.li/wiki/Unstructured-Data-Resources
+* "Unstructured Data":https://github.com/linkedin/rest.li/wiki/Unstructured-Data-User-Guide
 * Tools
 ** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#idl-generator-tool
 ** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#client-code-generator-tool
