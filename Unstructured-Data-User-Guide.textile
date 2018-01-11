@@ -18,15 +18,17 @@
 
 h1. Summary
 
-Rest.li framework was built around the idea of _resource_. And the key ingredient to create such resource is the _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-value manner. The fundamental presumption was that such internal structure exists for every Rest.li data model. However, this is not the case for unstructured data types such as images and PDFs, which are conventionally transported in their raw binary forms without a containing structure.
+Rest.li framework was built around the idea of _resource_. And one of the key ingredient to create a resource is the _data model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in a key-value style. A fundamental presumption was that such internal structure exists for every Rest.li data model. However, this is not the case for unstructured data such as images and PDFs, which are conventionally transported in raw binary forms without a containing structure.
 
-This is an user guide for working with _unstructured data_ in Rest.li framework. This is _not_ a comprehensive guide on building Rest.li resources in general, which is covered in great length already in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide mainly highlights the differences.
+This user guide is about working with _unstructured data_ in Rest.li framework. This is _not_ a comprehensive guide on understanding or building _resources_ in general, which is already covered in great details at "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide focuses on the differences of unstructured data resource.
 
 <a id="about"></a>
 
 h1. About Unstructured Data
 
-It is very important to understand what the differences between _structured_ and _unstructured data_ in the context of web applications:
+To Rest.li framework's concern, the main difference of unstructured data is that they don't have any defined schemas and don't have to be represented by a fixed generated class in Rest.li like schema-base data does (RecordTemplate). Unstructured data can be handled in the most raw form which is just a bytes array or a more advanced form with InputStream/ByteBuffer in Java. 
+
+However, there are also numerous 'minor' differences when dealing with _unstructured data_:
 
 * *Different Wire Protocol.* Rest.li transports _structured_ data as JSON in HTTP, while _unstructured_ data should be transported in their own MIME type with the body contains only the binaries.
 * *Larger Data Size.* Unstructured data are usually larger in sheer size. Buffering the entire payload in system memory may not be a good idea and not as necessary as for structured data (in order for the codec to work).
