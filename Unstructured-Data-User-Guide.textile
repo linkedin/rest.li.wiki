@@ -4,7 +4,6 @@
 ** "Support for Rest.li Features":#restli
 ** "Support for Streaming":#streaming
 * "Create Unstructured Data Resources":#create
-** "Steps":#steps
 ** "Base Resource Interfaces":#base
 ** "Work with Non-Streaming":#nonstream
 ** "Work with Streaming":#stream
@@ -21,7 +20,7 @@ h1. Summary
 
 Rest.li framework was built around the idea of _resource_. And the key ingredient to create such resource is the _Data Model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-value manner. The fundamental presumption was that such internal structure exists for every Rest.li data model. However, this is not the case for unstructured data types such as images and PDFs, which are conventionally transported in their raw binary forms without a containing structure.
 
-This user guide details the support of _unstructured data_ currently provided by Rest.li framework. This is _not_ a comprehensive guide on building Rest.li resources in general, which is covered in great length already in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide mainly highlights the differences.
+This is an user guide for working with _unstructured data_ in Rest.li framework. This is _not_ a comprehensive guide on building Rest.li resources in general, which is covered in great length already in "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide mainly highlights the differences.
 
 <a id="about"></a>
 
@@ -39,9 +38,9 @@ It is very important to understand what the differences between _structured_ and
 
 h1. Features Overview
 
-Given the fundamental differences, not every existing Rest.li feature that was designed for structured data makes sense for unstructured one. Therefore, only a subset of Rest.li features is available now. Besides, a new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
+A subset of Rest.li features are currently supported for unstructured data as resource. A new streaming feature is added _only_ for Unstructured Data resources for use cases that demand high performance. 
 
-<a id="support-restli"></a>
+<a id="restli"></a>
 
 h2. Support for Rest.li Features
 
@@ -55,13 +54,13 @@ h2. Support for Rest.li Features
 
 Note that there is currently no support on the Rest.li client side for sending requests to unstructured data resources, although it is on the roadmap.
 
-<a id="support-streaming"></a>
+<a id="streaming"></a>
 
 h2. Support for Streaming
 
 _Streaming_ here means the ability to send and/or receive _unstructured data_ in pieces without buffering the entire content in memory at ANY point during the process. This sounds appealing, however it introduces quite some complexities for not just the framework, but also the application developers. Therefore, Rest.li provides 2 set of resource interfaces: one with streaming and one without to suit different use cases.
 
-<a id="creating"></a>
+<a id="create"></a>
 
 h1. Creating Unstructured Data Resources
 
