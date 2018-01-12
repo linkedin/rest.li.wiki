@@ -4,6 +4,8 @@
 * "Unstructured Data Resources":#create
 ** "Base Resource Interfaces":#base
 ** "Working with Streaming Resources":#stream
+*** "Resource Definition":#stream-def
+*** "Download/Get API":#stream-get
 ** "Working with Non-Streaming Resources":#nonstream
 * "Consume Unstructured Data":#consume
 ** "Basic Http Client":#basic
@@ -120,15 +122,18 @@ void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult
 }
 ```
 
-* *Get Response*
+*Get Response*
+
 _UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data publisher as well as the metadata needed to return a successful response. Its merely a container and could be subclassed if desires.
 
-* *Writing Unstructured Data*
+*Writing Unstructured Data*
+
 Streaming requires the data to be read/write in continuous chunks manner. Simple bytes array or InputStream won't do the job. Rest.li adopt the "Reactive Streaming":http://reactive-streams.org standard and the "Flow":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9. Refer to their documentation for more details.
 
 ByteString is essentially Rest.li's immutable bytes array implementation and is used here to represent a single _chunk_. "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html is the interface that provides the chunks when they are requested. Note that the chunk size is not enforced, however, it's recommended to make the size reasonable and consistent.
 
-* *Writing Unstructured Data w. R2 Writer*
+*Writing Unstructured Data w. R2 Writer*
+
 Rest.li's R2 layer has its own Reactive Streaming implementation that is somewhat similar to Java 9's Flow. If a writer is already provided, it can be easily converted to Publisher using the provided FlowBridge util. 
 
 ```java
@@ -136,11 +141,11 @@ Writer dataWriter = new ResumeDataWriter(id);
 Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
 ```
 
-* *Setting the Content-Type*
+*Setting the Content-Type*
 
 A content-specific "MIME content-type":https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types is required for the unstructured response to be handled correctly by its clients. It is required as part of the _UnstructuredDataReactiveResult_ and is used _as it-is_ in the HTTP response header. No validation is done by Rest.li.
 
-* *Setting Additional Headers*
+*Setting Additional Headers*
 
 More headers/metadata can be set using the ResourceContext. Here is an example to add a 'disposition' header to the response:
 
