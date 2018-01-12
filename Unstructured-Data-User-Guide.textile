@@ -16,22 +16,22 @@
 
 h1. Summary
 
-Rest.li framework was built around the idea of *resources*. And the key ingredient to create a resource is the _data model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-values style. A fundamental presumption was that such structure exists for every Rest.li data model. However, it's not the case for _unstructured_ data such as images or PDFs, which are usually consumed in raw binary forms without a containing data structure.
+Rest.li applications are built around *resources*. The key ingredient to creating a resource is _data model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-values style. A fundamental presumption was that such structure exists for every Rest.li data model. However, it's not the case for _unstructured_ data such as images or PDFs, which are usually consumed in raw binary forms without a containing data structure.
 
-This user guide is about working with _unstructured data_ in Rest.li framework. This is _not_ a comprehensive guide on building Rest.li resources in general, which is already covered in great details at "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide focuses on the differences of unstructured data resource.
+This user guide is about working with _unstructured data_ in Rest.li framework. This is _not_ a comprehensive guide to building Rest.li resources in general, which is already covered in great details at "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide focuses on the differences of unstructured data resource.
 
 <a id="about"></a>
 
 h1. About Unstructured Data
 
-To Rest.li, the key difference about unstructured data is that they don't have any defined schema and don't have to be represented by a single generated class in Rest.li like schema-base data does (RecordTemplate). Unstructured data can be handled in the most raw form as a bytes array or a more advanced form as InputStream/ByteBuffer in Java for example.
+To Rest.li, the key difference about unstructured data is that they don't have any defined schema and don't have to be represented by a single generated class in Rest.li like schema-base data does (RecordTemplate). Unstructured data can be handled in the rawest form as a bytes array or a more advanced form as InputStream/ByteBuffer in Java for example.
 
 Additionally, there are several other differences that set them apart from the typical structured data:
 
 * *Different Wire Protocol.* Rest.li transports _structured_ data as JSON content. But _unstructured_ data should be transported in their own MIME type with the body contains only the binaries.
 * *Larger Data Size.* Unstructured data are usually larger in sheer size. Buffering the entire payload in system memory may not be a good idea and not as necessary as for structured data (in order for the codec to work).
 * *Different Data Handling.* Application logic is much less likely to have reasons to peek into or even mutate unstructured data on the fly. Once the data is minted or fetched, they should remain immutable during transportation. (except maybe for special handling like compression/decompression which is taken care by the framework anyway)
-* *Different Types of Client.* The query for unstructured data are usually initiated by end-user clients in some native manner. A good example is that a web browser could initiates an binary upload/download without invoking any JavaScript logic.
+* *Different Types of Client.* The query for unstructured data is usually initiated by end-user clients in some native manner. A good example is that a web browser could initiate a binary upload/download without invoking any JavaScript logic.
 * *Breakable.* Unstructured data can be naturally broken down into smaller data chunks for handling. This is perfect for streaming and is performance-critical for transporting large data between network.
 
 <a id="features"></a>
@@ -43,7 +43,7 @@ By default, most Rest.li features are available for unstructured data, _except_ 
 *No Support*
 * Model as Action or Free-Form resource
 * Batch and partial APIs: BATCH_*, FINDERS, PARTIAL_UPDATES
-* Model as as a parent-resource
+* Model as-as a parent-resource
 * Field projections
 * Collection pagination
 * Limited automatic online documentation
@@ -121,9 +121,9 @@ void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult
 ```
 
 * *Download Response*
-_UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data publisher as well as the metadata needed to return a successful response. Its merely an container and could be subclassed if desires.
+_UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data publisher as well as the metadata needed to return a successful response. Its merely a container and could be subclassed if desires.
 * *Writing Unstructured Data*
-Streaming requires the data to be read/write in continous chunks manner. ByteString is essentially Rest.li's immutable bytes array implementation and is used to represent the 'chunk' unit. Publisher is the interface that provide the chunks when needed. It's completely identical to the "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html class from Java 9 Flow package. Note that the chunk size is not enforced, however it's recommended to make it reasonable and constant for your application.
+Streaming requires the data to be read/write in continuous chunks manner. ByteString is essentially Rest.li's immutable bytes array implementation and is used to represent the 'chunk' unit. Publisher is the interface that provide the chunks when needed. It's completely identical to the "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html class from Java 9 Flow package. Note that the chunk size is not enforced, however, it's recommended to make it reasonable and constant for your application.
 * *Writing Unstructured Data w. R2 Writer*
 Rest.li R2 layer has its own Reactive Streaming implementation, somewhat similar to Java 9 Flow. If a writer is already provided, it can be easily converted to Publisher using the provided FlowBridge util. 
 ```java
@@ -131,7 +131,7 @@ Writer dataWriter = new ResumeDataWriter(id);
 Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
 ```
 * *Setting the Content-Type*
-An MIME content-type is required for any HTTP message to be handled properly. Since unstructured data could have various content-type, it needs to be defined as part of the _UnstructuredDataReactiveResult_ and will be used 'as it is' in the response header. No validation is done by Rest.li framework.
+A MIME content-type is required for an HTTP message to be handled properly. Since unstructured data could have various content-type, it needs to be defined as part of the _UnstructuredDataReactiveResult_ and will be used 'as it is' in the response header. No validation is done by Rest.li framework.
 * *Setting Additional Headers*
 More headers/metadata can be defined thru the ResourceContext. Here is an example to add a 'disposition' header to the response:
 
@@ -169,13 +169,13 @@ void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter wr
 
 UnstructuredDataWriter is provided by the GET method parameter. @UnstructuredDataWriter@ contains an @OutputStream@ for writing the content of your unstructured data in bytes.
 
-*Warning*: Don't write to the @OutputStream@ asynchronously. As soon as the GET method is returned, the response _could_ be initiated by the framework immediately. If the data isn't fully written to the @OutputStream@ at that moment, incomplete response could be sent.
+*Warning*: Don't write to the @OutputStream@ asynchronously. As soon as the GET method is returned, the response _could_ be initiated by the framework immediately. If the data isn't fully written to the @OutputStream@ at that moment, an incomplete response could be sent.
 
 <a id="unstructured-data-content-type"></a>
 
 *Required Attributes*
 
-Unlike the regular structure data-based resource, which the response "Content-Type":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#contenttype is set by the framework, you will need to set the proper Content-Type for your unstructured data. For convenience, @UnstructuredDataWriter@ provides setter for that. Only Content-Type is currently required.
+Unlike the regular structure data-based resource, which the response "Content-Type":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#contenttype is set by the framework, you will need to set the proper Content-Type for your unstructured data. For convenience, @UnstructuredDataWriter@ provides a setter for that. Only Content-Type is currently required.
 
 ```java
 public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
@@ -209,8 +209,8 @@ h3. Miscellaneous
 * R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
 * Some types of streaming support for unstructured data will be considered in the future.
 * ResourceContext can be accessed the same way with getContext() from a resource.
-* Errors handling is the same as regular resource.
-* Projection is not supported, because there is no record.
+* Errors handling is the same as a regular resource.
+* Projection is not supported because there is no record.
 
 <a id="consuming"></a>
 
