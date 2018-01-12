@@ -3,8 +3,8 @@
 * "Features Overview":#features
 * "Unstructured Data Resources":#create
 ** "Base Resource Interfaces":#base
-** "Working with Non-Streaming":#nonstream
-** "Working with Streaming Resource":#stream
+** "Working with Streaming Resources":#stream
+** "Working with Non-Streaming Resources":#nonstream
 * "Consume Unstructured Data":#consume
 ** "Basic Http Client":#basic
 ** "R2D2 Client":#d2
@@ -38,30 +38,26 @@ Additionally, there are several other differences that set them apart from the t
 
 h1. Features Overview
 
-By default, most Rest.li features are available for unstructured data, _except_ for those only applicable when the resource value type is _structured_ data.
+By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling will work. *However*, anything that depends on the structure of resource data models, such as field projections, validation etc, simply do _not_ apply to unstructured data resources. 
 
-*No Support*
+Here is a list of features that currently _not_ being supported:
+
 * Model as Action or Free-Form resource
-* Batch and partial APIs: BATCH_*, FINDERS, PARTIAL_UPDATES
-* Model as-as a parent-resource
+* Model as parent-resource
+* APIs of BATCH_*, FINDERS, PARTIAL_UPDATES
 * Field projections
-* Collection pagination
-* Limited automatic online documentation
+* Generated API documentation (limited)
 * Decoration
 
-*On Roadmap*
-* Resource APIs: POST, UPDATE, DELETE
-* Generated Request Builders
-* RestClient Support
+*Support for Streaming*
 
-*Streaming Support*
-For unstructured data, _streaming_ means the ability to transport _unstructured data_ in smaller chunks without buffering the entire payload in memory. This sounds appealing, but it introduces complexities for the framework and app developers that might be unnecessary in some simpler use cases. Therefore, Rest.li support both the simpler store-and-forward and streaming method, which each have its own resource interfaces.
+In this context, _streaming_ means the ability to transport and process _unstructured data_ in small chunks without the need to buffering the whole content in memory. It sounds appealing, but it introduces complexities for the app developers that might be unnecessary in most simple use cases. Therefore, Rest.li supports both non-streaming and streaming method.
 
 <a id="create"></a>
 
-h1. Unstructured Data as Resources
+h1. Unstructured Data Resources
 
-<a id="base-interfaces"></a>
+<a id="base"></a>
 
 h2. Base Resource Interfaces
 
@@ -89,7 +85,7 @@ Base interface determines the resource type, the resource key and value type. Un
 ** @UnstructuredDataAssociationResourceReactive@ 
 ** @UnstructuredDataSimpleResourceReactive@ 
 
-<a id="streaming"></a>
+<a id="stream"></a>
 
 h2. Working with Streaming Resources
 
@@ -97,6 +93,8 @@ h2. Working with Streaming Resources
 * Streaming resource is relatively more complicated to write, maintain and debug, it is only recommended if the context demands higher performance and end-to-end streaming is actually achievable. Still, performance gain with using streaming is not guaranteed. Benchmarking is the only way to tell. 
 * Creating a streaming resource doesn't automatically make it end-to-end streaming across network nodes. It only guarantees that no buffering will happen within the Rest.li application that host this resource. For example, the data source must provide a way to partially fetch the data, same goes to the other end: data destination node.
 * Rest.li streaming adapts the "Flow reactive streaming":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9 and will maintain its own copies locally until Rest.li officially supports Java 9.
+
+<a id="stream-def"></a>
 
 h3. Resource Definition
 
@@ -107,9 +105,11 @@ The definition of unstructured data resource looks similar to a regular resource
 class ResumesResource extends UnstructuredDataCollectionResourceReactiveTemplate<String> { ... }
 ```
 
+<a id="stream-get"></a>
+
 h3. Download/Get API
 
-The streaming get interface is similar to the "asynchronous":/wiki/Rest.li-User-Guide#asynchronous-resources  interface with a callback parameter that is used to return the result.
+The interface of streaming resource is similar to the "asynchronous resources":/wiki/Rest.li-User-Guide#asynchronous-resources with a callback parameter that's used to return the result.
 
 ```java
 @Override
@@ -120,33 +120,42 @@ void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult
 }
 ```
 
-* *Download Response*
+* *Get Response*
 _UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data publisher as well as the metadata needed to return a successful response. Its merely a container and could be subclassed if desires.
+
 * *Writing Unstructured Data*
-Streaming requires the data to be read/write in continuous chunks manner. ByteString is essentially Rest.li's immutable bytes array implementation and is used to represent the 'chunk' unit. Publisher is the interface that provide the chunks when needed. It's completely identical to the "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html class from Java 9 Flow package. Note that the chunk size is not enforced, however, it's recommended to make it reasonable and constant for your application.
+Streaming requires the data to be read/write in continuous chunks manner. Simple bytes array or InputStream won't do the job. Rest.li adopt the "Reactive Streaming":http://reactive-streams.org standard and the "Flow":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9. Refer to their documentation for more details.
+
+ByteString is essentially Rest.li's immutable bytes array implementation and is used here to represent a single _chunk_. "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html is the interface that provides the chunks when they are requested. Note that the chunk size is not enforced, however, it's recommended to make the size reasonable and consistent.
+
 * *Writing Unstructured Data w. R2 Writer*
-Rest.li R2 layer has its own Reactive Streaming implementation, somewhat similar to Java 9 Flow. If a writer is already provided, it can be easily converted to Publisher using the provided FlowBridge util. 
+Rest.li's R2 layer has its own Reactive Streaming implementation that is somewhat similar to Java 9's Flow. If a writer is already provided, it can be easily converted to Publisher using the provided FlowBridge util. 
+
 ```java
 Writer dataWriter = new ResumeDataWriter(id);
 Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
 ```
+
 * *Setting the Content-Type*
-A MIME content-type is required for an HTTP message to be handled properly. Since unstructured data could have various content-type, it needs to be defined as part of the _UnstructuredDataReactiveResult_ and will be used 'as it is' in the response header. No validation is done by Rest.li framework.
+
+A content-specific "MIME content-type":https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types is required for the unstructured response to be handled correctly by its clients. It is required as part of the _UnstructuredDataReactiveResult_ and is used _as it-is_ in the HTTP response header. No validation is done by Rest.li.
+
 * *Setting Additional Headers*
-More headers/metadata can be defined thru the ResourceContext. Here is an example to add a 'disposition' header to the response:
+
+More headers/metadata can be set using the ResourceContext. Here is an example to add a 'disposition' header to the response:
 
 ```java
 getContext().setResponseHeader("Content-Disposition", "attachment; filename=\"filename.jpg\"");
 ```
 
-<a id="nonstreaming"></a>
+<a id="nonstream"></a>
 
 h2. Working with Non-Streaming Resources
 
 *Highlights:*
 
-* Non-streaming might be a better choice for simple use cases that have lighter traffic and simpler network topology (2-3 nodes).
-* There are sync and async style interfaces, much similar to the structured data. Async interface is recommended for larger data and thus longer initial fetch. 
+* Non-streaming is a better choice for use cases that have lighter traffic and simpler network topology.
+* Unlike the streaming counterpart, non-streaming resources has distinct synchronous and asynchronous interface. Generally, the async interface is recommended for larger data with longer initial fetch. For details on what to choose, refers to the main user guide.
 
 h3. Resource Definition
 
