@@ -296,8 +296,8 @@ A request to unstructured data resource could fail in the "same ways":https://gi
 
 h1. FAQs
 
-* Q: Is there a size limit on how large an unstructured data could be served by Rest.li resource?
+* *Q: Is there a size limit on how large an unstructured data could be served by Rest.li resource?*
 A: No. But practically, the size will be cap base on your server's timeout value. If you are seeing incompleted content on the client, it could be caused by an undersize server timeout value.
 
-* Q: What should be a reasonable server timeout?
+* *Q: What should be a reasonable server timeout?*
 A: It depends on if the Rest.li application hosts a mix of structured and unstructured resources. Currently, Rest.li only allow one timeout setting for the entire app. You may not want a long timeout for APIs that serve small structured data. On the other hand, a short timeout for APIs that serve large unstructured data.
