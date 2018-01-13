@@ -44,7 +44,7 @@ h1. Features Overview
 
 By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling will work. *However*, anything that depends on the structure of resource data models, such as field projections, validation etc, simply do _not_ apply to unstructured data resources. 
 
-*A list of features that are *_not_* supported:*
+*A list of features that are _not_ supported:*
 
 * Model as Action or Free-Form resource
 * Model as parent-resource
