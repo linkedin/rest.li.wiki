@@ -10,11 +10,9 @@
 *** "Resource Definition":#nonstream-def
 *** "Download/Get API":#nonstream-get
 * "Consume Unstructured Data":#consume
+** "Unstructured Data Response":#response
 ** "Basic Http Client":#basic
-** "R2D2 Client":#d2
-* "Future Enhancements":#future
-** "RestClient Support":#restclient
-** "Generic Streaming Support":#generic
+** "D2 Client":#d2
 
 <a id="summary"></a>
 
@@ -245,6 +243,8 @@ h1. Consume Unstructured Data
 *Highlights*
 * Unstructured data resources are designed to be invoked by any HTTP client natively without the need of decoding/unwrapping by a _rich client_ like Rest.li's RestClient. In fact, no request builders are generated at all for unstructured data resources. 
 * Use a D2 client directly for use cases that need the dynamic host feature from RestClient.
+
+<a id="response"></a>
 
 h2. Unstructured Data Response
 
