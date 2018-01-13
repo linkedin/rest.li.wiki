@@ -301,3 +301,9 @@ A: No. But practically, the size will be cap base on your server's timeout value
 
 * *Q: What should be a reasonable server timeout?*
 A: It depends on if the Rest.li application hosts a mix of structured and unstructured resources. Currently, Rest.li only allow one timeout setting for the entire app. You may not want a long timeout for APIs that serve small structured data. On the other hand, a short timeout for APIs that serve large unstructured data.
+
+* *Q: Should I create a streaming or non-streaming resource for my unstructured data?*
+A: First of all, streaming doesn't come for free and true end-to-end streaming also depends on your other nodes in the network, so make sure you understand what you are getting into. Secondly, the performance depends on many factors such as the size of the data and I/O performances etc.
+
+* *Q: What is reactive streaming and how can I leverage it?*
+A: The idea of _reactive streaming_ is a set of interfaces that works together in a way that very similar to how the Publisher/Subscriber design pattern works, except that the publisher will not actively push data unless it is asked by the subscribers. There are many implementations and Rest.li adapts the one from Java 9's Flow. It can be leveraged as long as you can provide the implementation, e.g. a Publisher capable of fetching data partially from the _source_ (whatever it is, local and remote) on demand.
