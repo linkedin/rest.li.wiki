@@ -246,22 +246,22 @@ h1. Consume Unstructured Data
 
 <a id="response"></a>
 
-h2. Unstructured Data Response
+h2. Response Anatomy
 
-This is what a simple response could look like from an unstructured data resource's Get endpoint:
+A simple unstructured data GET response:
 
 ```sh
 curl 'http://myhost/resumes/1'
 
 HTTP/1.1 200 OK
-Content-Type: text/csv
+Content-Type: application/pdf
 Content:
 <<< bytes >>>
 ```
 
 <a id="http"></a>
 
-h2. Basic Http Client
+h2. Using an Http Client
 
 One common Http client is a native browser (not the JavaScript client _lives_ in a browser). Unstructured data resource endpoints can be used in place wherever a standard web resource link is expected.
 
@@ -273,7 +273,7 @@ One common Http client is a native browser (not the JavaScript client _lives_ in
 
 <a id="d2"></a>
 
-h2. D2 Client
+h2. Using a D2 Client
 
 "D2":https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery is what powers the host finding capability of RestClient under the hood. With a "D2 client":https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial#step-3-create-a-client, you can send a request without having to specify the actual hostname of your resources:
 
@@ -283,3 +283,7 @@ StreamRequest req = new StreamRequestBuilder(uri).build(...);
 d2Client.streamRequest(req, responseCallback)
 ...
 ```
+
+h2. Error Handlings
+
+A request to unstructured data resource could fail in the "same ways":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#returning-errors a regular resource does. Moreover, even when a request such as Get is successful, the data flow could still be interrupted or timeout. When that happens, you could receive a successful HTTP status like 200 and still get an incomplete response or long hanging that results in a client timeout.
