@@ -7,6 +7,8 @@
 *** "Resource Definition":#stream-def
 *** "Download/Get API":#stream-get
 ** "Working with Non-Streaming Resources":#nonstream
+*** "Resource Definition":#nonstream-def
+*** "Download/Get API":#nonstream-get
 * "Consume Unstructured Data":#consume
 ** "Basic Http Client":#basic
 ** "R2D2 Client":#d2
@@ -42,7 +44,7 @@ h1. Features Overview
 
 By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling will work. *However*, anything that depends on the structure of resource data models, such as field projections, validation etc, simply do _not_ apply to unstructured data resources. 
 
-Here is a list of features that currently _not_ being supported:
+Here is a list of features that are _not_ supported:
 
 * Model as Action or Free-Form resource
 * Model as parent-resource
@@ -65,7 +67,7 @@ h2. Base Resource Interfaces
 
 Base interface determines the resource type, the resource key and value type. Unstructured data has its own set of base interfaces. The main difference is the absence of the resource value type. Each resource type has two variants: non-streaming and streaming version. Non-streaming comes with synchronous and asynchronous style, while there is no such distinction for streaming.
 
-*Standard base interfaces*
+*Non-streaming base interfaces*
 * Collection
 ** @UnstructuredDataCollectionResource@
 ** @UnstructuredDataCollectionResourceAsync@
@@ -83,9 +85,9 @@ Base interface determines the resource type, the resource key and value type. Un
 ** @UnstructuredDataSimpleResourcePromise@
 
 *Streaming base interfaces*
-** @UnstructuredDataCollectionResourceReactive@
-** @UnstructuredDataAssociationResourceReactive@ 
-** @UnstructuredDataSimpleResourceReactive@ 
+* @UnstructuredDataCollectionResourceReactive@
+* @UnstructuredDataAssociationResourceReactive@ 
+* @UnstructuredDataSimpleResourceReactive@ 
 
 <a id="stream"></a>
 
@@ -103,8 +105,8 @@ h3. Resource Definition
 The definition of unstructured data resource looks similar to a regular resource. But no value type is needed.
 
 ```java
-@RestLiCollection(name = "resumes", namespace = "com.foo.bar")
-class ResumesResource extends UnstructuredDataCollectionResourceReactiveTemplate<String> { ... }
+@RestLiCollection(name = "resumes", namespace = "com.mycompany")
+public class ResumesResource extends UnstructuredDataCollectionResourceReactiveTemplate<String> { ... }
 ```
 
 <a id="stream-get"></a>
@@ -115,7 +117,7 @@ The interface of streaming resource is similar to the "asynchronous resources":/
 
 ```java
 @Override
-void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
+public void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
     Publisher<ByteString> publisher = new ResumeDataPublisher(resumeId);
     UnstructuredDataReactiveResult result = new UnstructuredDataReactiveResult(publisher, "application/pdf");
     callback.onSuccess(result);
@@ -162,95 +164,122 @@ h2. Working with Non-Streaming Resources
 * Non-streaming is a better choice for use cases that have lighter traffic and simpler network topology.
 * Unlike the streaming counterpart, non-streaming resources has distinct synchronous and asynchronous interface. Generally, the async interface is recommended for larger data with longer initial fetch. For details on what to choose, refers to the main user guide.
 
+<a id="nonstream-def"></a>
+
 h3. Resource Definition
+
+This defines an unstructured data resource with a synchronous interface.
 
 ```java
 @RestLiCollection(name = "resumes", namespace = "com.mycompany")
-class ResumeResource extends CollectionUnstructuredDataResourceTemplate<String> {...}
+public class ResumesResource extends CollectionUnstructuredDataResourceTemplate<String> {...}
 ```
 
-h3. Download API
+<a id="nonstream-get"></a>
+
+h3. Download/Get API
 
 ```java
-void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter writer) {
-  byte[] resumeData = fetchResumeDataFromSource();
+public void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter writer) {
+  byte[] resumeData = fetchResumeDataFromSource(resumeId);
   writer.setContentType("application/pdf");
   writer.getOutputStream().write(resumeData);
 }
 ```
 
-*Download Response*
+*Get Response*
 
-UnstructuredDataWriter is provided by the GET method parameter. @UnstructuredDataWriter@ contains an @OutputStream@ for writing the content of your unstructured data in bytes.
+_UnstructuredDataWriter_ encapsulates the Get response and an instance of it is provided by the framework in the form of Get parameter _@UnstructuredDataWriterParam_.
 
-*Warning*: Don't write to the @OutputStream@ asynchronously. As soon as the GET method is returned, the response _could_ be initiated by the framework immediately. If the data isn't fully written to the @OutputStream@ at that moment, an incomplete response could be sent.
+*Writing Unstructured Data*
 
-<a id="unstructured-data-content-type"></a>
+To return an unstructured data, simply write its raw bytes to the _OutputStream_ provided by the _UnstructuredDataWriter_ instance. All content should be written to the _OutputStream_ before Get method returns. Otherwise, an incomplete response could be sent.
 
-*Required Attributes*
-
-Unlike the regular structure data-based resource, which the response "Content-Type":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#contenttype is set by the framework, you will need to set the proper Content-Type for your unstructured data. For convenience, @UnstructuredDataWriter@ provides a setter for that. Only Content-Type is currently required.
+*Warn*: Don't write to the @OutputStream@ asynchronously, use one of the asynchronous interfaces.
 
 ```java
-public void get(String key, @UnstructuredDataWriterParam UnstructuredDataWriter writer)
-{
-  byte[] resumePDF = fetchDataFromSource();
-  writer.setContentType("application/pdf");        // set proper Content-Type
-  writer.getOutputStream().write(resumePDF);       // write unstructured data
+@RestLiCollection(name = "resumes", namespace = "com.mycompany")
+public class ResumesResource extends UnstructuredDataCollectionResourceAsyncTemplate<String> {
+  public void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter writer, Callback<Void> callback) {
+    fetchResumeDataFromSource(resumeId, new Callback<ByteString>() {
+      public onSuccess(ByteString resumeData) {
+        writer.setContentType("application/pdf");
+        writer.getOutputStream().write(resumeData);
+        callback.onSuccess(null);
+      }
+      ...
+    });
+  }
 }
 ```
-*Note*: although not a requirement, it is recommended to set the Content-Type before writing the unstructured data. This allows potential optimization to be done in the future.
 
-h2. Streaming Resource
+*Setting the Content-Type*
 
-|_. Interface Type |_. Pros |_. Cons |
-| Streaming | No need to buffer the entire content | Harder to implement and maintain. Could result in long live thread |
-| Non-Streaming | Easier to implement and maintain. | n/a |
+@UnstructuredDataWriter@ provides a setter for the content-type of unstructured data. It is recommended to set the Content-Type before writing any data to the OutputStream. This allows potential optimization to be done in the future: For example, Rest.li could start sending the response without waiting for all the content to be written (and that might require the Content-Type in the header).
 
-<a id="unstructured-data-idl"></a>
+<a id="filter"></a>
 
-h3. Unstructured Data Resource IDL
+h2. Rest.li Filters and Unstructured Data
 
-Unstructured Data Resources share the same ResourceSchema and generation tooling used by regular Rest.li resources. However, there are some changes (backward-compatible) in the "schema":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/pegasus/com/linkedin/restli/restspec/ResourceSchema.pdsc to accommodate the new resource type. Here is the list of changes:
+Rest.li "filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters currently don't support access to the unstructured data payload. Any existing or new filter that tries to access the payload will get an empty record. (No, they won't just fail.)
 
-* Added a new "entityType" field to indicate the entity type of the resource. Default value is STRUCTURED_DATA
-* The "schema" field is empty when the "entityType" value is UNSTRUCTURED_DATA
+<a id="idl"></a>
 
-<a id="unstructured-data-misc"></a>
+h2. Resource IDL for Unstructured Data
 
-h3. Miscellaneous
+Resource IDLs are also generated for unstructured data resources, with a few minor differences in the generated IDL and Restspec files:
 
-* R2 and Rest.li filters will work for unstructured data resource, however they won't be able to access the binary data that were written to the OutputStream. Existing filters that try to access the resource entity will get empty record.
-* Some types of streaming support for unstructured data will be considered in the future.
-* ResourceContext can be accessed the same way with getContext() from a resource.
-* Errors handling is the same as a regular resource.
-* Projection is not supported because there is no record.
+* A new "entityType" field to indicate the resource entity type being UNSTRUCTURED_DATA
+* The existing "schema" field is empty when the "entityType" field is UNSTRUCTURED_DATA
 
-<a id="consuming"></a>
+<a id="doc"></a>
 
-h1. Consuming Unstructured Data
+h2. Online Documentation
 
-Rest.li client doesn't have support for unstructured data yet. Currently, no request builders will be generated for unstructured data resource. Attempting to invoke unstructured data endpoint will result in client decoding error.
+Rest.li generates online "API documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#online-documentation for every resource. It also works for unstructured data resource, however, in the API page, unstructured data is currently treated as an empty missing model.
 
-<a id="http-clients"></a>
+<a id="consume"></a>
+
+h1. Consume Unstructured Data
+
+*Highlights*
+* Unstructured data resources are designed to be invoked by any HTTP client natively without the need of decoding/unwrapping by a _rich client_ like Rest.li's RestClient. In fact, no request builders are generated at all for unstructured data resources. 
+* Use a D2 client directly for use cases that need the dynamic host feature from RestClient.
+
+h2. Unstructured Data Response
+
+This is what a simple response could look like from an unstructured data resource's Get endpoint:
+
+```sh
+curl 'http://myhost/resumes/1'
+
+HTTP/1.1 200 OK
+Content-Type: text/csv
+Content:
+<<< bytes >>>
+```
+
+<a id="http"></a>
 
 h2. Basic Http Client
 
-The APIs of unstructured data-based resource is designed to be fully compatible with any HTTP clients. No special headers or payload decoding are required. For example, the GET API endpoint can be directly used in HTMLs and the browser will properly handle the response by either rendering the content inline or present "save-as" prompt. 
+One common Http client is a native browser (not the JavaScript client _lives_ in a browser). Unstructured data resource endpoints can be used in place wherever a standard web resource link is expected.
 
-*HTML*
 ```html
-<a src="d2://resumes/key">
+<html>
+  <a src="http://myhost/resumes/1">Download Resume</a>
+</html>
 ```
 
-*HTTP Response*
-```
-HTTP/1.1 200 OK
-Content-Type: text/csv
-Content-Length: 5
-Content: <<< binary data >>>
-```
-
-<a id="d2-clients"></a>
+<a id="d2"></a>
 
 h2. D2 Client
+
+"D2":https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery is what powers the host finding capability of RestClient under the hood. With a "D2 client":https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial#step-3-create-a-client, you can send a request without having to specify the actual hostname of your resources:
+
+```java
+URI uri = URI.create("d2://resumes/1");
+StreamRequest req = new StreamRequestBuilder(uri).build(...);
+d2Client.streamRequest(req, responseCallback)
+...
+```
