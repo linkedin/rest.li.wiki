@@ -13,6 +13,7 @@
 ** "Unstructured Data Response":#response
 ** "Basic Http Client":#basic
 ** "D2 Client":#d2
+** "Error Handlings":#error
 
 <a id="summary"></a>
 
@@ -283,6 +284,8 @@ StreamRequest req = new StreamRequestBuilder(uri).build(...);
 d2Client.streamRequest(req, responseCallback)
 ...
 ```
+
+<a id="error"></a>
 
 h2. Error Handlings
 
