@@ -14,6 +14,7 @@
 ** "Basic Http Client":#basic
 ** "D2 Client":#d2
 ** "Error Handlings":#error
+* "FAQs":#faq
 
 <a id="summary"></a>
 
@@ -290,3 +291,13 @@ d2Client.streamRequest(req, responseCallback)
 h2. Error Handlings
 
 A request to unstructured data resource could fail in the "same ways":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#returning-errors a regular resource does. Moreover, even when a request such as Get is successful, the data flow could still be interrupted or timeout. When that happens, you could receive a successful HTTP status like 200 and still get an incomplete response or long hanging that results in a client timeout.
+
+<a id="faq"></a>
+
+h1. FAQs
+
+* Q: Is there a size limit on how large an unstructured data could be served by Rest.li resource?
+A: No. But practically, the size will be cap base on your server's timeout value. If you are seeing incompleted content on the client, it could be caused by an undersize server timeout value.
+
+* Q: What should be a reasonable server timeout?
+A: It depends on if the Rest.li application hosts a mix of structured and unstructured resources. Currently, Rest.li only allow one timeout setting for the entire app. You may not want a long timeout for APIs that serve small structured data. On the other hand, a short timeout for APIs that serve large unstructured data.
