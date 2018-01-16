@@ -20,7 +20,7 @@
 
 h1. Summary
 
-Rest.li applications are built around *resources*. The key ingredient to creating a resource is _data model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-values style. A fundamental presumption was that such structure exists for every Rest.li data model. However, it's not the case for _unstructured_ data such as images or PDFs, which are usually consumed in raw binary forms without a containing data structure.
+Rest.li applications are built around *Resources*. The key ingredient to creating a resource is _data model_, whose internal structure is defined by "Pegasus Data Schema":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates in key-values style. A fundamental presumption was that such structure exists for every Rest.li data model. However, it's not the case for _unstructured_ data such as images or PDFs, which are usually consumed in raw binary forms without a containing data structure.
 
 This user guide is about working with _unstructured data_ in Rest.li framework. This is _not_ a comprehensive guide to building Rest.li resources in general, which is already covered in great details at "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources. This guide focuses on the differences of unstructured data resource.
 
@@ -36,13 +36,13 @@ Additionally, there are several other differences that set them apart from the t
 * *Larger Data Size.* Unstructured data are usually larger in sheer size. Buffering the entire payload in system memory may not be a good idea and not as necessary as for structured data (in order for the codec to work).
 * *Different Data Handling.* Application logic is much less likely to have reasons to peek into or even mutate unstructured data on the fly. Once the data is minted or fetched, they should remain immutable during transportation. (except maybe for special handling like compression/decompression which is taken care by the framework anyway)
 * *Different Types of Client.* The query for unstructured data is usually initiated by end-user clients in some native manner. A good example is that a web browser could initiate a binary upload/download without invoking any JavaScript logic.
-* *Breakable.* Unstructured data can be naturally broken down into smaller data chunks for handling. This is perfect for streaming and is performance-critical for transporting large data between network.
+* *Breakable.* Unstructured data can be broken down and processed as a series of byte chunks. This is perfect for streaming which is necessary to reduce the memory footprint.
 
 <a id="features"></a>
 
 h1. Features Overview
 
-By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling will work. *However*, anything that depends on the structure of resource data models, such as field projections, validation etc, simply do _not_ apply to unstructured data resources. 
+By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling should work. *However*, anything that depends on the structure of resource data models, such as field projections, validation etc, simply do _not_ apply to unstructured data resources. 
 
 *A list of features that are _not_ supported:*
 
