@@ -42,14 +42,14 @@ Additionally, there are several other differences that set them apart from the t
 
 h1. Features Overview
 
-By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling should work. *However*, anything that depends on the structure of resource data models, such as field projections, validation etc, simply do _not_ apply to unstructured data resources. 
+By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling should work. *However*, because of the lack of RecordTemplate-based data model, any feature that works on the structure of the resource value, such as Field Projections, Entity Validation etc, do _not_ apply to unstructured data resources, although they will continue to work with structured data resources that live in the same Rest.li application.
 
 *A list of features that are _not_ supported:*
 
 * Model as Action or Free-Form resource
 * Model as parent-resource
 * APIs of BATCH_*, FINDERS, PARTIAL_UPDATES
-* Field projections
+* Field projections (skipped)
 * Generated API documentation (limited)
 * Decoration
 
@@ -65,24 +65,27 @@ h1. Unstructured Data Resources
 
 h2. Base Resource Interfaces
 
-Base interface determines the resource type, the resource key and value type. Unstructured data has its own set of base interfaces. The main difference is the absence of the resource value type. Each resource type has two variants: non-streaming and streaming version. Non-streaming comes with synchronous and asynchronous style, while there is no such distinction for streaming.
+Base interface determines the resource type, the resource key and value type. Unstructured data has its own set of base interfaces. The main difference is the absence of the resource value type. Each resource type has two variants: Non-Streaming and Streaming version. Non-streaming comes with synchronous and asynchronous style, while there is no such distinction for streaming.
 
-*Non-streaming base interfaces*
+*Non-Streaming base interfaces*
 * Collection
 ** @UnstructuredDataCollectionResource@
-** @UnstructuredDataCollectionResourceAsync@
-** @UnstructuredDataCollectionResourceTask@
-** @UnstructuredDataCollectionResourcePromise@
+** Async
+*** @UnstructuredDataCollectionResourceAsync@
+*** @UnstructuredDataCollectionResourceTask@
+*** @UnstructuredDataCollectionResourcePromise@
 * Association
 ** @UnstructuredDataAssociationResource@
-** @UnstructuredDataAssociationResourceAsync@
-** @UnstructuredDataAssociationResourceTask@
-** @UnstructuredDataAssociationResourcePromise@
+** Async
+*** @UnstructuredDataAssociationResourceAsync@
+*** @UnstructuredDataAssociationResourceTask@
+*** @UnstructuredDataAssociationResourcePromise@
 * Simple
 ** @UnstructuredDataSimpleResource@
-** @UnstructuredDataSimpleResourceAsync@
-** @UnstructuredDataSimpleResourceTask@
-** @UnstructuredDataSimpleResourcePromise@
+** Async
+*** @UnstructuredDataSimpleResourceAsync@
+*** @UnstructuredDataSimpleResourceTask@
+*** @UnstructuredDataSimpleResourcePromise@
 
 *Streaming base interfaces*
 * @UnstructuredDataCollectionResourceReactive@
@@ -94,15 +97,15 @@ Base interface determines the resource type, the resource key and value type. Un
 h2. Working with Streaming Resources
 
 *Highlights:*
-* Streaming resource is relatively more complicated to write, maintain and debug, it is only recommended if the context demands higher performance and end-to-end streaming is actually achievable. Still, performance gain with using streaming is not guaranteed. Benchmarking is the only way to tell. 
-* Creating a streaming resource doesn't automatically make it end-to-end streaming across network nodes. It only guarantees that no buffering will happen within the Rest.li application that host this resource. For example, the data source must provide a way to partially fetch the data, same goes to the other end: data destination node.
-* Rest.li streaming adapts the "Flow reactive streaming":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9 and will maintain its own copies locally until Rest.li officially supports Java 9.
+* Streaming resources are _relatively_ more complicated to write, maintain and debug. It's only recommended if the context demands higher performance and end-to-end streaming is indeed _achievable_. Still, performance gain with using streaming is not guaranteed. Benchmarking is the best way to tell. 
+* Creating a streaming resource doesn't automatically make it end-to-end streaming across network nodes. It only guarantees that no buffering will happen within the Rest.li application that host this resource. For example, the data source must provide a way to allow partial data fetching, same to the other end: the destination node must be able to consume the data partially.
+* Rest.li streaming adapts the "Flow reactive streaming":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9. Rest.li maintains its own local copy to avoid the dependency at this moment.
 
 <a id="stream-def"></a>
 
 h3. Resource Definition
 
-The definition of unstructured data resource looks similar to a regular resource. But no value type is needed.
+The definition of streaming unstructured data resource is similar to a regular resource. However, no value type is needed.
 
 ```java
 @RestLiCollection(name = "resumes", namespace = "com.mycompany")
