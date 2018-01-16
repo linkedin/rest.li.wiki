@@ -44,16 +44,24 @@ h1. Features Overview
 
 By default, unstructured data enjoys the same level of support as structured data in Rest.li: they can be modeled as various resource types and most resource-supporting features and tooling should work. *However*, because of the lack of RecordTemplate-based data model, any feature that works on the structure of the resource value, such as Field Projections, Entity Validation etc, do _not_ apply to unstructured data resources, although they will continue to work with structured data resources that live in the same Rest.li application.
 
-*A list of features that are _not_ supported:*
+*Features Highlights:*
+
+* Model as Collection, Association or Simple (Singleton) with both Sync and Async I/O
+* Model as sub-resource of structured data resources
+* Download/Get Method (w. Post/Upload, Put and Delete supports coming)
+* Rest.li and R2 Filters
+* Unstructured Data Streaming
+* Generated Rest APIs documentation (limited)
+
+*Not Supported Features:*
 
 * Model as Action or Free-Form resource
 * Model as parent-resource
 * APIs of BATCH_*, FINDERS, PARTIAL_UPDATES
 * Field projections (skipped)
-* Generated API documentation (limited)
 * Decoration
 
-*Support for Streaming*
+*Streaming Support*
 
 In this context, _streaming_ means the ability to transport and process _unstructured data_ in small chunks without the need to buffering the whole content in memory. It sounds appealing, but it introduces complexities for the app developers that might be unnecessary in most simple use cases. Therefore, Rest.li supports both non-streaming and streaming method.
 
