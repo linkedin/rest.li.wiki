@@ -107,7 +107,7 @@ h2. Working with Streaming Resources
 *Highlights:*
 * Streaming resources are _relatively_ more complicated to write, maintain and debug. It's only recommended if the context demands higher performance and end-to-end streaming is indeed _achievable_. Still, performance gain with using streaming is not guaranteed. Benchmarking is the best way to tell. 
 * Creating a streaming resource doesn't automatically make it end-to-end streaming across network nodes. It only guarantees that no buffering will happen within the Rest.li application that host this resource. For example, the data source must provide a way to allow partial data fetching, same to the other end: the destination node must be able to consume the data partially.
-* Rest.li streaming adapts the "Flow reactive streaming":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9. Rest.li maintains its own local copy to avoid the dependency at this moment.
+* Rest.li streaming adapts the "EntityStream interface":https://github.com/linkedin/rest.li/wiki/EntityStream. 
 
 <a id="stream-def"></a>
 
@@ -129,9 +129,8 @@ The interface of streaming resource is similar to the "asynchronous resources":/
 ```java
 @Override
 public void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
-    Publisher<ByteString> publisher = new ResumeDataPublisher(resumeId);
-    UnstructuredDataReactiveResult result = new UnstructuredDataReactiveResult(publisher, "application/pdf");
-    callback.onSuccess(result);
+    UnstrucWriter<ByteString> writer = new SingletonWriter<>(ByteString.copy(UNSTRUCTURED_DATA_BYTES));
+    callback.onSuccess(new UnstructuredDataReactiveResult(EntityStreams.newEntityStream(writer), MIME_TYPE));
 }
 ```
 
@@ -141,17 +140,17 @@ _UnstructuredDataReactiveResult_ represents the download response which encapsul
 
 *Writing Unstructured Data*
 
-Streaming requires the data to be read/write in continuous chunks manner. Simple bytes array or InputStream won't do the job. Rest.li adopt the "Reactive Streaming":http://reactive-streams.org standard and the "Flow":https://community.oracle.com/docs/DOC-1006738 interfaces introduced in Java 9. Refer to their documentation for more details.
+Streaming requires the data to be read/write in continuous chunks manner. Simple bytes array or InputStream won't do the job. Rest.li adopt the [EntityStream](https://github.com/linkedin/rest.li/wiki/EntityStream)
 
-ByteString is essentially Rest.li's immutable bytes array implementation and is used here to represent a single _chunk_. "Publisher":https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.Publisher.html is the interface that provides the chunks when they are requested. Note that the chunk size is not enforced, however, it's recommended to make the size reasonable and consistent.
+ByteString is essentially Rest.li's immutable bytes array implementation and is used here to represent a single _chunk_. EntityStream is the interface that provides the chunks when they are requested. Note that the chunk size is not enforced, however, it's recommended to make the size reasonable and consistent.
 
 *Writing Unstructured Data w. R2 Writer*
 
-Rest.li's R2 layer has its own Reactive Streaming implementation that is somewhat similar to Java 9's Flow. If a writer is already provided, it can be easily converted to Publisher using the provided FlowBridge util. 
+Rest.li's R2 layer has its own similar EntityStream implementation. If a writer is already provided, it can be easily converted to Rest.Li Writer using [EntityStreamAdapters](https://github.com/linkedin/rest.li/blob/master/r2-core/src/main/java/com/linkedin/r2/message/stream/entitystream/adapter/EntityStreamAdapters.java) util. 
 
 ```java
 Writer dataWriter = new ResumeDataWriter(id);
-Publisher<ByteString> dataPublisher = FlowBridge.toPublisher(dataWriter);
+com.linkedin.entitystream.Writer<ByteString> dataPublisher = EntityStreamAdapters.toGenericWriterx(dataWriter);
 ```
 
 *Setting the Content-Type*
@@ -317,4 +316,4 @@ A: It depends on if the Rest.li application hosts a mix of structured and unstru
 A: First of all, streaming doesn't come for free and true end-to-end streaming also depends on your other nodes in the network, so make sure you understand what you are getting into. Secondly, the performance depends on many factors such as the size of the data and I/O performances etc.
 
 * *Q: What is reactive streaming and how can I leverage it?*
-A: The idea of _reactive streaming_ is a set of interfaces that work together in a way that very similar to how the Publisher/scriber design pattern works, except that the data are polled by Subscribers, instead of pushed by Publishers. There are several implementations and Rest.li adapts the one from Java 9 Flow. It can be leveraged as long as you can provide the implementation, e.g. a Publisher capable of fetching data partially from the _source_ (whatever it is, local and remote) on demand.
+A: [EntityStream](https://github.com/linkedin/rest.li/wiki/EntityStream)
