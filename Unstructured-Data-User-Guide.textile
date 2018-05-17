@@ -129,14 +129,14 @@ The interface of streaming resource is similar to the "asynchronous resources":/
 ```java
 @Override
 public void get(String resumeId, @CallbackParam Callback<UnstructuredDataReactiveResult> callback) {
-    UnstrucWriter<ByteString> writer = new SingletonWriter<>(ByteString.copy(UNSTRUCTURED_DATA_BYTES));
+    Writer<ByteString> writer = new SingletonWriter<>(ByteString.copy(UNSTRUCTURED_DATA_BYTES));
     callback.onSuccess(new UnstructuredDataReactiveResult(EntityStreams.newEntityStream(writer), MIME_TYPE));
 }
 ```
 
 *Get Response*
 
-_UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data publisher as well as the metadata needed to return a successful response. Its merely a container and could be subclassed if desires.
+_UnstructuredDataReactiveResult_ represents the download response which encapsulates the unstructured data EntityStream as well as the metadata needed to return a successful response. Its merely a container and could be subclassed if desires.
 
 *Writing Unstructured Data*
 
@@ -182,7 +182,7 @@ This defines an unstructured data resource with a synchronous interface.
 
 ```java
 @RestLiCollection(name = "resumes", namespace = "com.mycompany")
-public class ResumesResource extends CollectionUnstructuredDataResourceTemplate<String> {...}
+public class ResumesResource extends UnstructuredDataCollectionResourceTemplate<String> {...}
 ```
 
 <a id="nonstream-get"></a>
