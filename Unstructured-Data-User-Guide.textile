@@ -105,7 +105,7 @@ Base interface determines the resource type, the resource key and value type. Un
 h2. Working with Streaming Resources
 
 *Highlights:*
-* Streaming resources are _relatively_ more complicated to write, maintain and debug. It's only recommended if the context demands higher performance and end-to-end streaming is indeed _achievable_. Still, performance gain with using streaming is not guaranteed. Benchmarking is the best way to tell. 
+* Streaming resources are _relatively_ more complicated to write, maintain and debug. It's recommended for high performance demand. Still, performance gain with using streaming is not guaranteed. Benchmarking is the best way to tell. 
 * Creating a streaming resource doesn't automatically make it end-to-end streaming across network nodes. It only guarantees that no buffering will happen within the Rest.li application that host this resource. For example, the data source must provide a way to allow partial data fetching, same to the other end: the destination node must be able to consume the data partially.
 * Rest.li streaming adapts the "EntityStream interface":https://github.com/linkedin/rest.li/wiki/EntityStream. 
 
@@ -150,7 +150,7 @@ Rest.li's R2 layer has its own similar EntityStream implementation. If a writer 
 
 ```java
 Writer dataWriter = new ResumeDataWriter(id);
-com.linkedin.entitystream.Writer<ByteString> dataPublisher = EntityStreamAdapters.toGenericWriterx(dataWriter);
+com.linkedin.entitystream.Writer<ByteString> writer = EntityStreamAdapters.toGenericWriterx(dataWriter);
 ```
 
 *Setting the Content-Type*
@@ -164,68 +164,6 @@ More headers/metadata can be set using the ResourceContext. Here is an example t
 ```java
 getContext().setResponseHeader("Content-Disposition", "attachment; filename=\"filename.jpg\"");
 ```
-
-<a id="nonstream"></a>
-
-h2. Working with Non-Streaming Resources
-
-*Highlights:*
-
-* Non-streaming is a better choice for use cases that have lighter traffic and simpler network topology.
-* Unlike the streaming counterpart, non-streaming resources has distinct synchronous and asynchronous interface. Generally, the async interface is recommended for larger data with longer initial fetch. For details on what to choose, refers to the main user guide.
-
-<a id="nonstream-def"></a>
-
-h3. Resource Definition
-
-This defines an unstructured data resource with a synchronous interface.
-
-```java
-@RestLiCollection(name = "resumes", namespace = "com.mycompany")
-public class ResumesResource extends UnstructuredDataCollectionResourceTemplate<String> {...}
-```
-
-<a id="nonstream-get"></a>
-
-h3. Download/Get API
-
-```java
-public void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter writer) {
-  byte[] resumeData = fetchResumeDataFromSource(resumeId);
-  writer.setContentType("application/pdf");
-  writer.getOutputStream().write(resumeData);
-}
-```
-
-*Get Response*
-
-_UnstructuredDataWriter_ encapsulates the Get response and an instance of it is provided by the framework in the form of Get parameter _@UnstructuredDataWriterParam_.
-
-*Writing Unstructured Data*
-
-To return an unstructured data, simply write its raw bytes to the _OutputStream_ provided by the _UnstructuredDataWriter_ instance. All content should be written to the _OutputStream_ before Get method returns. Otherwise, an incomplete response could be sent.
-
-*Warn*: Don't write to the @OutputStream@ asynchronously, use one of the asynchronous interfaces.
-
-```java
-@RestLiCollection(name = "resumes", namespace = "com.mycompany")
-public class ResumesResource extends UnstructuredDataCollectionResourceAsyncTemplate<String> {
-  public void get(String resumeId, @UnstructuredDataWriterParam UnstructuredDataWriter writer, Callback<Void> callback) {
-    fetchResumeDataFromSource(resumeId, new Callback<ByteString>() {
-      public onSuccess(ByteString resumeData) {
-        writer.setContentType("application/pdf");
-        writer.getOutputStream().write(resumeData);
-        callback.onSuccess(null);
-      }
-      ...
-    });
-  }
-}
-```
-
-*Setting the Content-Type*
-
-@UnstructuredDataWriter@ provides a setter for the content-type of unstructured data. It is recommended to set the Content-Type before writing any data to the OutputStream. This allows potential optimization to be done in the future: For example, Rest.li could start sending the response without waiting for all the content to be written (and that might require the Content-Type in the header).
 
 <a id="filter"></a>
 
