@@ -254,4 +254,4 @@ A: It depends on if the Rest.li application hosts a mix of structured and unstru
 A: First of all, streaming doesn't come for free and true end-to-end streaming also depends on your other nodes in the network, so make sure you understand what you are getting into. Secondly, the performance depends on many factors such as the size of the data and I/O performances etc.
 
 * *Q: What is reactive streaming and how can I leverage it?*
-A: [EntityStream](https://github.com/linkedin/rest.li/wiki/EntityStream)
+A: "EntityStream":https://github.com/linkedin/rest.li/wiki/EntityStream
