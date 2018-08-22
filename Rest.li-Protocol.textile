@@ -633,7 +633,15 @@ Content-Type: application/json
         "city": "Sunnyvale"
       }
     },
-    "$delete": ["note", "birthday"]
+    "$delete": ["note", "birthday"],
+    "aliases": {
+      "$reorder": [
+        {
+          "$fromIndex": 0,
+          "$toIndex": 3
+        }
+      ]
+    }
   }
 }
 </code></pre>
@@ -643,6 +651,7 @@ h4. Patch
 A patch object describes the operations needed to change one map to another, which are the underlying data structure for record, union and map. A patch object is represented by a map itself. It has three types keys.
 * "$set" indicates a set operation. Its value is a map, indicating the keys and values to be set. This is usually used to set fields in a record.
 * "$delete" indicates a delete operation. Its value is a string array, indicating the map entries to be deleted. This is usually used to delete fields in a record.
+* "$reorder" indicates a reorder operation on an array. Its value is an array of maps containing "$fromIndex" and "$toIndex" as integers. Each map defines one reordering operation that moves the array element at the "$fromIndex" to "$toIndex". Currently, only one reordering operation for an array is allowed in a patch.
 * Other key indicates a patch operation. It must be an existing key, whose value must be a map, of the map to be changed. Its value is another patch object. This is usually used to update a field in a nested record.
 
 h3. Batch Partial Update
