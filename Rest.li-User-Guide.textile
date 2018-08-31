@@ -1243,10 +1243,14 @@ public void doAction();
 A more complex example, illustrating multiple parameters:
 ```java
 @Action(name="sendTestAnnouncement",
-        resourceLevel= ResourceLevel.ENTITY)
-public void sendTestAnnouncement(@ActionParam("subject") String subject,
-                                  @ActionParam("message") String message,
-                                  @ActionParam("emailAddress") String emailAddress)
+        resourceLevel = ResourceLevel.ENTITY)
+public void sendTestAnnouncement(@PathKeysParam PathKeys pathKeys,
+                                 @ActionParam("subject") String subject,
+                                 @ActionParam("message") String message,
+                                 @ActionParam("emailAddress") String emailAddress)
+{
+  long id = pathKeys.getAsLong("resouceId");
+}
 ```
 
 <a id="ActionParamVQueryParam"></a>
