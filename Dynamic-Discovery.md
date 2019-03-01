@@ -1,4 +1,4 @@
-<b style="color:red;">This page is out of date.</b> Please go to "this page":https://linkedin.github.io/rest.li/Dynamic_Discovery for the latest version
+**This page is out of date.** Please go to [this page](https://linkedin.github.io/rest.li/Dynamic_Discovery) for the latest version
 
 ## Contents
 
