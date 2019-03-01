@@ -1,4 +1,4 @@
-<p id="big-red">This page is out of date.</p> Please go to "this page":https://linkedin.github.io/rest.li/user_guide/server_architecture for the latest version
+<b>This page is out of date.</b> Please go to "this page":https://linkedin.github.io/rest.li/user_guide/server_architecture for the latest version
 
 h2. Contents
 
