@@ -1,3 +1,5 @@
+<b style="color:red;">This page is out of date.</b> Please go to "this page":https://linkedin.github.io/rest.li/Dynamic_Discovery for the latest version
+
 ## Contents
 
 * [What is D2](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#what-is-d2)
