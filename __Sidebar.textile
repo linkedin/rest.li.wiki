@@ -7,23 +7,23 @@
 * "Request Response API":https://linkedin.github.io/rest.li/Request-Response-API-(R2)
 * "Rest.li User Guide":https://linkedin.github.io/rest.li/user_guide/server_architecture
 ** "Rest.li Server":https://linkedin.github.io/rest.li/user_guide/restli_server
-** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
-** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resource-annotations
+** "Resources":https://linkedin.github.io/rest.li/user_guide/restli_server#writing-resources
+** "Resource Types":https://linkedin.github.io/rest.li/user_guide/restli_server#resource-annotations
 ** Resource Methods
-*** "Create":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create
-*** "Get":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#get
-*** "Update":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#update
-*** "Delete":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#delete
-*** "Finders":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#finder
-*** "Actions":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#action
-** "Rest.li Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-3-restli-client-framework
-* "Projections":https://github.com/linkedin/rest.li/wiki/Projections
-* "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
-* "Wire Protocol":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol
-* "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
-* "Unstructured Data":https://github.com/linkedin/rest.li/wiki/Unstructured-Data-User-Guide
+*** "Create":https://linkedin.github.io/rest.li/user_guide/restli_server#create
+*** "Get":https://linkedin.github.io/rest.li/user_guide/restli_server#get
+*** "Update":https://linkedin.github.io/rest.li/user_guide/restli_server#update
+*** "Delete":https://linkedin.github.io/rest.li/user_guide/restli_server#delete
+*** "Finders":https://linkedin.github.io/rest.li/user_guide/restli_server#finder
+*** "Actions":https://linkedin.github.io/rest.li/user_guide/restli_server#action
+** "Rest.li Client":https://linkedin.github.io/rest.li/user_guide/restli_client
+* "Projections":https://linkedin.github.io/rest.li/Projections
+* "Filters":https://linkedin.github.io/rest.li/Rest_li-Filters
+* "Wire Protocol":https://linkedin.github.io/rest.li/spec/protocol
+* "Data Schema and Templates":https://linkedin.github.io/rest.li/DATA-Data-Schema-and-Templates
+* "Unstructured Data":https://linkedin.github.io/rest.li/user_guide/unstructured_data
 * Tools
-** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#idl-generator-tool
-** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#client-code-generator-tool
+** "IDL generation":https://linkedin.github.io/rest.li/user_guide/server_architecture
+** "Client binding generation":https://linkedin.github.io/rest.li/user_guide/restli_client#client-code-generator-tool
 * FAQ
-** "Data FAQ":https://github.com/linkedin/rest.li/wiki/Data-FAQ
+** "Data FAQ":https://linkedin.github.io/rest.li/Data-FAQ
