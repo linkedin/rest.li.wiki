@@ -1,0 +1,1 @@
+This page has been moved here: [Rest.li to Avro Conversions](https://linkedin.github.io/rest.li/Rest_li_Avro_conversions)
