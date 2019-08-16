@@ -1,0 +1,1 @@
+This page has been moved here: [Unstructured Data (BLOB) User Guide](https://linkedin.github.io/rest.li/user_guide/unstructured_data)
