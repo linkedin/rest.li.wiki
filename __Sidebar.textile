@@ -1,12 +1,12 @@
 *Quick Access:*
 * Tutorials
-** "Rest.li Quickstart":https://github.com/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
-** "Dynamic Discovery Quickstart":https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial
-** "Unstructured Data Quickstart":https://github.com/linkedin/rest.li/wiki/Quickstart:-Unstructured-Data-in-Rest.li
-* "Dynamic Discovery":https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery (D2)
-* "Request Response API":https://github.com/linkedin/rest.li/wiki/Request---Response-API-(R2)
-* "Rest.li User Guide":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
-** "Rest.li Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-2-restli-server
+** "Rest.li Quickstart":https://linkedin.github.io/rest.li/start/step_by_step
+** "Dynamic Discovery Quickstart":https://linkedin.github.io/rest.li/start/d2_quick_start
+** "Unstructured Data Quickstart":https://linkedin.github.io/rest.li/start/unstructured
+* "Dynamic Discovery":https://linkedin.github.io/rest.li/Dynamic_Discovery
+* "Request Response API":https://linkedin.github.io/rest.li/Request-Response-API-(R2)
+* "Rest.li User Guide":https://linkedin.github.io/rest.li/user_guide/server_architecture
+** "Rest.li Server":https://linkedin.github.io/rest.li/user_guide/restli_server
 ** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
 ** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resource-annotations
 ** Resource Methods
