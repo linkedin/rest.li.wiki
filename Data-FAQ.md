@@ -1,0 +1,1 @@
+This page has been moved here: [Rest.li FAQ](https://linkedin.github.io/rest.li/Data-FAQ)
