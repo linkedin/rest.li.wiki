@@ -1,0 +1,1 @@
+This page has been moved here: [Rest.li Architecture User Guide](https://linkedin.github.io/rest.li/user_guide/server_architecture)
