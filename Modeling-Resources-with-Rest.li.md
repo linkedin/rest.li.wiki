@@ -1,0 +1,1 @@
+This page has been moved here: [Modeling Resources with Rest.li](https://linkedin.github.io/rest.li/modeling/modeling)
