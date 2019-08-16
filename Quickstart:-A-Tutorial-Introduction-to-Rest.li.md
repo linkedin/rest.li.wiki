@@ -1,0 +1,1 @@
+This page has been moved here: [Tutorial to Create a Rest.li Server and Client](https://linkedin.github.io/rest.li/start/step_by_step)
