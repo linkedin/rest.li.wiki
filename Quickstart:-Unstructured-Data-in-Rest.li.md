@@ -1,0 +1,1 @@
+This page has been moved here: [Quickstart: Unstructured Data in Rest.li](https://linkedin.github.io/rest.li/start/unstructured)
