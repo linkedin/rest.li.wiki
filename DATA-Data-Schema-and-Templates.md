@@ -1,0 +1,1 @@
+This page has been moved here: [Rest.li Data Schema And Templates](https://linkedin.github.io/rest.li/DATA-Data-Schema-and-Templates)
