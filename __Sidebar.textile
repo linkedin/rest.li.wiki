@@ -20,7 +20,14 @@
 * "Projections":https://linkedin.github.io/rest.li/Projections
 * "Filters":https://linkedin.github.io/rest.li/Rest_li-Filters
 * "Wire Protocol":https://linkedin.github.io/rest.li/spec/protocol
-* "Data Schema and Templates":https://linkedin.github.io/rest.li/DATA-Data-Schema-and-Templates
+* Data Schemas
+** "PDL Syntax":https://linkedin.github.io/rest.li/pdl_syntax
+** "PDSC Syntax":https://linkedin.github.io/rest.li/pdsc_syntax
+** "Avro Translation":https://linkedin.github.io/rest.li/avro_translation
+** "Java Binding":https://linkedin.github.io/rest.li/java_binding
+* Data
+** "How Data is Serialized for Transport":https://linkedin.github.io/rest.li/how_data_is_serialized_for_transport
+** "How Data is Represented in Memory":https://linkedin.github.io/rest.li/how_data_is_represented_in_memory
 * "Unstructured Data":https://linkedin.github.io/rest.li/user_guide/unstructured_data
 * Tools
 ** "IDL generation":https://linkedin.github.io/rest.li/user_guide/server_architecture
